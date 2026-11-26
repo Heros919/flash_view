@@ -57,6 +57,7 @@ export type BlocoMinAggregateOutputType = {
   cliente_id: number | null
   funcionario_id: string | null
   usuario_id: number | null
+  status: string | null
   codigo: string | null
   numero: number | null
   material: string | null
@@ -77,6 +78,7 @@ export type BlocoMaxAggregateOutputType = {
   cliente_id: number | null
   funcionario_id: string | null
   usuario_id: number | null
+  status: string | null
   codigo: string | null
   numero: number | null
   material: string | null
@@ -97,6 +99,7 @@ export type BlocoCountAggregateOutputType = {
   cliente_id: number
   funcionario_id: number
   usuario_id: number
+  status: number
   codigo: number
   numero: number
   material: number
@@ -145,6 +148,7 @@ export type BlocoMinAggregateInputType = {
   cliente_id?: true
   funcionario_id?: true
   usuario_id?: true
+  status?: true
   codigo?: true
   numero?: true
   material?: true
@@ -165,6 +169,7 @@ export type BlocoMaxAggregateInputType = {
   cliente_id?: true
   funcionario_id?: true
   usuario_id?: true
+  status?: true
   codigo?: true
   numero?: true
   material?: true
@@ -185,6 +190,7 @@ export type BlocoCountAggregateInputType = {
   cliente_id?: true
   funcionario_id?: true
   usuario_id?: true
+  status?: true
   codigo?: true
   numero?: true
   material?: true
@@ -292,6 +298,7 @@ export type BlocoGroupByOutputType = {
   cliente_id: number
   funcionario_id: string | null
   usuario_id: number | null
+  status: string
   codigo: string
   numero: number
   material: string | null
@@ -335,6 +342,7 @@ export type blocoWhereInput = {
   cliente_id?: Prisma.IntFilter<"bloco"> | number
   funcionario_id?: Prisma.StringNullableFilter<"bloco"> | string | null
   usuario_id?: Prisma.IntNullableFilter<"bloco"> | number | null
+  status?: Prisma.StringFilter<"bloco"> | string
   codigo?: Prisma.StringFilter<"bloco"> | string
   numero?: Prisma.IntFilter<"bloco"> | number
   material?: Prisma.StringNullableFilter<"bloco"> | string | null
@@ -360,6 +368,7 @@ export type blocoOrderByWithRelationInput = {
   cliente_id?: Prisma.SortOrder
   funcionario_id?: Prisma.SortOrderInput | Prisma.SortOrder
   usuario_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   numero?: Prisma.SortOrder
   material?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -389,6 +398,7 @@ export type blocoWhereUniqueInput = Prisma.AtLeast<{
   cliente_id?: Prisma.IntFilter<"bloco"> | number
   funcionario_id?: Prisma.StringNullableFilter<"bloco"> | string | null
   usuario_id?: Prisma.IntNullableFilter<"bloco"> | number | null
+  status?: Prisma.StringFilter<"bloco"> | string
   numero?: Prisma.IntFilter<"bloco"> | number
   material?: Prisma.StringNullableFilter<"bloco"> | string | null
   cor?: Prisma.StringNullableFilter<"bloco"> | string | null
@@ -413,6 +423,7 @@ export type blocoOrderByWithAggregationInput = {
   cliente_id?: Prisma.SortOrder
   funcionario_id?: Prisma.SortOrderInput | Prisma.SortOrder
   usuario_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   numero?: Prisma.SortOrder
   material?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -441,6 +452,7 @@ export type blocoScalarWhereWithAggregatesInput = {
   cliente_id?: Prisma.IntWithAggregatesFilter<"bloco"> | number
   funcionario_id?: Prisma.StringNullableWithAggregatesFilter<"bloco"> | string | null
   usuario_id?: Prisma.IntNullableWithAggregatesFilter<"bloco"> | number | null
+  status?: Prisma.StringWithAggregatesFilter<"bloco"> | string
   codigo?: Prisma.StringWithAggregatesFilter<"bloco"> | string
   numero?: Prisma.IntWithAggregatesFilter<"bloco"> | number
   material?: Prisma.StringNullableWithAggregatesFilter<"bloco"> | string | null
@@ -458,6 +470,7 @@ export type blocoScalarWhereWithAggregatesInput = {
 
 export type blocoCreateInput = {
   id: string
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -483,6 +496,7 @@ export type blocoUncheckedCreateInput = {
   cliente_id: number
   funcionario_id?: string | null
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -502,6 +516,7 @@ export type blocoUncheckedCreateInput = {
 
 export type blocoUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -527,6 +542,7 @@ export type blocoUncheckedUpdateInput = {
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -549,6 +565,7 @@ export type blocoCreateManyInput = {
   cliente_id: number
   funcionario_id?: string | null
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -566,6 +583,7 @@ export type blocoCreateManyInput = {
 
 export type blocoUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -586,6 +604,7 @@ export type blocoUncheckedUpdateManyInput = {
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -616,6 +635,7 @@ export type blocoCountOrderByAggregateInput = {
   cliente_id?: Prisma.SortOrder
   funcionario_id?: Prisma.SortOrder
   usuario_id?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   numero?: Prisma.SortOrder
   material?: Prisma.SortOrder
@@ -649,6 +669,7 @@ export type blocoMaxOrderByAggregateInput = {
   cliente_id?: Prisma.SortOrder
   funcionario_id?: Prisma.SortOrder
   usuario_id?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   numero?: Prisma.SortOrder
   material?: Prisma.SortOrder
@@ -669,6 +690,7 @@ export type blocoMinOrderByAggregateInput = {
   cliente_id?: Prisma.SortOrder
   funcionario_id?: Prisma.SortOrder
   usuario_id?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   codigo?: Prisma.SortOrder
   numero?: Prisma.SortOrder
   material?: Prisma.SortOrder
@@ -885,6 +907,7 @@ export type blocoUpdateOneWithoutMidiaNestedInput = {
 
 export type blocoCreateWithoutUsuarioInput = {
   id: string
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -908,6 +931,7 @@ export type blocoUncheckedCreateWithoutUsuarioInput = {
   id: string
   cliente_id: number
   funcionario_id?: string | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -959,6 +983,7 @@ export type blocoScalarWhereInput = {
   cliente_id?: Prisma.IntFilter<"bloco"> | number
   funcionario_id?: Prisma.StringNullableFilter<"bloco"> | string | null
   usuario_id?: Prisma.IntNullableFilter<"bloco"> | number | null
+  status?: Prisma.StringFilter<"bloco"> | string
   codigo?: Prisma.StringFilter<"bloco"> | string
   numero?: Prisma.IntFilter<"bloco"> | number
   material?: Prisma.StringNullableFilter<"bloco"> | string | null
@@ -976,6 +1001,7 @@ export type blocoScalarWhereInput = {
 
 export type blocoCreateWithoutChapaInput = {
   id: string
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1000,6 +1026,7 @@ export type blocoUncheckedCreateWithoutChapaInput = {
   cliente_id: number
   funcionario_id?: string | null
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1034,6 +1061,7 @@ export type blocoUpdateToOneWithWhereWithoutChapaInput = {
 
 export type blocoUpdateWithoutChapaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1058,6 +1086,7 @@ export type blocoUncheckedUpdateWithoutChapaInput = {
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1076,6 +1105,7 @@ export type blocoUncheckedUpdateWithoutChapaInput = {
 
 export type blocoCreateWithoutClienteInput = {
   id: string
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1099,6 +1129,7 @@ export type blocoUncheckedCreateWithoutClienteInput = {
   id: string
   funcionario_id?: string | null
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1144,6 +1175,7 @@ export type blocoUpdateManyWithWhereWithoutClienteInput = {
 
 export type blocoCreateWithoutFuncionarioInput = {
   id: string
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1167,6 +1199,7 @@ export type blocoUncheckedCreateWithoutFuncionarioInput = {
   id: string
   cliente_id: number
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1212,6 +1245,7 @@ export type blocoUpdateManyWithWhereWithoutFuncionarioInput = {
 
 export type blocoCreateWithoutMidiaInput = {
   id: string
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1236,6 +1270,7 @@ export type blocoUncheckedCreateWithoutMidiaInput = {
   cliente_id: number
   funcionario_id?: string | null
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1270,6 +1305,7 @@ export type blocoUpdateToOneWithWhereWithoutMidiaInput = {
 
 export type blocoUpdateWithoutMidiaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1294,6 +1330,7 @@ export type blocoUncheckedUpdateWithoutMidiaInput = {
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1314,6 +1351,7 @@ export type blocoCreateManyUsuarioInput = {
   id: string
   cliente_id: number
   funcionario_id?: string | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1331,6 +1369,7 @@ export type blocoCreateManyUsuarioInput = {
 
 export type blocoUpdateWithoutUsuarioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1354,6 +1393,7 @@ export type blocoUncheckedUpdateWithoutUsuarioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1375,6 +1415,7 @@ export type blocoUncheckedUpdateManyWithoutUsuarioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1394,6 +1435,7 @@ export type blocoCreateManyClienteInput = {
   id: string
   funcionario_id?: string | null
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1411,6 +1453,7 @@ export type blocoCreateManyClienteInput = {
 
 export type blocoUpdateWithoutClienteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1434,6 +1477,7 @@ export type blocoUncheckedUpdateWithoutClienteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1455,6 +1499,7 @@ export type blocoUncheckedUpdateManyWithoutClienteInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1474,6 +1519,7 @@ export type blocoCreateManyFuncionarioInput = {
   id: string
   cliente_id: number
   usuario_id?: number | null
+  status?: string
   codigo: string
   numero: number
   material?: string | null
@@ -1491,6 +1537,7 @@ export type blocoCreateManyFuncionarioInput = {
 
 export type blocoUpdateWithoutFuncionarioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1514,6 +1561,7 @@ export type blocoUncheckedUpdateWithoutFuncionarioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1535,6 +1583,7 @@ export type blocoUncheckedUpdateManyWithoutFuncionarioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   codigo?: Prisma.StringFieldUpdateOperationsInput | string
   numero?: Prisma.IntFieldUpdateOperationsInput | number
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1595,6 +1644,7 @@ export type blocoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   cliente_id?: boolean
   funcionario_id?: boolean
   usuario_id?: boolean
+  status?: boolean
   codigo?: boolean
   numero?: boolean
   material?: boolean
@@ -1621,6 +1671,7 @@ export type blocoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   cliente_id?: boolean
   funcionario_id?: boolean
   usuario_id?: boolean
+  status?: boolean
   codigo?: boolean
   numero?: boolean
   material?: boolean
@@ -1644,6 +1695,7 @@ export type blocoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   cliente_id?: boolean
   funcionario_id?: boolean
   usuario_id?: boolean
+  status?: boolean
   codigo?: boolean
   numero?: boolean
   material?: boolean
@@ -1667,6 +1719,7 @@ export type blocoSelectScalar = {
   cliente_id?: boolean
   funcionario_id?: boolean
   usuario_id?: boolean
+  status?: boolean
   codigo?: boolean
   numero?: boolean
   material?: boolean
@@ -1682,7 +1735,7 @@ export type blocoSelectScalar = {
   datacadastro?: boolean
 }
 
-export type blocoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "funcionario_id" | "usuario_id" | "codigo" | "numero" | "material" | "cor" | "altura" | "largura" | "comprimento" | "peso" | "volume" | "mes" | "ano" | "frente" | "datacadastro", ExtArgs["result"]["bloco"]>
+export type blocoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "funcionario_id" | "usuario_id" | "status" | "codigo" | "numero" | "material" | "cor" | "altura" | "largura" | "comprimento" | "peso" | "volume" | "mes" | "ano" | "frente" | "datacadastro", ExtArgs["result"]["bloco"]>
 export type blocoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cliente?: boolean | Prisma.clienteDefaultArgs<ExtArgs>
   funcionario?: boolean | Prisma.bloco$funcionarioArgs<ExtArgs>
@@ -1716,6 +1769,7 @@ export type $blocoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     cliente_id: number
     funcionario_id: string | null
     usuario_id: number | null
+    status: string
     codigo: string
     numero: number
     material: string | null
@@ -2161,6 +2215,7 @@ export interface blocoFieldRefs {
   readonly cliente_id: Prisma.FieldRef<"bloco", 'Int'>
   readonly funcionario_id: Prisma.FieldRef<"bloco", 'String'>
   readonly usuario_id: Prisma.FieldRef<"bloco", 'Int'>
+  readonly status: Prisma.FieldRef<"bloco", 'String'>
   readonly codigo: Prisma.FieldRef<"bloco", 'String'>
   readonly numero: Prisma.FieldRef<"bloco", 'Int'>
   readonly material: Prisma.FieldRef<"bloco", 'String'>

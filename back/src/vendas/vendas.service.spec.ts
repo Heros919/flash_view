@@ -19,6 +19,14 @@ const { Decimal } = require("@prisma/client/runtime/library");
 describe("VendasService", () => {
   let service: VendasService;
   const prisma = {
+    bloco: {
+      updateMany: jest.fn(),
+      findUnique: jest.fn(),
+    },
+    chapa: {
+      updateMany: jest.fn(),
+      findUnique: jest.fn(),
+    },
     cliente: {
       findUnique: jest.fn(),
     },
@@ -108,5 +116,47 @@ describe("VendasService", () => {
       where: { id: 21 },
       data: { status: "PAGA" },
     });
+  });
+
+  it("marks an available block as sold", async () => {
+    prisma.bloco.updateMany.mockResolvedValue({ count: 1 });
+    prisma.bloco.findUnique.mockResolvedValue({
+      id: "bloco-1",
+      status: "VENDIDO",
+    });
+
+    await expect(service.marcarBlocoVendido("bloco-1")).resolves.toMatchObject({
+      status: "VENDIDO",
+    });
+    expect(prisma.bloco.updateMany).toHaveBeenCalledWith({
+      where: { id: "bloco-1", status: "DISPONIVEL" },
+      data: { status: "VENDIDO" },
+    });
+  });
+
+  it("marks an available slab as sold", async () => {
+    prisma.chapa.updateMany.mockResolvedValue({ count: 1 });
+    prisma.chapa.findUnique.mockResolvedValue({
+      id: "chapa-1",
+      status: "VENDIDO",
+    });
+
+    await expect(service.marcarChapaVendida("chapa-1")).resolves.toMatchObject({
+      status: "VENDIDO",
+    });
+    expect(prisma.chapa.updateMany).toHaveBeenCalledWith({
+      where: { id: "chapa-1", status: "DISPONIVEL" },
+      data: { status: "VENDIDO" },
+    });
+  });
+
+  it("does not mark an unavailable block as sold a second time", async () => {
+    prisma.bloco.updateMany.mockResolvedValue({ count: 0 });
+    prisma.bloco.findUnique.mockResolvedValue({ status: "VENDIDO" });
+
+    await expect(service.marcarBlocoVendido("bloco-1")).rejects.toThrow(
+      "O bloco não está disponível para venda.",
+    );
+    expect(prisma.bloco.updateMany).toHaveBeenCalledTimes(1);
   });
 });

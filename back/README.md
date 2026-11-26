@@ -32,6 +32,10 @@ $ npm install
 $ npm run db:migrate
 ```
 
+For local development, set `DATABASE_URL` in the ignored `.env.local` file.
+It takes precedence over `.env` for the API and Prisma CLI, so local runs use
+the local database rather than a configured remote database.
+
 `POST /auth/registrar` creates a row in `funcionario` and links it to the first
 registered client and administrator. Both must exist before public registration
 is available. Docker Compose runs database migrations when the API container

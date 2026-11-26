@@ -172,4 +172,56 @@ export class VendasService {
       data: { status },
     });
   }
+
+  async marcarBlocoVendido(id: string) {
+    const resultado = await this.prisma.bloco.updateMany({
+      where: { id, status: "DISPONIVEL" },
+      data: { status: "VENDIDO" },
+    });
+
+    if (resultado.count === 0) {
+      const bloco = await this.prisma.bloco.findUnique({
+        where: { id },
+        select: { status: true },
+      });
+      if (!bloco) {
+        throw new NotFoundException("Bloco não encontrado.");
+      }
+
+      throw new ConflictException("O bloco não está disponível para venda.");
+    }
+
+    const bloco = await this.prisma.bloco.findUnique({ where: { id } });
+    if (!bloco) {
+      throw new NotFoundException("Bloco não encontrado.");
+    }
+
+    return bloco;
+  }
+
+  async marcarChapaVendida(id: string) {
+    const resultado = await this.prisma.chapa.updateMany({
+      where: { id, status: "DISPONIVEL" },
+      data: { status: "VENDIDO" },
+    });
+
+    if (resultado.count === 0) {
+      const chapa = await this.prisma.chapa.findUnique({
+        where: { id },
+        select: { status: true },
+      });
+      if (!chapa) {
+        throw new NotFoundException("Chapa não encontrada.");
+      }
+
+      throw new ConflictException("A chapa não está disponível para venda.");
+    }
+
+    const chapa = await this.prisma.chapa.findUnique({ where: { id } });
+    if (!chapa) {
+      throw new NotFoundException("Chapa não encontrada.");
+    }
+
+    return chapa;
+  }
 }

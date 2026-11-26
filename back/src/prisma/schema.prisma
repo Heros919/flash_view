@@ -54,6 +54,7 @@ model bloco {
   cliente_id     Int
   funcionario_id String?      @db.VarChar(100)
   usuario_id     Int?
+  status         String       @default("DISPONIVEL") @db.VarChar(20)
   codigo         String       @unique @db.VarChar(50)
   numero         Int
   material       String?      @db.VarChar(150)
@@ -81,6 +82,7 @@ volume         Decimal?     @db.Decimal(12, 3)
   @@index([usuario_id], map: "idx_bloco_usuario_id")
   @@index([material], map: "idx_bloco_material")
   @@index([mes], map: "idx_bloco_mes")
+  @@index([status], map: "idx_bloco_status")
 }
 
 model chapa {

@@ -69,4 +69,14 @@ export class VendasController {
   ) {
     return this.vendas.atualizarStatus(id, body.status);
   }
+
+  @Patch('estoque/blocos/:id/vendido')
+  marcarBlocoVendido(@Param('id') id: string) {
+    return this.vendas.marcarBlocoVendido(id);
+  }
+
+  @Patch('estoque/chapas/:id/vendido')
+  marcarChapaVendida(@Param('id') id: string) {
+    return this.vendas.marcarChapaVendida(id);
+  }
 }

@@ -21,9 +21,10 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  const port = process.env.PORT ?? 3000;
+  await app.listen(port);
 
-  console.log('Backend rodando em https://flash-view-1.onrender.com');
+  console.log(`Backend rodando em http://localhost:${port}`);
 }
 
 bootstrap();

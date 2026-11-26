@@ -122,6 +122,7 @@ export const BlocoScalarFieldEnum = {
   cliente_id: 'cliente_id',
   funcionario_id: 'funcionario_id',
   usuario_id: 'usuario_id',
+  status: 'status',
   codigo: 'codigo',
   numero: 'numero',
   material: 'material',
