@@ -21,6 +21,23 @@
         <div id="mensagem" class="alert d-none" role="status" aria-live="polite"></div>
 
         <section id="area-financeiro" class="d-none">
+            <h2 class="h4">Estoque de blocos e chapas</h2>
+            <p class="text-secondary">Somente itens disponíveis podem ser marcados como vendidos.</p>
+            <h3 class="h5 mt-3">Blocos</h3>
+            <div class="table-responsive mb-4">
+                <table class="table table-striped">
+                    <thead><tr><th>Código</th><th>Status</th><th>Ação</th></tr></thead>
+                    <tbody id="blocos-estoque-lista"></tbody>
+                </table>
+            </div>
+            <h3 class="h5">Chapas</h3>
+            <div class="table-responsive mb-5">
+                <table class="table table-striped">
+                    <thead><tr><th>Código</th><th>Status</th><th>Ação</th></tr></thead>
+                    <tbody id="chapas-estoque-lista"></tbody>
+                </table>
+            </div>
+
             <h2 class="h4">Clientes</h2>
             <form id="form-cliente" class="card card-body mb-4">
                 <div class="row g-3">
@@ -258,6 +275,64 @@
                 adicionarOpcao(seletor, '', 'Selecione um cliente');
                 clientes.forEach(cliente => adicionarOpcao(seletor, cliente.id, cliente.nome));
             }
+        }
+
+        async function carregarEstoque() {
+            const [blocos, chapas] = await Promise.all([
+                api('/blocos'),
+                api('/chapas')
+            ]);
+
+            renderizarEstoque('bloco', blocos, 'blocos-estoque-lista');
+            renderizarEstoque('chapa', chapas, 'chapas-estoque-lista');
+        }
+
+        function renderizarEstoque(tipo, itens, elementoId) {
+            const tbody = document.getElementById(elementoId);
+            tbody.replaceChildren();
+
+            if (itens.length === 0) {
+                const linha = document.createElement('tr');
+                const celula = adicionarCelula(linha, 'Nenhum item cadastrado.');
+                celula.colSpan = 3;
+                tbody.append(linha);
+                return;
+            }
+
+            itens.forEach(item => {
+                const linha = document.createElement('tr');
+                adicionarCelula(linha, item.codigo);
+                const status = (item.status || 'DISPONIVEL').toUpperCase();
+                adicionarCelula(
+                    linha,
+                    status === 'DISPONIVEL' ? 'Disponível' : status === 'VENDIDO' ? 'Vendido' : status
+                );
+                const acoes = document.createElement('td');
+
+                if (status === 'DISPONIVEL') {
+                    const vender = document.createElement('button');
+                    vender.type = 'button';
+                    vender.className = 'btn btn-sm btn-outline-danger';
+                    vender.textContent = 'Marcar vendido';
+                    vender.addEventListener('click', async () => {
+                        vender.disabled = true;
+                        await executar(async () => {
+                            const recurso = tipo === 'bloco' ? 'blocos' : 'chapas';
+                            await api(`/estoque/${recurso}/${encodeURIComponent(item.id)}/vendido`, {
+                                method: 'PATCH'
+                            });
+                            await carregarEstoque();
+                        });
+                        if (vender.isConnected) vender.disabled = false;
+                    });
+                    acoes.append(vender);
+                } else {
+                    acoes.textContent = '—';
+                }
+
+                linha.append(acoes);
+                tbody.append(linha);
+            });
         }
 
         async function carregarTipos() {
@@ -574,6 +649,7 @@
         executar(async () => {
             if (financeiro) {
                 await carregarClientes();
+                await carregarEstoque();
                 await carregarTipos();
                 await carregarProdutos();
                 await carregarPedidos();

@@ -416,6 +416,11 @@
         }
 
         function formatarDisponibilidade(item) {
+            if (typeof item.status === 'string') {
+                const status = item.status.toUpperCase();
+                if (status === 'VENDIDO') { return 'Vendido'; }
+                if (status === 'RESERVADO') { return 'Reservado'; }
+            }
             return obterDisponibilidade(item) ? 'Disponível' : 'Vendido';
         }
 
@@ -456,7 +461,7 @@
                     <td>${item.cor || '—'}</td>
                     <td class="text-muted">${item.dimensoes || item.dimensions || (item.largura && item.altura ? `${item.largura} x ${item.altura}` : '—')}</td>
                     <td>
-                        <span class="badge ${disponibilidade === 'Disponível' ? 'bg-success-subtle' : 'bg-danger-subtle'} rounded-pill">
+                        <span class="badge ${disponibilidade === 'Disponível' ? 'bg-success-subtle' : disponibilidade === 'Reservado' ? 'bg-warning-subtle' : 'bg-danger-subtle'} rounded-pill">
                             ${disponibilidade}
                         </span>
                     </td>
@@ -478,6 +483,12 @@
             return lista.filter(item => obterDisponibilidade(item)).length;
         }
 
+        function contarVendidos(lista) {
+            return lista.filter(item =>
+                typeof item.status === 'string' && item.status.toUpperCase() === 'VENDIDO'
+            ).length;
+        }
+
         async function carregarDashboard() {
             try {
                 const blocosResposta = await api('/blocos');
@@ -492,8 +503,8 @@
                 const blocosDisponiveis = contarDisponiveis(blocos);
                 const chapasDisponiveis = contarDisponiveis(chapas);
 
-                const blocosVendidos = totalBlocos - blocosDisponiveis;
-                const chapasVendidas = totalChapas - chapasDisponiveis;
+                const blocosVendidos = contarVendidos(blocos);
+                const chapasVendidas = contarVendidos(chapas);
 
                 document.getElementById('total-blocos').textContent = totalBlocos;
                 document.getElementById('total-chapas').textContent = totalChapas;
