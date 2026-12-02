@@ -9,7 +9,7 @@ import { UsuarioModule } from "./usuario/usuario.module";
 import { ClienteModule } from "./Cliente/cliente.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { VendasModule } from "./vendas/vendas.module";
-import { FinanceiroModule } from "./financeiro/financeiro.module";
+import { FaturamentoModule } from "./faturamento/faturamento.module";
 
 @Module({
   imports: [
@@ -24,7 +24,7 @@ import { FinanceiroModule } from "./financeiro/financeiro.module";
     ChapasModule,
     ClienteModule,
     VendasModule,
-    FinanceiroModule,
+    FaturamentoModule,
   ],
   controllers: [AppController],
   providers: [AppService],

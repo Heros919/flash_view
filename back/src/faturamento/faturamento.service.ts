@@ -8,7 +8,7 @@ import * as bcrypt from "bcrypt";
 import { PrismaService } from "../prisma/prisma.service";
 
 @Injectable()
-export class FinanceiroService {
+export class FaturamentoService {
   constructor(private readonly prisma: PrismaService) {}
 
   async listar() {
@@ -75,7 +75,7 @@ export class FinanceiroService {
     });
 
     if (!existente) {
-      throw new NotFoundException("Conta Financeiro não encontrada.");
+      throw new NotFoundException("Conta Faturamento não encontrada.");
     }
 
     const email = dados.email?.trim().toLowerCase();

@@ -196,7 +196,7 @@
                         <label class="form-label d-block mb-2">Perfil de Acesso</label>
                         <div class="d-flex gap-2 perfil-selector" id="perfilSelector">
                             <button type="button" class="btn btn-outline-secondary flex-fill">Administrador</button>
-                            <button type="button" class="btn btn-outline-secondary flex-fill">Financeiro</button>
+                            <button type="button" class="btn btn-outline-secondary flex-fill">Faturamento</button>
                             <button type="button" class="btn btn-outline-secondary flex-fill active">Funcionário</button>
                         </div>
                     </div>
@@ -247,8 +247,8 @@
                 const perfil = btn.textContent.trim().toLowerCase();
                 if (perfil === 'administrador') {
                     window.location.href = 'bootstrap-admin.html';
-                } else if (perfil === 'financeiro') {
-                    window.location.href = 'bootstrap-financeiro.html';
+                } else if (perfil === 'faturamento') {
+                    window.location.href = 'bootstrap-faturamento.html';
                 }
             });
         });
@@ -295,7 +295,7 @@
 
                 localStorage.setItem('token', token);
 
-                const usuario = resposta.usuario || resposta.financeiro || resposta.funcionario;
+                const usuario = resposta.usuario || resposta.faturamento || resposta.funcionario;
                 if (usuario) {
                     localStorage.setItem('usuario', JSON.stringify(usuario));
                     localStorage.setItem('usuarioId', String(usuario.id));

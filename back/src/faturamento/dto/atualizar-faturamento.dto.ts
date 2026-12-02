@@ -7,7 +7,7 @@ import {
   MinLength,
 } from "class-validator";
 
-export class AtualizarFinanceiroDto {
+export class AtualizarFaturamentoDto {
   @IsOptional()
   @IsString()
   @MinLength(2)

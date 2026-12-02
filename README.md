@@ -159,8 +159,8 @@ Pesquisar   Pesquisar
 ## Contas de acesso
 
 As contas de Administrador permanecem na tabela `usuario`. As contas de
-Financeiro são armazenadas separadamente na tabela `financeiro`; a migração do
-backend transfere as contas Financeiro existentes e atualiza o vínculo dos
+Faturamento são armazenadas separadamente na tabela `financeiro`; a migração do
+backend transfere as contas Faturamento existentes e atualiza o vínculo dos
 pedidos para preservar seu responsável.
 
 ---
@@ -254,7 +254,7 @@ POST   /usuarios
 PATCH  /usuarios/:id
 DELETE /usuarios/:id
 POST   /auth/bootstrap-admin
-POST   /auth/bootstrap-financeiro
+POST   /auth/bootstrap-faturamento
 ```
 
 ### 5. Clientes, produtos e pedidos
@@ -299,17 +299,17 @@ Se trata do principal usuário do sistema, onde ele cria a conta e pode cadastra
 Ao criar uma conta, cada funcionário ganha um ID próprio. Esse ID é retornado no login e mostrado no dashboard; os formulários de bloco e chapa o preenchem automaticamente. O backend usa o funcionário autenticado como responsável pelo cadastro.
 
 
-## Financeiro e Administrador
+## Faturamento e Administrador
 
 Com a ajuda de nosso orientador, adicionamos a opção do usuário ter essas duas novas opções.
 
-O Financeiro herda os mesmos direitos de cadastro de blocos e chapas. Para esses cadastros, informa o ID do funcionário responsável. Também pode cadastrar clientes, tipos e produtos/serviços e registrar pedidos, que ficam vinculados à sua conta.
+O Faturamento herda os mesmos direitos de cadastro de blocos e chapas. Para esses cadastros, informa o ID do funcionário responsável. Também pode cadastrar clientes, tipos e produtos/serviços e registrar pedidos, que ficam vinculados à sua conta.
 
-O Administrador pode criar, listar, atualizar, ativar/desativar contas Financeiro e Administrador. A exclusão desativa a conta para preservar o histórico dos pedidos; não é permitido desativar a própria conta nem o último Administrador ativo.
+O Administrador pode criar, listar, atualizar, ativar/desativar contas Faturamento e Administrador. A exclusão desativa a conta para preservar o histórico dos pedidos; não é permitido desativar a própria conta nem o último Administrador ativo.
 
 ### Endpoints de gestão
 
-Os endpoints de gestão exigem autenticação por token. Os endpoints de clientes, catálogo e pedidos são destinados ao Financeiro e ao Administrador; a gestão de contas é exclusiva do Administrador.
+Os endpoints de gestão exigem autenticação por token. Os endpoints de clientes, catálogo e pedidos são destinados ao Faturamento e ao Administrador; a gestão de contas é exclusiva do Administrador.
 
 ```text
 GET    /cliente
@@ -328,7 +328,7 @@ DELETE /usuarios/:id
 POST   /auth/bootstrap-admin
 ```
 
-O cadastro público cria apenas Funcionários. O acesso do Administrador é configurado separadamente em `/bootstrap-admin.html`, e o acesso Financeiro em `/bootstrap-financeiro.html`. Ambas as páginas usam `ADMIN_BOOTSTRAP_KEY`, com pelo menos 32 caracteres. Em produção, configure essa variável nas variáveis de ambiente do serviço de backend (por exemplo, em Render: **Environment**); o `.env` local não é enviado automaticamente no deploy. A chave digitada na tela deve ser exatamente a mesma, sem aspas adicionadas. Se alterar a variável, salve e reinicie/reimplante o backend antes de tentar novamente. A tela do Administrador atualiza a conta ativa existente ou cria uma se ainda não existir, enquanto a tela Financeiro cria ou atualiza a conta Financeiro. Depois de confirmar os acessos, remova a chave da configuração do serviço e reinicie o backend. A partir daí, o Administrador pode gerenciar outras contas na área de gestão.
+O cadastro público cria apenas Funcionários. O acesso do Administrador é configurado separadamente em `/bootstrap-admin.html`, e o acesso Faturamento em `/bootstrap-faturamento.html`. Ambas as páginas usam `ADMIN_BOOTSTRAP_KEY`, com pelo menos 32 caracteres. Em produção, configure essa variável nas variáveis de ambiente do serviço de backend (por exemplo, em Render: **Environment**); o `.env` local não é enviado automaticamente no deploy. A chave digitada na tela deve ser exatamente a mesma, sem aspas adicionadas. Se alterar a variável, salve e reinicie/reimplante o backend antes de tentar novamente. A tela do Administrador atualiza a conta ativa existente ou cria uma se ainda não existir, enquanto a tela Faturamento cria ou atualiza a conta Faturamento. Depois de confirmar os acessos, remova a chave da configuração do serviço e reinicie o backend. A partir daí, o Administrador pode gerenciar outras contas na área de gestão.
  
 
 ## Estrutura do Projeto NestJS

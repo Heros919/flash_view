@@ -38,9 +38,9 @@ export class AuthController {
     return this.authService.bootstrapAdministrador(dto, dto.chave);
   }
 
-  @Post("bootstrap-financeiro")
-  bootstrapFinanceiro(@Body() dto: BootstrapContaDto) {
-    return this.authService.bootstrapFinanceiro(dto, dto.chave);
+  @Post(["bootstrap-faturamento", "bootstrap-financeiro"])
+  bootstrapFaturamento(@Body() dto: BootstrapContaDto) {
+    return this.authService.bootstrapFaturamento(dto, dto.chave);
   }
 
   @Post("login")

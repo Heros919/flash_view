@@ -1,14 +1,14 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import * as bcrypt from "bcrypt";
 import { PrismaService } from "../prisma/prisma.service";
-import { FinanceiroService } from "./financeiro.service";
+import { FaturamentoService } from "./faturamento.service";
 
 jest.mock("../prisma/prisma.service", () => ({
   PrismaService: class PrismaService {},
 }));
 
-describe("FinanceiroService", () => {
-  let service: FinanceiroService;
+describe("FaturamentoService", () => {
+  let service: FaturamentoService;
   const prisma = {
     funcionario: { findFirst: jest.fn() },
     usuario: { findFirst: jest.fn() },
@@ -29,12 +29,12 @@ describe("FinanceiroService", () => {
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
-        FinanceiroService,
+        FaturamentoService,
         { provide: PrismaService, useValue: prisma },
       ],
     }).compile();
 
-    service = module.get<FinanceiroService>(FinanceiroService);
+    service = module.get<FaturamentoService>(FaturamentoService);
   });
 
   it("creates a finance account in the dedicated table with a hashed password", async () => {

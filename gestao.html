@@ -20,7 +20,7 @@
 
         <div id="mensagem" class="alert d-none" role="status" aria-live="polite"></div>
 
-        <section id="area-financeiro" class="d-none">
+        <section id="area-faturamento" class="d-none">
             <h2 class="h4">Estoque de blocos e chapas</h2>
             <p class="text-secondary">Somente itens disponíveis podem ser marcados como vendidos.</p>
             <h3 class="h5 mt-3">Blocos</h3>
@@ -161,32 +161,32 @@
                 </table>
             </div>
 
-            <h2 class="h4 mt-5">Contas de Financeiro</h2>
-            <form id="form-financeiro" class="card card-body mb-4">
+            <h2 class="h4 mt-5">Contas de Faturamento</h2>
+            <form id="form-faturamento" class="card card-body mb-4">
                 <div class="row g-3">
                     <div class="col-md-3">
-                        <label class="form-label" for="financeiro-cpf">CPF</label>
-                        <input class="form-control" id="financeiro-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+                        <label class="form-label" for="faturamento-cpf">CPF</label>
+                        <input class="form-control" id="faturamento-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label" for="financeiro-nome">Nome</label>
-                        <input class="form-control" id="financeiro-nome" maxlength="150" required>
+                        <label class="form-label" for="faturamento-nome">Nome</label>
+                        <input class="form-control" id="faturamento-nome" maxlength="150" required>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label" for="financeiro-email">E-mail</label>
-                        <input class="form-control" id="financeiro-email" type="email" maxlength="255" required>
+                        <label class="form-label" for="faturamento-email">E-mail</label>
+                        <input class="form-control" id="faturamento-email" type="email" maxlength="255" required>
                     </div>
                     <div class="col-md-3">
-                        <label class="form-label" for="financeiro-senha">Senha</label>
-                        <input class="form-control" id="financeiro-senha" type="password" minlength="8" required>
+                        <label class="form-label" for="faturamento-senha">Senha</label>
+                        <input class="form-control" id="faturamento-senha" type="password" minlength="8" required>
                     </div>
                 </div>
-                <button class="btn btn-primary align-self-start mt-3" type="submit">Criar conta Financeiro</button>
+                <button class="btn btn-primary align-self-start mt-3" type="submit">Criar conta Faturamento</button>
             </form>
             <div class="table-responsive">
                 <table class="table table-striped">
                     <thead><tr><th>Nome</th><th>E-mail</th><th>Status</th><th>Ações</th></tr></thead>
-                    <tbody id="financeiros-lista"></tbody>
+                    <tbody id="faturamentos-lista"></tbody>
                 </table>
             </div>
 
@@ -230,7 +230,7 @@
         const mensagem = document.getElementById('mensagem');
         const usuarioAtual = JSON.parse(localStorage.getItem('usuario') || 'null');
         const papelAtual = usuarioAtual?.papel;
-        const financeiro = papelAtual === 'FINANCEIRO';
+        const faturamento = papelAtual === 'FINANCEIRO';
         const administrador = papelAtual === 'ADMINISTRADOR';
         let clientes = [];
         let tipos = [];
@@ -461,40 +461,40 @@
             });
         }
 
-        async function carregarFinanceiros() {
-            const financeiros = await api('/financeiros');
-            const tbody = document.getElementById('financeiros-lista');
+        async function carregarFaturamentos() {
+            const faturamentos = await api('/faturamentos');
+            const tbody = document.getElementById('faturamentos-lista');
             tbody.replaceChildren();
-            financeiros.forEach(financeiro => {
+            faturamentos.forEach(faturamento => {
                 const linha = document.createElement('tr');
-                adicionarCelula(linha, financeiro.nome);
-                adicionarCelula(linha, financeiro.email);
-                adicionarCelula(linha, financeiro.ativo ? 'Ativa' : 'Desativada');
+                adicionarCelula(linha, faturamento.nome);
+                adicionarCelula(linha, faturamento.email);
+                adicionarCelula(linha, faturamento.ativo ? 'Ativa' : 'Desativada');
                 const acoes = document.createElement('td');
                 const alternar = document.createElement('button');
                 alternar.type = 'button';
                 alternar.className = 'btn btn-sm btn-outline-secondary me-2';
-                alternar.textContent = financeiro.ativo ? 'Desativar' : 'Ativar';
+                alternar.textContent = faturamento.ativo ? 'Desativar' : 'Ativar';
                 alternar.addEventListener('click', async () => {
                     await executar(async () => {
-                        await api(`/financeiros/${financeiro.id}`, {
+                        await api(`/faturamentos/${faturamento.id}`, {
                             method: 'PATCH',
-                            body: JSON.stringify({ ativo: !financeiro.ativo })
+                            body: JSON.stringify({ ativo: !faturamento.ativo })
                         });
-                        await carregarFinanceiros();
+                        await carregarFaturamentos();
                     });
                 });
                 acoes.append(alternar);
-                if (financeiro.ativo) {
+                if (faturamento.ativo) {
                     const excluir = document.createElement('button');
                     excluir.type = 'button';
                     excluir.className = 'btn btn-sm btn-outline-danger';
                     excluir.textContent = 'Excluir';
                     excluir.addEventListener('click', async () => {
-                        if (!confirm(`Desativar a conta de ${financeiro.nome}?`)) return;
+                        if (!confirm(`Desativar a conta de ${faturamento.nome}?`)) return;
                         await executar(async () => {
-                            await api(`/financeiros/${financeiro.id}`, { method: 'DELETE' });
-                            await carregarFinanceiros();
+                            await api(`/faturamentos/${faturamento.id}`, { method: 'DELETE' });
+                            await carregarFaturamentos();
                         });
                     });
                     acoes.append(excluir);
@@ -513,12 +513,12 @@
             }
         }
 
-        if (!localStorage.getItem('token') || (!financeiro && !administrador)) {
+        if (!localStorage.getItem('token') || (!faturamento && !administrador)) {
             window.location.replace('login.html');
         } else {
             document.getElementById('papel-atual').textContent =
-                `${usuarioAtual.nome} — ${financeiro ? 'Financeiro' : 'Administrador'}`;
-            document.getElementById(financeiro ? 'area-financeiro' : 'area-administrador').classList.remove('d-none');
+                `${usuarioAtual.nome} — ${faturamento ? 'Faturamento' : 'Administrador'}`;
+            document.getElementById(faturamento ? 'area-faturamento' : 'area-administrador').classList.remove('d-none');
         }
 
         document.getElementById('sair').addEventListener('click', () => {
@@ -610,20 +610,20 @@
             });
         });
 
-        document.getElementById('form-financeiro').addEventListener('submit', event => {
+        document.getElementById('form-faturamento').addEventListener('submit', event => {
             event.preventDefault();
             executar(async () => {
-                await api('/financeiros', {
+                await api('/faturamentos', {
                     method: 'POST',
                     body: JSON.stringify({
-                        cpf: document.getElementById('financeiro-cpf').value,
-                        nome: document.getElementById('financeiro-nome').value.trim(),
-                        email: document.getElementById('financeiro-email').value.trim(),
-                        senha: document.getElementById('financeiro-senha').value
+                        cpf: document.getElementById('faturamento-cpf').value,
+                        nome: document.getElementById('faturamento-nome').value.trim(),
+                        email: document.getElementById('faturamento-email').value.trim(),
+                        senha: document.getElementById('faturamento-senha').value
                     })
                 });
                 event.target.reset();
-                await carregarFinanceiros();
+                await carregarFaturamentos();
             });
         });
 
@@ -647,7 +647,7 @@
         });
 
         executar(async () => {
-            if (financeiro) {
+            if (faturamento) {
                 await carregarClientes();
                 await carregarEstoque();
                 await carregarTipos();
@@ -655,7 +655,7 @@
                 await carregarPedidos();
             } else if (administrador) {
                 await carregarClientes();
-                await Promise.all([carregarUsuarios(), carregarFinanceiros(), carregarFuncionarios()]);
+                await Promise.all([carregarUsuarios(), carregarFaturamentos(), carregarFuncionarios()]);
             }
         });
     </script>

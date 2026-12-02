@@ -28,7 +28,7 @@ export class AuthService {
 
     if (papel !== PapelConta.FUNCIONARIO) {
       throw new ForbiddenException(
-        "Somente um administrador pode criar contas Financeiro ou Administrador.",
+        "Somente um administrador pode criar contas Faturamento ou Administrador.",
       );
     }
 
@@ -271,7 +271,8 @@ export class AuthService {
       : await this.prisma.financeiro.create({ data });
 
     return {
-      mensagem: "Acesso do Financeiro configurado com sucesso.",
+      mensagem: "Acesso do Faturamento configurado com sucesso.",
+      faturamento: this.dadosPublicosFinanceiro(financeiro),
       financeiro: this.dadosPublicosFinanceiro(financeiro),
     };
   }
@@ -421,6 +422,7 @@ export class AuthService {
         access_token: await this.jwtService.signAsync(
           payloadFinanceiro,
         ),
+        faturamento: this.dadosPublicosFinanceiro(financeiro),
         financeiro: this.dadosPublicosFinanceiro(financeiro),
       };
     }
