@@ -289,7 +289,7 @@
                 </tr>
             </thead>
 
-            <tbody id="tbody-historico">
+            <tbody id="tbody-registros">
                 <tr>
                     <td colspan="8" class="text-center">
                         Carregando...
@@ -600,11 +600,11 @@
         }
 
 
-        async function carregarHistorico() {
+        async function carregarRegistros() {
 
             const tbody =
                 document.getElementById(
-                    'tbody-historico'
+                    'tbody-registros'
                 );
 
             tbody.innerHTML = `
@@ -886,7 +886,7 @@
             } catch (error) {
 
                 console.error(
-                    'Erro ao carregar histórico:',
+                    'Erro ao carregar registros:',
                     error
                 );
 
@@ -980,7 +980,7 @@
                 );
 
 
-                await carregarHistorico();
+                await carregarRegistros();
 
 
             } catch (error) {
@@ -1000,22 +1000,22 @@
 
         filtroInput?.addEventListener(
             'input',
-            carregarHistorico
+            carregarRegistros
         );
 
         filtroTipo?.addEventListener(
             'change',
-            carregarHistorico
+            carregarRegistros
         );
 
         filtroMaterial?.addEventListener(
             'change',
-            carregarHistorico
+            carregarRegistros
         );
 
         filtroCor?.addEventListener(
             'change',
-            carregarHistorico
+            carregarRegistros
         );
 
 
@@ -1034,12 +1034,12 @@
                 filtroCor.value =
                     'todos';
 
-                carregarHistorico();
+                carregarRegistros();
             }
         );
 
 
-        carregarHistorico();
+        carregarRegistros();
 
     </script>
 

@@ -228,7 +228,7 @@
 
         <div class="col-12 mt-4">
             <button type="submit" id="btn-salvar" class="btn btn-primary">Salvar Alterações</button>
-            <a href="historicoBlocosChapas.html" class="btn btn-secondary">Voltar</a>
+            <a href="lista-registros.html" class="btn btn-secondary">Voltar</a>
         </div>
     </form>
 
@@ -257,7 +257,7 @@
         async function carregarChapa() {
             if (!chapaId) {
                 alert('Chapa não informada.');
-                window.location.href = 'historicoBlocosChapas.html';
+                window.location.href = 'lista-registros.html';
                 return;
             }
 
@@ -280,7 +280,7 @@
             } catch (error) {
                 console.error('Erro ao carregar chapa:', error);
                 alert('Erro ao carregar os dados da chapa: ' + error.message);
-                window.location.href = 'historicoBlocosChapas.html';
+                window.location.href = 'lista-registros.html';
             }
         }
 
@@ -322,7 +322,7 @@
                 mostrarMensagem('Chapa atualizada com sucesso!', 'success');
 
                 setTimeout(() => {
-                    window.location.href = 'historicoBlocosChapas.html';
+                    window.location.href = 'lista-registros.html';
                 }, 1000);
             } catch (error) {
                 console.error('Erro ao atualizar chapa:', error);
