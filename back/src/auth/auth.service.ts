@@ -1,17 +1,16 @@
-
 import {
   ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
-  ServiceUnavailableException,
   UnauthorizedException,
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import * as bcrypt from "bcrypt";
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import { PrismaService } from "../prisma/prisma.service";
+import type { Prisma } from "../generated/prisma/client";
 import { PapelConta } from "../generated/prisma/enums";
 import { RegistroDto } from "./dto/registro.dto";
 import { LoginDto } from "./dto/login.dto";
@@ -40,21 +39,18 @@ export class AuthService {
       throw new ConflictException("O CPF deve conter 11 números.");
     }
 
-    const [
-      funcionarioExistente,
-      usuarioExistente,
-      financeiroExistente,
-    ] = await Promise.all([
-      this.prisma.funcionario.findFirst({
-        where: { OR: [{ email }, { cpf }] },
-      }),
-      this.prisma.usuario.findFirst({
-        where: { OR: [{ email }, { cpf }] },
-      }),
-      this.prisma.financeiro.findFirst({
-        where: { OR: [{ email }, { cpf }] },
-      }),
-    ]);
+    const [funcionarioExistente, usuarioExistente, financeiroExistente] =
+      await Promise.all([
+        this.prisma.funcionario.findFirst({
+          where: { OR: [{ email }, { cpf }] },
+        }),
+        this.prisma.usuario.findFirst({
+          where: { OR: [{ email }, { cpf }] },
+        }),
+        this.prisma.financeiro.findFirst({
+          where: { OR: [{ email }, { cpf }] },
+        }),
+      ]);
 
     if (funcionarioExistente || usuarioExistente || financeiroExistente) {
       if (
@@ -116,63 +112,13 @@ export class AuthService {
     });
   }
 
-  async bootstrapAdministrador(dto: RegistroDto, chave: string) {
-    this.validarChaveBootstrap(chave);
-
-    const contaExistente = await this.prisma.usuario.findFirst({
-      where: {
-        papel: PapelConta.ADMINISTRADOR,
-        ativo: true,
-      },
-      orderBy: { id: "asc" },
-    });
-
+  async bootstrapAdministrador(dto: RegistroDto) {
     const cpf = dto.cpf.replace(/\D/g, "");
     const nome = dto.nome.trim();
     const email = dto.email.trim().toLowerCase();
 
     if (!/^\d{11}$/.test(cpf)) {
       throw new ConflictException("O CPF deve conter 11 números.");
-    }
-
-    const [
-      funcionarioComEmail,
-      funcionarioComCpf,
-      financeiroComEmail,
-      financeiroComCpf,
-      usuarioComEmail,
-      usuarioComCpf,
-    ] = await Promise.all([
-      this.prisma.funcionario.findFirst({ where: { email } }),
-      this.prisma.funcionario.findFirst({ where: { cpf } }),
-      this.prisma.financeiro.findFirst({ where: { email } }),
-      this.prisma.financeiro.findFirst({ where: { cpf } }),
-      this.prisma.usuario.findFirst({ where: { email } }),
-      this.prisma.usuario.findFirst({ where: { cpf } }),
-    ]);
-
-    if (
-      funcionarioComEmail ||
-      funcionarioComCpf ||
-      financeiroComEmail ||
-      financeiroComCpf
-    ) {
-      throw new ConflictException(
-        funcionarioComEmail || financeiroComEmail
-          ? "Já existe uma conta com este e-mail."
-          : "Já existe uma conta com este CPF.",
-      );
-    }
-
-    if (
-      (usuarioComEmail && usuarioComEmail.id !== contaExistente?.id) ||
-      (usuarioComCpf && usuarioComCpf.id !== contaExistente?.id)
-    ) {
-      throw new ConflictException(
-        usuarioComEmail && usuarioComEmail.id !== contaExistente?.id
-          ? "Já existe uma conta com este e-mail."
-          : "Já existe uma conta com este CPF.",
-      );
     }
 
     const data = {
@@ -184,14 +130,65 @@ export class AuthService {
       ativo: true,
     };
 
-    const usuario = contaExistente
-      ? await this.prisma.usuario.update({
-          where: { id: contaExistente.id },
-          data,
-        })
-      : await this.prisma.usuario.create({ data });
+    const usuario = await this.prisma.$transaction(
+      async (tx) => {
+        const contaExistente = await tx.usuario.findFirst({
+          where: {
+            papel: PapelConta.ADMINISTRADOR,
+            ativo: true,
+          },
+          orderBy: { id: "asc" },
+        });
 
-    await this.sincronizarAdminComUsuario(usuario);
+        if (contaExistente) {
+          throw new ConflictException(
+            "Um administrador já está configurado. Use o acesso existente.",
+          );
+        }
+
+        const [
+          funcionarioComEmail,
+          funcionarioComCpf,
+          financeiroComEmail,
+          financeiroComCpf,
+          usuarioComEmail,
+          usuarioComCpf,
+        ] = await Promise.all([
+          tx.funcionario.findFirst({ where: { email } }),
+          tx.funcionario.findFirst({ where: { cpf } }),
+          tx.financeiro.findFirst({ where: { email } }),
+          tx.financeiro.findFirst({ where: { cpf } }),
+          tx.usuario.findFirst({ where: { email } }),
+          tx.usuario.findFirst({ where: { cpf } }),
+        ]);
+
+        if (
+          funcionarioComEmail ||
+          funcionarioComCpf ||
+          financeiroComEmail ||
+          financeiroComCpf
+        ) {
+          throw new ConflictException(
+            funcionarioComEmail || financeiroComEmail
+              ? "Já existe uma conta com este e-mail."
+              : "Já existe uma conta com este CPF.",
+          );
+        }
+
+        if (usuarioComEmail || usuarioComCpf) {
+          throw new ConflictException(
+            usuarioComEmail
+              ? "Já existe uma conta com este e-mail."
+              : "Já existe uma conta com este CPF.",
+          );
+        }
+
+        const criado = await tx.usuario.create({ data });
+        await this.sincronizarAdminComUsuario(criado, tx);
+        return criado;
+      },
+      { isolationLevel: "Serializable" },
+    );
 
     return {
       mensagem: "Acesso do Administrador configurado com sucesso.",
@@ -199,92 +196,32 @@ export class AuthService {
     };
   }
 
-  async bootstrapFinanceiro(dto: RegistroDto, chave: string) {
-    this.validarChaveBootstrap(chave);
-
-    const contaExistente = await this.prisma.financeiro.findFirst({
-      where: { ativo: true },
-      orderBy: { id: "asc" },
+  async statusCadastroAdministrador() {
+    const administrador = await this.prisma.usuario.findFirst({
+      where: {
+        papel: PapelConta.ADMINISTRADOR,
+        ativo: true,
+      },
+      select: { id: true },
     });
 
-    const cpf = dto.cpf.replace(/\D/g, "");
-    const nome = dto.nome.trim();
-    const email = dto.email.trim().toLowerCase();
-
-    if (!/^\d{11}$/.test(cpf)) {
-      throw new ConflictException("O CPF deve conter 11 números.");
-    }
-
-    const [
-      funcionarioComEmail,
-      funcionarioComCpf,
-      usuarioComEmail,
-      usuarioComCpf,
-      financeiroComEmail,
-      financeiroComCpf,
-    ] = await Promise.all([
-      this.prisma.funcionario.findFirst({ where: { email } }),
-      this.prisma.funcionario.findFirst({ where: { cpf } }),
-      this.prisma.usuario.findFirst({ where: { email } }),
-      this.prisma.usuario.findFirst({ where: { cpf } }),
-      this.prisma.financeiro.findFirst({ where: { email } }),
-      this.prisma.financeiro.findFirst({ where: { cpf } }),
-    ]);
-
-    if (
-      funcionarioComEmail ||
-      funcionarioComCpf ||
-      usuarioComEmail ||
-      usuarioComCpf
-    ) {
-      throw new ConflictException(
-        funcionarioComEmail || usuarioComEmail
-          ? "Já existe uma conta com este e-mail."
-          : "Já existe uma conta com este CPF.",
-      );
-    }
-
-    if (
-      (financeiroComEmail && financeiroComEmail.id !== contaExistente?.id) ||
-      (financeiroComCpf && financeiroComCpf.id !== contaExistente?.id)
-    ) {
-      throw new ConflictException(
-        financeiroComEmail && financeiroComEmail.id !== contaExistente?.id
-          ? "Já existe uma conta com este e-mail."
-          : "Já existe uma conta com este CPF.",
-      );
-    }
-
-    const data = {
-      cpf,
-      nome,
-      email,
-      senha_hash: await bcrypt.hash(dto.senha, 10),
-      ativo: true,
-    };
-
-    const financeiro = contaExistente
-      ? await this.prisma.financeiro.update({
-          where: { id: contaExistente.id },
-          data,
-        })
-      : await this.prisma.financeiro.create({ data });
-
     return {
-      mensagem: "Acesso do Financeiro configurado com sucesso.",
-      financeiro: this.dadosPublicosFinanceiro(financeiro),
+      configuracaoDisponivel: !administrador,
     };
   }
 
-  private async sincronizarAdminComUsuario(usuario: {
-    id: number;
-    nome: string;
-    email: string;
-    cpf: string;
-  }) {
+  private async sincronizarAdminComUsuario(
+    usuario: {
+      id: number;
+      nome: string;
+      email: string;
+      cpf: string;
+    },
+    banco: Pick<Prisma.TransactionClient, "admin"> = this.prisma,
+  ) {
     const senhaPadrao = await bcrypt.hash(`${usuario.email}:${usuario.id}`, 10);
 
-    await this.prisma.admin.upsert({
+    await banco.admin.upsert({
       where: { email: usuario.email },
       update: { nome: usuario.nome },
       create: {
@@ -334,28 +271,6 @@ export class AuthService {
     });
   }
 
-  private validarChaveBootstrap(chave: string) {
-    const chaveConfigurada = process.env.ADMIN_BOOTSTRAP_KEY?.trim();
-
-    if (!chaveConfigurada) {
-      throw new ServiceUnavailableException(
-        "ADMIN_BOOTSTRAP_KEY não foi configurada.",
-      );
-    }
-
-    const chaveRecebida = Buffer.from(chave.trim());
-    const chaveEsperada = Buffer.from(chaveConfigurada);
-
-    if (
-      chaveRecebida.length !== chaveEsperada.length ||
-      !timingSafeEqual(chaveRecebida, chaveEsperada)
-    ) {
-      throw new UnauthorizedException(
-        "Chave de configuração inválida.",
-      );
-    }
-  }
-
   async login(dto: LoginDto) {
     const email = dto.email.trim().toLowerCase();
 
@@ -364,10 +279,7 @@ export class AuthService {
     });
 
     if (funcionario) {
-      const senhaValida = await bcrypt.compare(
-        dto.senha,
-        funcionario.senha,
-      );
+      const senhaValida = await bcrypt.compare(dto.senha, funcionario.senha);
 
       if (!senhaValida) {
         throw new UnauthorizedException("E-mail ou senha inválidos.");
@@ -418,17 +330,12 @@ export class AuthService {
       };
 
       return {
-        access_token: await this.jwtService.signAsync(
-          payloadFinanceiro,
-        ),
+        access_token: await this.jwtService.signAsync(payloadFinanceiro),
         financeiro: this.dadosPublicosFinanceiro(financeiro),
       };
     }
 
-    const senhaValida = await bcrypt.compare(
-      dto.senha,
-      usuario.senha_hash,
-    );
+    const senhaValida = await bcrypt.compare(dto.senha, usuario.senha_hash);
 
     if (!senhaValida) {
       throw new UnauthorizedException("E-mail ou senha inválidos.");
@@ -458,10 +365,7 @@ export class AuthService {
       return null;
     }
 
-    const senhaValida = await bcrypt.compare(
-      senha,
-      funcionario.senha,
-    );
+    const senhaValida = await bcrypt.compare(senha, funcionario.senha);
 
     if (!senhaValida) {
       return null;

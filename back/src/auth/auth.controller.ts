@@ -14,7 +14,6 @@ import { RolesGuard } from "./guard/roles.guard";
 import { Papeis } from "./decorators/roles.decorator";
 import { RegistroDto } from "./dto/registro.dto";
 import { LoginDto } from "./dto/login.dto";
-import { BootstrapContaDto } from "./dto/bootstrap-conta.dto";
 import { Papel } from "../usuario/usuario.service";
 
 @Controller("auth")
@@ -34,13 +33,13 @@ export class AuthController {
   }
 
   @Post("bootstrap-admin")
-  bootstrapAdmin(@Body() dto: BootstrapContaDto) {
-    return this.authService.bootstrapAdministrador(dto, dto.chave);
+  bootstrapAdmin(@Body() dto: RegistroDto) {
+    return this.authService.bootstrapAdministrador(dto);
   }
 
-  @Post("bootstrap-financeiro")
-  bootstrapFinanceiro(@Body() dto: BootstrapContaDto) {
-    return this.authService.bootstrapFinanceiro(dto, dto.chave);
+  @Get("admin-status")
+  adminStatus() {
+    return this.authService.statusCadastroAdministrador();
   }
 
   @Post("login")

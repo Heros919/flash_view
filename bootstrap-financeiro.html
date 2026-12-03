@@ -289,7 +289,7 @@
                         <img src="assets/logoFlashViewRecortada.png" alt="Logo Flash View" style="width: 120px; margin-bottom: 1rem;">
                         <h1>Flash View</h1>
                         <h2>Acesso Financeiro</h2>
-                        <p>Entre na sua conta ou configure o acesso inicial do Financeiro.</p>
+                        <p>Entre com sua conta. Novas contas Financeiro são criadas por um Administrador na área de gestão.</p>
                     </header>
 
                     <div class="mb-4">
@@ -299,11 +299,6 @@
                             <button type="button" class="btn btn-outline-secondary flex-fill active" onclick="window.location.href='bootstrap-financeiro.html'">Financeiro</button>
                             <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='cadastro-usuario.html'">Funcionário</button>
                         </div>
-                    </div>
-
-                    <div class="d-flex gap-2 modo-selector mb-4" role="tablist" aria-label="Ação da conta">
-                        <button type="button" class="btn flex-fill active" data-modo="login" role="tab" aria-selected="true">Entrar</button>
-                        <button type="button" class="btn flex-fill" data-modo="configurar" role="tab" aria-selected="false">Configurar acesso</button>
                     </div>
 
                     <section id="painel-login">
@@ -320,32 +315,6 @@
                         </form>
                     </section>
 
-                    <section id="painel-configurar" hidden>
-                    <form id="form-financeiro" class="formulario">
-                        <div class="campo">
-                            <label for="financeiro-cpf">CPF (11 números)</label>
-                            <input placeholder="Digite seu CPF" id="financeiro-cpf" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" required>
-                        </div>
-                        <div class="campo">
-                            <label for="financeiro-nome">Nome</label>
-                            <input placeholder="Digite seu nome completo" id="financeiro-nome" maxlength="150" required>
-                        </div>
-                        <div class="campo">
-                            <label for="financeiro-email">E-mail para entrar</label>
-                            <input placeholder="Digite seu e-mail" id="financeiro-email" type="email" maxlength="255" autocomplete="email" required>
-                        </div>
-                        <div class="campo">
-                            <label for="financeiro-senha">Senha (mínimo 8 caracteres)</label>
-                            <input placeholder="Digite sua senha" id="financeiro-senha" type="password" minlength="8" autocomplete="new-password" required>
-                        </div>
-                        <div class="campo">
-                            <label for="financeiro-chave">Chave de configuração do servidor</label>
-                            <input placeholder="Digite a chave de configuração" id="financeiro-chave" type="password" minlength="32" autocomplete="off" required>
-                        </div>
-                        <button type="submit" id="financeiro-botao">Salvar acesso do Financeiro</button>
-                    </form>
-                    </section>
-
                     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
                     <p class="rodape">
                         <a href="login.html">Acessar como Funcionário</a>
@@ -358,26 +327,7 @@
 
     <script src="./js/api.js"></script>
     <script>
-        const form = document.getElementById('form-financeiro');
         const mensagem = document.getElementById('mensagem');
-        const botao = document.getElementById('financeiro-botao');
-        const painelLogin = document.getElementById('painel-login');
-        const painelConfigurar = document.getElementById('painel-configurar');
-
-        document.querySelectorAll('.modo-selector [data-modo]').forEach(opcao => {
-            opcao.addEventListener('click', () => {
-                const modo = opcao.dataset.modo;
-                painelLogin.hidden = modo !== 'login';
-                painelConfigurar.hidden = modo !== 'configurar';
-                document.querySelectorAll('.modo-selector [data-modo]').forEach(botaoModo => {
-                    const ativo = botaoModo === opcao;
-                    botaoModo.classList.toggle('active', ativo);
-                    botaoModo.setAttribute('aria-selected', String(ativo));
-                });
-                mensagem.textContent = '';
-                mensagem.className = 'mensagem';
-            });
-        });
 
         document.getElementById('form-login-financeiro').addEventListener('submit', async event => {
             event.preventDefault();
@@ -416,43 +366,6 @@
             }
         });
 
-        form.addEventListener('submit', async event => {
-            event.preventDefault();
-            mensagem.textContent = '';
-            mensagem.className = 'mensagem';
-            botao.disabled = true;
-            botao.textContent = 'Salvando...';
-            try {
-                const resposta = await fetch('http://localhost:3000/auth/bootstrap-financeiro', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        cpf: document.getElementById('financeiro-cpf').value,
-                        nome: document.getElementById('financeiro-nome').value.trim(),
-                        email: document.getElementById('financeiro-email').value.trim().toLowerCase(),
-                        senha: document.getElementById('financeiro-senha').value,
-                        chave: document.getElementById('financeiro-chave').value
-                    })
-                });
-                const dados = await resposta.json().catch(() => ({}));
-                if (!resposta.ok) {
-                    const detalhe = Array.isArray(dados.message)
-                        ? dados.message.join(' ')
-                        : dados.message;
-                    throw new Error(detalhe || dados.mensagem || `Erro HTTP ${resposta.status}`);
-                }
-                form.reset();
-                document.querySelector('.modo-selector [data-modo="login"]').click();
-                mensagem.textContent = `${dados.mensagem} Agora você pode entrar com o e-mail e senha informados.`;
-                mensagem.className = 'mensagem sucesso';
-            } catch (erro) {
-                mensagem.textContent = erro.message || 'Não foi possível salvar o acesso.';
-                mensagem.className = 'mensagem erro';
-            } finally {
-                botao.disabled = false;
-                botao.textContent = 'Salvar acesso do Financeiro';
-            }
-        });
     </script>
 </body>
 </html>

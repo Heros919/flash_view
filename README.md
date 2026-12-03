@@ -254,7 +254,6 @@ POST   /usuarios
 PATCH  /usuarios/:id
 DELETE /usuarios/:id
 POST   /auth/bootstrap-admin
-POST   /auth/bootstrap-financeiro
 ```
 
 ### 5. Clientes, produtos e pedidos
@@ -325,10 +324,9 @@ GET    /usuarios
 POST   /usuarios
 PATCH  /usuarios/:id
 DELETE /usuarios/:id
-POST   /auth/bootstrap-admin
 ```
 
-O cadastro público cria apenas Funcionários. O acesso do Administrador é configurado separadamente em `/bootstrap-admin.html`, e o acesso Financeiro em `/bootstrap-financeiro.html`. Ambas as páginas usam `ADMIN_BOOTSTRAP_KEY`, com pelo menos 32 caracteres. Em produção, configure essa variável nas variáveis de ambiente do serviço de backend (por exemplo, em Render: **Environment**); o `.env` local não é enviado automaticamente no deploy. A chave digitada na tela deve ser exatamente a mesma, sem aspas adicionadas. Se alterar a variável, salve e reinicie/reimplante o backend antes de tentar novamente. A tela do Administrador atualiza a conta ativa existente ou cria uma se ainda não existir, enquanto a tela Financeiro cria ou atualiza a conta Financeiro. Depois de confirmar os acessos, remova a chave da configuração do serviço e reinicie o backend. A partir daí, o Administrador pode gerenciar outras contas na área de gestão.
+O cadastro público cria apenas Funcionários. O primeiro Administrador configura o acesso uma única vez em `/bootstrap-admin.html`; a API bloqueia novas tentativas depois que uma conta Administrador ativa existe. Depois desse primeiro acesso, novos Administradores e contas Financeiro são criados exclusivamente na área de gestão, que exige autenticação de Administrador. A tela `/bootstrap-financeiro.html` é somente para login.
  
 
 ## Estrutura do Projeto NestJS
