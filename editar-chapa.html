@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,7 +56,8 @@
             margin-bottom: 0.5rem;
         }
 
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             background-color: var(--bg-input) !important;
             border: 1px solid var(--border-color);
             color: #ffffff !important;
@@ -64,7 +66,8 @@
             transition: all 0.2s ease;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             background-color: var(--bg-input) !important;
             border-color: var(--brand-cyan);
             color: #ffffff !important;
@@ -75,7 +78,8 @@
             color: #4a627a;
         }
 
-        .form-control:disabled, .form-control[readonly] {
+        .form-control:disabled,
+        .form-control[readonly] {
             background-color: var(--bg-sidebar) !important;
             color: var(--text-muted) !important;
             cursor: not-allowed;
@@ -88,8 +92,8 @@
         }
 
         input:-webkit-autofill,
-        input:-webkit-autofill:hover, 
-        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
         input:-webkit-autofill:active {
             -webkit-box-shadow: 0 0 0 30px var(--bg-input) inset !important;
             -webkit-text-fill-color: white !important;
@@ -123,7 +127,9 @@
             padding: 0.75rem 2rem;
         }
 
-        .btn-primary:hover, .btn-primary:focus, .btn-primary:disabled {
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:disabled {
             background-color: #00b0d8;
             border-color: #00b0d8;
             color: #000;
@@ -165,10 +171,12 @@
         }
     </style>
 </head>
+
 <body class="container mt-5">
     <div class="d-flex align-items-center gap-3 mb-3">
         <a href="dashboard.html" aria-label="Voltar para dashboard" class="d-inline-flex align-items-center">
-            <img src="assets/logoFlashViewRecortada.png" alt="Flash View" style="max-height: 80px; object-fit: contain;">
+            <img src="assets/logoFlashViewRecortada.png" alt="Flash View"
+                style="max-height: 80px; object-fit: contain;">
         </a>
         <h1 class="mb-0">Editar Chapa</h1>
     </div>
@@ -220,7 +228,7 @@
 
         <div class="col-12 mt-4">
             <button type="submit" id="btn-salvar" class="btn btn-primary">Salvar Alterações</button>
-            <a href="historicoBlocosChapas.html" class="btn btn-secondary">Voltar</a>
+            <a href="lista-registros.html" class="btn btn-secondary">Voltar</a>
         </div>
     </form>
 
@@ -249,7 +257,7 @@
         async function carregarChapa() {
             if (!chapaId) {
                 alert('Chapa não informada.');
-                window.location.href = 'historicoBlocosChapas.html';
+                window.location.href = 'lista-registros.html';
                 return;
             }
 
@@ -272,7 +280,7 @@
             } catch (error) {
                 console.error('Erro ao carregar chapa:', error);
                 alert('Erro ao carregar os dados da chapa: ' + error.message);
-                window.location.href = 'historicoBlocosChapas.html';
+                window.location.href = 'lista-registros.html';
             }
         }
 
@@ -314,7 +322,7 @@
                 mostrarMensagem('Chapa atualizada com sucesso!', 'success');
 
                 setTimeout(() => {
-                    window.location.href = 'historicoBlocosChapas.html';
+                    window.location.href = 'lista-registros.html';
                 }, 1000);
             } catch (error) {
                 console.error('Erro ao atualizar chapa:', error);
@@ -327,4 +335,5 @@
         //carregarChapa();
     </script>
 </body>
+
 </html>

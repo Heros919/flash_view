@@ -6,7 +6,7 @@ import {
   MinLength,
 } from "class-validator";
 
-export class CriarFinanceiroDto {
+export class CriarFaturamentoDto {
   @IsString()
   @Length(11, 11)
   cpf!: string;

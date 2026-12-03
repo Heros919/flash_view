@@ -27,7 +27,7 @@ export class AuthService {
 
     if (papel !== PapelConta.FUNCIONARIO) {
       throw new ForbiddenException(
-        "Somente um administrador pode criar contas Financeiro ou Administrador.",
+        "Somente um administrador pode criar contas Faturamento ou Administrador.",
       );
     }
 
@@ -331,6 +331,7 @@ export class AuthService {
 
       return {
         access_token: await this.jwtService.signAsync(payloadFinanceiro),
+        faturamento: this.dadosPublicosFinanceiro(financeiro),
         financeiro: this.dadosPublicosFinanceiro(financeiro),
       };
     }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flash View - Acesso Financeiro</title>
+    <title>Flash View - Acesso Faturamento</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -205,7 +205,7 @@
             border: 1px solid rgba(25, 135, 84, 0.3);
         }
 
-        #financeiro-botao {
+        #faturamento-botao {
             background: linear-gradient(90deg, var(--brand-yellow) calc(100% - 60px), var(--brand-blue) calc(100% - 60px));
             color: #000000;
             border: none;
@@ -222,7 +222,7 @@
             position: relative;
         }
 
-        #financeiro-botao::after {
+        #faturamento-botao::after {
             content: "\F138";
             font-family: "bootstrap-icons";
             position: absolute;
@@ -234,11 +234,11 @@
             font-weight: normal;
         }
 
-        #financeiro-botao:hover:not(:disabled) {
+        #faturamento-botao:hover:not(:disabled) {
             opacity: 0.9;
         }
 
-        #financeiro-botao:disabled {
+        #faturamento-botao:disabled {
             opacity: 0.6;
             cursor: not-allowed;
         }
@@ -289,29 +289,29 @@
                         <img src="assets/logoFlashViewRecortada.png" alt="Logo Flash View" style="width: 120px; margin-bottom: 1rem;">
                         <h1>Flash View</h1>
                         <h2>Acesso Financeiro</h2>
-                        <p>Entre com sua conta. Novas contas Financeiro são criadas por um Administrador na área de gestão.</p>
+                        <p>Entre com sua conta. Novas contas Faturamento são criadas por um Administrador na área de gestão.</p>
                     </header>
 
                     <div class="mb-4">
                         <label class="form-label d-block mb-2">Perfil de Acesso</label>
                         <div class="d-flex gap-2 perfil-selector" id="perfilSelector">
                             <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='bootstrap-admin.html'">Administrador</button>
-                            <button type="button" class="btn btn-outline-secondary flex-fill active" onclick="window.location.href='bootstrap-financeiro.html'">Financeiro</button>
+                            <button type="button" class="btn btn-outline-secondary flex-fill active" onclick="window.location.href='bootstrap-faturamento.html'">Faturamento</button>
                             <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='cadastro-usuario.html'">Funcionário</button>
                         </div>
                     </div>
 
                     <section id="painel-login">
-                        <form id="form-login-financeiro" class="formulario">
+                        <form id="form-login-faturamento" class="formulario">
                             <div class="campo">
-                                <label for="financeiro-login-email">E-mail</label>
-                                <input id="financeiro-login-email" type="email" placeholder="Digite seu e-mail" autocomplete="username" required>
+                                <label for="faturamento-login-email">E-mail</label>
+                                <input id="faturamento-login-email" type="email" placeholder="Digite seu e-mail" autocomplete="username" required>
                             </div>
                             <div class="campo">
-                                <label for="financeiro-login-senha">Senha</label>
-                                <input id="financeiro-login-senha" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+                                <label for="faturamento-login-senha">Senha</label>
+                                <input id="faturamento-login-senha" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
                             </div>
-                            <button type="submit" id="financeiro-login-botao" class="botao-login">Entrar como Financeiro</button>
+                            <button type="submit" id="faturamento-login-botao" class="botao-login">Entrar como Faturamento</button>
                         </form>
                     </section>
 
@@ -329,9 +329,9 @@
     <script>
         const mensagem = document.getElementById('mensagem');
 
-        document.getElementById('form-login-financeiro').addEventListener('submit', async event => {
+        document.getElementById('form-login-faturamento').addEventListener('submit', async event => {
             event.preventDefault();
-            const botaoLogin = document.getElementById('financeiro-login-botao');
+            const botaoLogin = document.getElementById('faturamento-login-botao');
             mensagem.textContent = '';
             mensagem.className = 'mensagem';
             botaoLogin.disabled = true;
@@ -340,13 +340,13 @@
                 const resposta = await api('/auth/login', {
                     method: 'POST',
                     body: JSON.stringify({
-                        email: document.getElementById('financeiro-login-email').value.trim().toLowerCase(),
-                        senha: document.getElementById('financeiro-login-senha').value
+                        email: document.getElementById('faturamento-login-email').value.trim().toLowerCase(),
+                        senha: document.getElementById('faturamento-login-senha').value
                     })
                 });
-                const usuario = resposta.usuario || resposta.financeiro || resposta.funcionario;
+                const usuario = resposta.usuario || resposta.faturamento || resposta.funcionario;
                 if (!usuario || usuario.papel !== 'FINANCEIRO') {
-                    throw new Error('Esta conta não possui perfil Financeiro.');
+                    throw new Error('Esta conta não possui perfil Faturamento.');
                 }
                 const token = resposta.access_token || resposta.acesso;
                 if (!token) {
@@ -362,7 +362,7 @@
                 mensagem.textContent = erro.message || 'Não foi possível realizar o login.';
                 mensagem.className = 'mensagem erro';
                 botaoLogin.disabled = false;
-                botaoLogin.textContent = 'Entrar como Financeiro';
+                botaoLogin.textContent = 'Entrar como Faturamento';
             }
         });
 

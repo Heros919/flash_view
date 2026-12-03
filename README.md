@@ -159,8 +159,8 @@ Pesquisar   Pesquisar
 ## Contas de acesso
 
 As contas de Administrador permanecem na tabela `usuario`. As contas de
-Financeiro são armazenadas separadamente na tabela `financeiro`; a migração do
-backend transfere as contas Financeiro existentes e atualiza o vínculo dos
+Faturamento são armazenadas separadamente na tabela `financeiro`; a migração do
+backend transfere as contas Faturamento existentes e atualiza o vínculo dos
 pedidos para preservar seu responsável.
 
 ---
@@ -298,17 +298,17 @@ Se trata do principal usuário do sistema, onde ele cria a conta e pode cadastra
 Ao criar uma conta, cada funcionário ganha um ID próprio. Esse ID é retornado no login e mostrado no dashboard; os formulários de bloco e chapa o preenchem automaticamente. O backend usa o funcionário autenticado como responsável pelo cadastro.
 
 
-## Financeiro e Administrador
+## Faturamento e Administrador
 
 Com a ajuda de nosso orientador, adicionamos a opção do usuário ter essas duas novas opções.
 
-O Financeiro herda os mesmos direitos de cadastro de blocos e chapas. Para esses cadastros, informa o ID do funcionário responsável. Também pode cadastrar clientes, tipos e produtos/serviços e registrar pedidos, que ficam vinculados à sua conta.
+O Faturamento herda os mesmos direitos de cadastro de blocos e chapas. Para esses cadastros, informa o ID do funcionário responsável. Também pode cadastrar clientes, tipos e produtos/serviços e registrar pedidos, que ficam vinculados à sua conta.
 
-O Administrador pode criar, listar, atualizar, ativar/desativar contas Financeiro e Administrador. A exclusão desativa a conta para preservar o histórico dos pedidos; não é permitido desativar a própria conta nem o último Administrador ativo.
+O Administrador pode criar, listar, atualizar, ativar/desativar contas Faturamento e Administrador. A exclusão desativa a conta para preservar o histórico dos pedidos; não é permitido desativar a própria conta nem o último Administrador ativo.
 
 ### Endpoints de gestão
 
-Os endpoints de gestão exigem autenticação por token. Os endpoints de clientes, catálogo e pedidos são destinados ao Financeiro e ao Administrador; a gestão de contas é exclusiva do Administrador.
+Os endpoints de gestão exigem autenticação por token. Os endpoints de clientes, catálogo e pedidos são destinados ao Faturamento e ao Administrador; a gestão de contas é exclusiva do Administrador.
 
 ```text
 GET    /cliente
@@ -324,9 +324,10 @@ GET    /usuarios
 POST   /usuarios
 PATCH  /usuarios/:id
 DELETE /usuarios/:id
+POST   /auth/bootstrap-admin
 ```
 
-O cadastro público cria apenas Funcionários. O primeiro Administrador configura o acesso uma única vez em `/bootstrap-admin.html`; a API bloqueia novas tentativas depois que uma conta Administrador ativa existe. Depois desse primeiro acesso, novos Administradores e contas Financeiro são criados exclusivamente na área de gestão, que exige autenticação de Administrador. A tela `/bootstrap-financeiro.html` é somente para login.
+O cadastro público cria apenas Funcionários. O primeiro Administrador configura o acesso uma única vez em `/bootstrap-admin.html`; a API bloqueia novas tentativas depois que uma conta Administrador ativa existe. Depois desse primeiro acesso, novos Administradores e contas Faturamento são criados exclusivamente na área de gestão, que exige autenticação de Administrador. A tela `/bootstrap-faturamento.html` é somente para login.
  
 
 ## Estrutura do Projeto NestJS

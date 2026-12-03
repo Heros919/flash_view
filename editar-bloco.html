@@ -74,7 +74,8 @@
             margin-bottom: 0.5rem;
         }
 
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             background-color: var(--bg-input) !important;
             border: 1px solid var(--border-color);
             color: #ffffff !important;
@@ -83,7 +84,8 @@
             transition: all 0.2s ease;
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             background-color: var(--bg-input) !important;
             border-color: var(--brand-cyan);
             color: #ffffff !important;
@@ -106,8 +108,8 @@
         }
 
         input:-webkit-autofill,
-        input:-webkit-autofill:hover, 
-        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
         input:-webkit-autofill:active {
             -webkit-box-shadow: 0 0 0 30px var(--bg-input) inset !important;
             -webkit-text-fill-color: white !important;
@@ -122,14 +124,17 @@
             padding: 0.75rem 2rem;
         }
 
-        .btn-primary:hover, .btn-primary:focus, .btn-primary:disabled {
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-primary:disabled {
             background-color: #00b0d8;
             border-color: #00b0d8;
             color: #000;
             opacity: 0.8;
         }
 
-        .btn-secondary, .btn-outline-secondary {
+        .btn-secondary,
+        .btn-outline-secondary {
             background-color: transparent;
             border-color: var(--border-color);
             color: var(--text-muted);
@@ -138,7 +143,8 @@
             transition: all 0.2s;
         }
 
-        .btn-secondary:hover, .btn-outline-secondary:hover {
+        .btn-secondary:hover,
+        .btn-outline-secondary:hover {
             background-color: var(--border-color);
             color: #ffffff;
             border-color: var(--border-color);
@@ -195,7 +201,7 @@
 
     <div class="d-flex align-items-center gap-3 mb-4">
 
-        <a href="historicoBlocosChapas.html" class="btn btn-outline-secondary">
+        <a href="lista-registros.html" class="btn btn-outline-secondary">
             Voltar
         </a>
 
@@ -236,7 +242,8 @@
                         <label for="material" class="form-label">
                             Material
                         </label>
-                        <input type="text" id="material" class="form-control" maxlength="150" placeholder="Ex.: Granito">
+                        <input type="text" id="material" class="form-control" maxlength="150"
+                            placeholder="Ex.: Granito">
                     </div>
 
                     <div class="col-md-6">
@@ -250,28 +257,32 @@
                         <label for="comprimento" class="form-label">
                             Comprimento
                         </label>
-                        <input type="number" id="comprimento" class="form-control" step="0.01" min="0.01" placeholder="Ex.: 3.20">
+                        <input type="number" id="comprimento" class="form-control" step="0.01" min="0.01"
+                            placeholder="Ex.: 3.20">
                     </div>
 
                     <div class="col-md-4">
                         <label for="largura" class="form-label">
                             Largura
                         </label>
-                        <input type="number" id="largura" class="form-control" step="0.01" min="0.01" placeholder="Ex.: 1.80">
+                        <input type="number" id="largura" class="form-control" step="0.01" min="0.01"
+                            placeholder="Ex.: 1.80">
                     </div>
 
                     <div class="col-md-4">
                         <label for="altura" class="form-label">
                             Altura
                         </label>
-                        <input type="number" id="altura" class="form-control" step="0.01" min="0.01" placeholder="Ex.: 1.70">
+                        <input type="number" id="altura" class="form-control" step="0.01" min="0.01"
+                            placeholder="Ex.: 1.70">
                     </div>
 
                     <div class="col-md-4">
                         <label for="peso" class="form-label">
                             Peso
                         </label>
-                        <input type="number" id="peso" class="form-control" step="0.01" min="0.01" placeholder="Ex.: 8500">
+                        <input type="number" id="peso" class="form-control" step="0.01" min="0.01"
+                            placeholder="Ex.: 8500">
                     </div>
 
                     <div class="col-md-4">
@@ -337,7 +348,7 @@
                         Salvar alterações
                     </button>
 
-                    <a href="historicoBlocosChapas.html" class="btn btn-secondary">
+                    <a href="lista-registros.html" class="btn btn-secondary">
                         Cancelar
                     </a>
 
@@ -712,7 +723,7 @@
                     setTimeout(() => {
 
                         window.location.href =
-                            'historicoBlocosChapas.html';
+                            'lista-registros.html';
 
                     }, 1000);
 

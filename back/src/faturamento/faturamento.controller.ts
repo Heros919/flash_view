@@ -14,15 +14,15 @@ import { Papeis } from "../auth/decorators/roles.decorator";
 import { JwtAuthGuard } from "../auth/guard/jwt-auth.guard";
 import { RolesGuard } from "../auth/guard/roles.guard";
 import { Papel } from "../usuario/usuario.service";
-import { AtualizarFinanceiroDto } from "./dto/atualizar-financeiro.dto";
-import { CriarFinanceiroDto } from "./dto/criar-financeiro.dto";
-import { FinanceiroService } from "./financeiro.service";
+import { AtualizarFaturamentoDto } from "./dto/atualizar-faturamento.dto";
+import { CriarFaturamentoDto } from "./dto/criar-faturamento.dto";
+import { FaturamentoService } from "./faturamento.service";
 
-@Controller("financeiros")
+@Controller(["faturamentos", "financeiros"])
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Papeis(Papel.Administrador)
-export class FinanceiroController {
-  constructor(private readonly financeiros: FinanceiroService) {}
+export class FaturamentoController {
+  constructor(private readonly financeiros: FaturamentoService) {}
 
   @Get()
   listar() {
@@ -30,14 +30,14 @@ export class FinanceiroController {
   }
 
   @Post()
-  criar(@Body() body: CriarFinanceiroDto) {
+  criar(@Body() body: CriarFaturamentoDto) {
     return this.financeiros.criar(body);
   }
 
   @Patch(":id")
   atualizar(
     @Param("id", ParseIntPipe) id: number,
-    @Body() body: AtualizarFinanceiroDto,
+    @Body() body: AtualizarFaturamentoDto,
   ) {
     return this.financeiros.atualizar(id, body);
   }

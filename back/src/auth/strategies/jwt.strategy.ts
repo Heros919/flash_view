@@ -106,7 +106,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
 
     if (!financeiro || !financeiro.ativo) {
-      throw new UnauthorizedException("Conta Financeiro não encontrada.");
+      throw new UnauthorizedException("Conta Faturamento não encontrada.");
     }
 
     return {
