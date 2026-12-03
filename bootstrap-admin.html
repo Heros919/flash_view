@@ -387,7 +387,7 @@
 
         async function atualizarDisponibilidadeCadastro() {
             try {
-                const resposta = await fetch('http://localhost:3000/auth/admin-status');
+                const resposta = await fetch(`${API_URL}/auth/admin-status`);
                 if (!resposta.ok) return;
                 const dados = await resposta.json();
                 if (!dados.configuracaoDisponivel) {
@@ -472,7 +472,7 @@
                 botao.disabled = true;
                 botao.textContent = 'Salvando...';
                 try {
-                    const resposta = await fetch(`http://localhost:3000/auth/${endpoint}`, {
+                    const resposta = await fetch(`${API_URL}/auth/${endpoint}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
