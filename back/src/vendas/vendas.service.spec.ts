@@ -22,10 +22,12 @@ describe("VendasService", () => {
     bloco: {
       updateMany: jest.fn(),
       findUnique: jest.fn(),
+      findMany: jest.fn(),
     },
     chapa: {
       updateMany: jest.fn(),
       findUnique: jest.fn(),
+      findMany: jest.fn(),
     },
     cliente: {
       findUnique: jest.fn(),
@@ -51,12 +53,11 @@ describe("VendasService", () => {
 
   it("creates an order attributed to the authenticated finance account", async () => {
     prisma.cliente.findUnique.mockResolvedValue({ id: 8 });
-    prisma.produto_servico.findMany.mockResolvedValue([
+    prisma.bloco.findMany.mockResolvedValue([
       {
-        id: 12,
+        id: "bloco-12",
         cliente_id: 8,
-        ativo: true,
-        preco: new Decimal("19.99"),
+        status: "DISPONIVEL",
       },
     ]);
     prisma.venda.create.mockImplementation(({ data }) => Promise.resolve(data));
@@ -64,7 +65,9 @@ describe("VendasService", () => {
     const result = await service.criarVenda(
       {
         clienteId: 8,
-        itens: [{ produtoServicoId: 12, quantidade: 2.5 }],
+        itens: [
+          { tipo: "BLOCO", itemId: "bloco-12", precoUnitario: 19.99 },
+        ],
       },
       {
         id: 4,
@@ -83,18 +86,14 @@ describe("VendasService", () => {
     });
     expect(createArgs.data.usuario_id).toBeUndefined();
     expect(createArgs.data.funcionario_id).toBeUndefined();
-    expect(createArgs.data.venda_item.create[0]).not.toHaveProperty(
-      "cliente_id",
-    );
-    expect(createArgs.data.venda_item.create[0]).not.toHaveProperty(
-      "produto_servico_id",
-    );
+    expect(createArgs.data.venda_item.create[0].bloco.connect).toEqual({
+      id: "bloco-12",
+    });
+    expect(createArgs.data.venda_item.create[0].quantidade.toString()).toBe("1");
     expect(
-      createArgs.data.venda_item.create[0].produto_servico.connect
-        .cliente_id_id,
-    ).toEqual({ cliente_id: 8, id: 12 });
-    expect(createArgs.data.venda_item.create[0]).not.toHaveProperty("subtotal");
-    expect(createArgs.data.total.toString()).toBe("49.98");
+      createArgs.data.venda_item.create[0].preco_unitario.toString(),
+    ).toBe("19.99");
+    expect(createArgs.data.total.toString()).toBe("19.99");
     expect(result.financeiro_id).toBe(4);
   });
 
@@ -102,6 +101,7 @@ describe("VendasService", () => {
     prisma.venda.findUnique.mockResolvedValue({
       id: 21,
       status: "ABERTA",
+      venda_item: [],
     });
     prisma.venda.update.mockResolvedValue({
       id: 21,

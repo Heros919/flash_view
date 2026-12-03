@@ -361,6 +361,7 @@ export type blocoWhereInput = {
   usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.usuarioWhereInput> | null
   chapa?: Prisma.ChapaListRelationFilter
   midia?: Prisma.MidiaListRelationFilter
+  venda_item?: Prisma.Venda_itemListRelationFilter
 }
 
 export type blocoOrderByWithRelationInput = {
@@ -387,6 +388,7 @@ export type blocoOrderByWithRelationInput = {
   usuario?: Prisma.usuarioOrderByWithRelationInput
   chapa?: Prisma.chapaOrderByRelationAggregateInput
   midia?: Prisma.midiaOrderByRelationAggregateInput
+  venda_item?: Prisma.venda_itemOrderByRelationAggregateInput
 }
 
 export type blocoWhereUniqueInput = Prisma.AtLeast<{
@@ -416,6 +418,7 @@ export type blocoWhereUniqueInput = Prisma.AtLeast<{
   usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.usuarioWhereInput> | null
   chapa?: Prisma.ChapaListRelationFilter
   midia?: Prisma.MidiaListRelationFilter
+  venda_item?: Prisma.Venda_itemListRelationFilter
 }, "id" | "codigo">
 
 export type blocoOrderByWithAggregationInput = {
@@ -489,6 +492,7 @@ export type blocoCreateInput = {
   usuario?: Prisma.usuarioCreateNestedOneWithoutBlocoInput
   chapa?: Prisma.chapaCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUncheckedCreateInput = {
@@ -512,6 +516,7 @@ export type blocoUncheckedCreateInput = {
   datacadastro?: Date | string
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUpdateInput = {
@@ -535,6 +540,7 @@ export type blocoUpdateInput = {
   usuario?: Prisma.usuarioUpdateOneWithoutBlocoNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateInput = {
@@ -558,6 +564,7 @@ export type blocoUncheckedUpdateInput = {
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUncheckedUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoCreateManyInput = {
@@ -905,6 +912,22 @@ export type blocoUpdateOneWithoutMidiaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.blocoUpdateToOneWithWhereWithoutMidiaInput, Prisma.blocoUpdateWithoutMidiaInput>, Prisma.blocoUncheckedUpdateWithoutMidiaInput>
 }
 
+export type blocoCreateNestedOneWithoutVenda_itemInput = {
+  create?: Prisma.XOR<Prisma.blocoCreateWithoutVenda_itemInput, Prisma.blocoUncheckedCreateWithoutVenda_itemInput>
+  connectOrCreate?: Prisma.blocoCreateOrConnectWithoutVenda_itemInput
+  connect?: Prisma.blocoWhereUniqueInput
+}
+
+export type blocoUpdateOneWithoutVenda_itemNestedInput = {
+  create?: Prisma.XOR<Prisma.blocoCreateWithoutVenda_itemInput, Prisma.blocoUncheckedCreateWithoutVenda_itemInput>
+  connectOrCreate?: Prisma.blocoCreateOrConnectWithoutVenda_itemInput
+  upsert?: Prisma.blocoUpsertWithoutVenda_itemInput
+  disconnect?: Prisma.blocoWhereInput | boolean
+  delete?: Prisma.blocoWhereInput | boolean
+  connect?: Prisma.blocoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.blocoUpdateToOneWithWhereWithoutVenda_itemInput, Prisma.blocoUpdateWithoutVenda_itemInput>, Prisma.blocoUncheckedUpdateWithoutVenda_itemInput>
+}
+
 export type blocoCreateWithoutUsuarioInput = {
   id: string
   status?: string
@@ -925,6 +948,7 @@ export type blocoCreateWithoutUsuarioInput = {
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutBlocoInput
   chapa?: Prisma.chapaCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUncheckedCreateWithoutUsuarioInput = {
@@ -947,6 +971,7 @@ export type blocoUncheckedCreateWithoutUsuarioInput = {
   datacadastro?: Date | string
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoCreateOrConnectWithoutUsuarioInput = {
@@ -1019,6 +1044,7 @@ export type blocoCreateWithoutChapaInput = {
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutBlocoInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutBlocoInput
   midia?: Prisma.midiaCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUncheckedCreateWithoutChapaInput = {
@@ -1041,6 +1067,7 @@ export type blocoUncheckedCreateWithoutChapaInput = {
   frente: string
   datacadastro?: Date | string
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoCreateOrConnectWithoutChapaInput = {
@@ -1079,6 +1106,7 @@ export type blocoUpdateWithoutChapaInput = {
   funcionario?: Prisma.funcionarioUpdateOneWithoutBlocoNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutBlocoNestedInput
   midia?: Prisma.midiaUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateWithoutChapaInput = {
@@ -1101,6 +1129,7 @@ export type blocoUncheckedUpdateWithoutChapaInput = {
   frente?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   midia?: Prisma.midiaUncheckedUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoCreateWithoutClienteInput = {
@@ -1123,6 +1152,7 @@ export type blocoCreateWithoutClienteInput = {
   usuario?: Prisma.usuarioCreateNestedOneWithoutBlocoInput
   chapa?: Prisma.chapaCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUncheckedCreateWithoutClienteInput = {
@@ -1145,6 +1175,7 @@ export type blocoUncheckedCreateWithoutClienteInput = {
   datacadastro?: Date | string
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoCreateOrConnectWithoutClienteInput = {
@@ -1193,6 +1224,7 @@ export type blocoCreateWithoutFuncionarioInput = {
   usuario?: Prisma.usuarioCreateNestedOneWithoutBlocoInput
   chapa?: Prisma.chapaCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUncheckedCreateWithoutFuncionarioInput = {
@@ -1215,6 +1247,7 @@ export type blocoUncheckedCreateWithoutFuncionarioInput = {
   datacadastro?: Date | string
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutBlocoInput
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoCreateOrConnectWithoutFuncionarioInput = {
@@ -1263,6 +1296,7 @@ export type blocoCreateWithoutMidiaInput = {
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutBlocoInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutBlocoInput
   chapa?: Prisma.chapaCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoUncheckedCreateWithoutMidiaInput = {
@@ -1285,6 +1319,7 @@ export type blocoUncheckedCreateWithoutMidiaInput = {
   frente: string
   datacadastro?: Date | string
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutBlocoInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutBlocoInput
 }
 
 export type blocoCreateOrConnectWithoutMidiaInput = {
@@ -1323,6 +1358,7 @@ export type blocoUpdateWithoutMidiaInput = {
   funcionario?: Prisma.funcionarioUpdateOneWithoutBlocoNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutBlocoNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateWithoutMidiaInput = {
@@ -1345,6 +1381,115 @@ export type blocoUncheckedUpdateWithoutMidiaInput = {
   frente?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutBlocoNestedInput
+}
+
+export type blocoCreateWithoutVenda_itemInput = {
+  id: string
+  status?: string
+  codigo: string
+  numero: number
+  material?: string | null
+  cor?: string | null
+  altura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  comprimento?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  peso?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volume?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  mes: number
+  ano: number
+  frente: string
+  datacadastro?: Date | string
+  cliente: Prisma.clienteCreateNestedOneWithoutBlocoInput
+  funcionario?: Prisma.funcionarioCreateNestedOneWithoutBlocoInput
+  usuario?: Prisma.usuarioCreateNestedOneWithoutBlocoInput
+  chapa?: Prisma.chapaCreateNestedManyWithoutBlocoInput
+  midia?: Prisma.midiaCreateNestedManyWithoutBlocoInput
+}
+
+export type blocoUncheckedCreateWithoutVenda_itemInput = {
+  id: string
+  cliente_id: number
+  funcionario_id?: string | null
+  usuario_id?: number | null
+  status?: string
+  codigo: string
+  numero: number
+  material?: string | null
+  cor?: string | null
+  altura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  comprimento?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  peso?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volume?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  mes: number
+  ano: number
+  frente: string
+  datacadastro?: Date | string
+  chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutBlocoInput
+  midia?: Prisma.midiaUncheckedCreateNestedManyWithoutBlocoInput
+}
+
+export type blocoCreateOrConnectWithoutVenda_itemInput = {
+  where: Prisma.blocoWhereUniqueInput
+  create: Prisma.XOR<Prisma.blocoCreateWithoutVenda_itemInput, Prisma.blocoUncheckedCreateWithoutVenda_itemInput>
+}
+
+export type blocoUpsertWithoutVenda_itemInput = {
+  update: Prisma.XOR<Prisma.blocoUpdateWithoutVenda_itemInput, Prisma.blocoUncheckedUpdateWithoutVenda_itemInput>
+  create: Prisma.XOR<Prisma.blocoCreateWithoutVenda_itemInput, Prisma.blocoUncheckedCreateWithoutVenda_itemInput>
+  where?: Prisma.blocoWhereInput
+}
+
+export type blocoUpdateToOneWithWhereWithoutVenda_itemInput = {
+  where?: Prisma.blocoWhereInput
+  data: Prisma.XOR<Prisma.blocoUpdateWithoutVenda_itemInput, Prisma.blocoUncheckedUpdateWithoutVenda_itemInput>
+}
+
+export type blocoUpdateWithoutVenda_itemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  numero?: Prisma.IntFieldUpdateOperationsInput | number
+  material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  comprimento?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  peso?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volume?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  mes?: Prisma.IntFieldUpdateOperationsInput | number
+  ano?: Prisma.IntFieldUpdateOperationsInput | number
+  frente?: Prisma.StringFieldUpdateOperationsInput | string
+  datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cliente?: Prisma.clienteUpdateOneRequiredWithoutBlocoNestedInput
+  funcionario?: Prisma.funcionarioUpdateOneWithoutBlocoNestedInput
+  usuario?: Prisma.usuarioUpdateOneWithoutBlocoNestedInput
+  chapa?: Prisma.chapaUpdateManyWithoutBlocoNestedInput
+  midia?: Prisma.midiaUpdateManyWithoutBlocoNestedInput
+}
+
+export type blocoUncheckedUpdateWithoutVenda_itemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
+  funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  numero?: Prisma.IntFieldUpdateOperationsInput | number
+  material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  altura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  comprimento?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  peso?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  volume?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  mes?: Prisma.IntFieldUpdateOperationsInput | number
+  ano?: Prisma.IntFieldUpdateOperationsInput | number
+  frente?: Prisma.StringFieldUpdateOperationsInput | string
+  datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  chapa?: Prisma.chapaUncheckedUpdateManyWithoutBlocoNestedInput
+  midia?: Prisma.midiaUncheckedUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoCreateManyUsuarioInput = {
@@ -1387,6 +1532,7 @@ export type blocoUpdateWithoutUsuarioInput = {
   funcionario?: Prisma.funcionarioUpdateOneWithoutBlocoNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateWithoutUsuarioInput = {
@@ -1409,6 +1555,7 @@ export type blocoUncheckedUpdateWithoutUsuarioInput = {
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUncheckedUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -1471,6 +1618,7 @@ export type blocoUpdateWithoutClienteInput = {
   usuario?: Prisma.usuarioUpdateOneWithoutBlocoNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateWithoutClienteInput = {
@@ -1493,6 +1641,7 @@ export type blocoUncheckedUpdateWithoutClienteInput = {
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUncheckedUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateManyWithoutClienteInput = {
@@ -1555,6 +1704,7 @@ export type blocoUpdateWithoutFuncionarioInput = {
   usuario?: Prisma.usuarioUpdateOneWithoutBlocoNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateWithoutFuncionarioInput = {
@@ -1577,6 +1727,7 @@ export type blocoUncheckedUpdateWithoutFuncionarioInput = {
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutBlocoNestedInput
   midia?: Prisma.midiaUncheckedUpdateManyWithoutBlocoNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutBlocoNestedInput
 }
 
 export type blocoUncheckedUpdateManyWithoutFuncionarioInput = {
@@ -1607,11 +1758,13 @@ export type blocoUncheckedUpdateManyWithoutFuncionarioInput = {
 export type BlocoCountOutputType = {
   chapa: number
   midia: number
+  venda_item: number
 }
 
 export type BlocoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   chapa?: boolean | BlocoCountOutputTypeCountChapaArgs
   midia?: boolean | BlocoCountOutputTypeCountMidiaArgs
+  venda_item?: boolean | BlocoCountOutputTypeCountVenda_itemArgs
 }
 
 /**
@@ -1636,6 +1789,13 @@ export type BlocoCountOutputTypeCountChapaArgs<ExtArgs extends runtime.Types.Ext
  */
 export type BlocoCountOutputTypeCountMidiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.midiaWhereInput
+}
+
+/**
+ * BlocoCountOutputType without action
+ */
+export type BlocoCountOutputTypeCountVenda_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.venda_itemWhereInput
 }
 
 
@@ -1663,6 +1823,7 @@ export type blocoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   usuario?: boolean | Prisma.bloco$usuarioArgs<ExtArgs>
   chapa?: boolean | Prisma.bloco$chapaArgs<ExtArgs>
   midia?: boolean | Prisma.bloco$midiaArgs<ExtArgs>
+  venda_item?: boolean | Prisma.bloco$venda_itemArgs<ExtArgs>
   _count?: boolean | Prisma.BlocoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bloco"]>
 
@@ -1742,6 +1903,7 @@ export type blocoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   usuario?: boolean | Prisma.bloco$usuarioArgs<ExtArgs>
   chapa?: boolean | Prisma.bloco$chapaArgs<ExtArgs>
   midia?: boolean | Prisma.bloco$midiaArgs<ExtArgs>
+  venda_item?: boolean | Prisma.bloco$venda_itemArgs<ExtArgs>
   _count?: boolean | Prisma.BlocoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type blocoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1763,6 +1925,7 @@ export type $blocoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     usuario: Prisma.$usuarioPayload<ExtArgs> | null
     chapa: Prisma.$chapaPayload<ExtArgs>[]
     midia: Prisma.$midiaPayload<ExtArgs>[]
+    venda_item: Prisma.$venda_itemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2182,6 +2345,7 @@ export interface Prisma__blocoClient<T, Null = never, ExtArgs extends runtime.Ty
   usuario<T extends Prisma.bloco$usuarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bloco$usuarioArgs<ExtArgs>>): Prisma.Prisma__usuarioClient<runtime.Types.Result.GetResult<Prisma.$usuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   chapa<T extends Prisma.bloco$chapaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bloco$chapaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$chapaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   midia<T extends Prisma.bloco$midiaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bloco$midiaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$midiaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  venda_item<T extends Prisma.bloco$venda_itemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.bloco$venda_itemArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$venda_itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2708,6 +2872,30 @@ export type bloco$midiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.MidiaScalarFieldEnum | Prisma.MidiaScalarFieldEnum[]
+}
+
+/**
+ * bloco.venda_item
+ */
+export type bloco$venda_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the venda_item
+   */
+  select?: Prisma.venda_itemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the venda_item
+   */
+  omit?: Prisma.venda_itemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.venda_itemInclude<ExtArgs> | null
+  where?: Prisma.venda_itemWhereInput
+  orderBy?: Prisma.venda_itemOrderByWithRelationInput | Prisma.venda_itemOrderByWithRelationInput[]
+  cursor?: Prisma.venda_itemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Venda_itemScalarFieldEnum | Prisma.Venda_itemScalarFieldEnum[]
 }
 
 /**

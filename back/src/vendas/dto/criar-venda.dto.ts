@@ -2,31 +2,36 @@ import {
   ArrayMinSize,
   ArrayUnique,
   IsArray,
+  IsIn,
   IsInt,
+  IsNotEmpty,
   IsNumber,
   IsPositive,
+  IsString,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
 class ItemVendaDto {
-  @IsInt()
-  @IsPositive()
-  produtoServicoId!: number;
+  @IsIn(['BLOCO', 'CHAPA'])
+  tipo!: 'BLOCO' | 'CHAPA';
 
-  @IsNumber({ maxDecimalPlaces: 3 })
+  @IsString()
+  @IsNotEmpty()
+  itemId!: string;
+
+  @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
-  quantidade!: number;
+  precoUnitario!: number;
 }
 
 export class CriarVendaDto {
   @IsInt()
-  @IsPositive()
   clienteId!: number;
 
   @IsArray()
   @ArrayMinSize(1)
-  @ArrayUnique((item: ItemVendaDto) => item.produtoServicoId)
+  @ArrayUnique((item: ItemVendaDto) => `${item.tipo}:${item.itemId}`)
   @ValidateNested({ each: true })
   @Type(() => ItemVendaDto)
   itens!: ItemVendaDto[];

@@ -11,6 +11,7 @@ import {
 } from "@nestjs/common";
 
 import { Papeis } from "../auth/decorators/roles.decorator";
+import { Public } from "../auth/decorators/public.decorator";
 import { JwtAuthGuard } from "../auth/guard/jwt-auth.guard";
 import { RolesGuard } from "../auth/guard/roles.guard";
 import { Papel } from "../usuario/usuario.service";
@@ -23,6 +24,13 @@ import { FaturamentoService } from "./faturamento.service";
 @Papeis(Papel.Administrador)
 export class FaturamentoController {
   constructor(private readonly financeiros: FaturamentoService) {}
+
+  @Post("registrar")
+  @Public()
+  @Papeis()
+  registrar(@Body() body: CriarFaturamentoDto) {
+    return this.financeiros.criar(body);
+  }
 
   @Get()
   listar() {

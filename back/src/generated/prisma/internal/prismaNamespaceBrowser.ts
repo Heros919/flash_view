@@ -248,6 +248,8 @@ export const Venda_itemScalarFieldEnum = {
   cliente_id: 'cliente_id',
   venda_id: 'venda_id',
   produto_servico_id: 'produto_servico_id',
+  bloco_id: 'bloco_id',
+  chapa_id: 'chapa_id',
   quantidade: 'quantidade',
   preco_unitario: 'preco_unitario',
   subtotal: 'subtotal'

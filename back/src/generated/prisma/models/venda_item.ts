@@ -51,6 +51,8 @@ export type Venda_itemMinAggregateOutputType = {
   cliente_id: number | null
   venda_id: number | null
   produto_servico_id: number | null
+  bloco_id: string | null
+  chapa_id: string | null
   quantidade: runtime.Decimal | null
   preco_unitario: runtime.Decimal | null
   subtotal: runtime.Decimal | null
@@ -61,6 +63,8 @@ export type Venda_itemMaxAggregateOutputType = {
   cliente_id: number | null
   venda_id: number | null
   produto_servico_id: number | null
+  bloco_id: string | null
+  chapa_id: string | null
   quantidade: runtime.Decimal | null
   preco_unitario: runtime.Decimal | null
   subtotal: runtime.Decimal | null
@@ -71,6 +75,8 @@ export type Venda_itemCountAggregateOutputType = {
   cliente_id: number
   venda_id: number
   produto_servico_id: number
+  bloco_id: number
+  chapa_id: number
   quantidade: number
   preco_unitario: number
   subtotal: number
@@ -103,6 +109,8 @@ export type Venda_itemMinAggregateInputType = {
   cliente_id?: true
   venda_id?: true
   produto_servico_id?: true
+  bloco_id?: true
+  chapa_id?: true
   quantidade?: true
   preco_unitario?: true
   subtotal?: true
@@ -113,6 +121,8 @@ export type Venda_itemMaxAggregateInputType = {
   cliente_id?: true
   venda_id?: true
   produto_servico_id?: true
+  bloco_id?: true
+  chapa_id?: true
   quantidade?: true
   preco_unitario?: true
   subtotal?: true
@@ -123,6 +133,8 @@ export type Venda_itemCountAggregateInputType = {
   cliente_id?: true
   venda_id?: true
   produto_servico_id?: true
+  bloco_id?: true
+  chapa_id?: true
   quantidade?: true
   preco_unitario?: true
   subtotal?: true
@@ -219,7 +231,9 @@ export type Venda_itemGroupByOutputType = {
   id: number
   cliente_id: number
   venda_id: number
-  produto_servico_id: number
+  produto_servico_id: number | null
+  bloco_id: string | null
+  chapa_id: string | null
   quantidade: runtime.Decimal
   preco_unitario: runtime.Decimal
   subtotal: runtime.Decimal | null
@@ -252,11 +266,15 @@ export type venda_itemWhereInput = {
   id?: Prisma.IntFilter<"venda_item"> | number
   cliente_id?: Prisma.IntFilter<"venda_item"> | number
   venda_id?: Prisma.IntFilter<"venda_item"> | number
-  produto_servico_id?: Prisma.IntFilter<"venda_item"> | number
+  produto_servico_id?: Prisma.IntNullableFilter<"venda_item"> | number | null
+  bloco_id?: Prisma.StringNullableFilter<"venda_item"> | string | null
+  chapa_id?: Prisma.StringNullableFilter<"venda_item"> | string | null
   quantidade?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalNullableFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  produto_servico?: Prisma.XOR<Prisma.Produto_servicoScalarRelationFilter, Prisma.produto_servicoWhereInput>
+  produto_servico?: Prisma.XOR<Prisma.Produto_servicoNullableScalarRelationFilter, Prisma.produto_servicoWhereInput> | null
+  bloco?: Prisma.XOR<Prisma.BlocoNullableScalarRelationFilter, Prisma.blocoWhereInput> | null
+  chapa?: Prisma.XOR<Prisma.ChapaNullableScalarRelationFilter, Prisma.chapaWhereInput> | null
   venda?: Prisma.XOR<Prisma.VendaScalarRelationFilter, Prisma.vendaWhereInput>
 }
 
@@ -264,11 +282,15 @@ export type venda_itemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   cliente_id?: Prisma.SortOrder
   venda_id?: Prisma.SortOrder
-  produto_servico_id?: Prisma.SortOrder
+  produto_servico_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  bloco_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  chapa_id?: Prisma.SortOrderInput | Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   preco_unitario?: Prisma.SortOrder
   subtotal?: Prisma.SortOrderInput | Prisma.SortOrder
   produto_servico?: Prisma.produto_servicoOrderByWithRelationInput
+  bloco?: Prisma.blocoOrderByWithRelationInput
+  chapa?: Prisma.chapaOrderByWithRelationInput
   venda?: Prisma.vendaOrderByWithRelationInput
 }
 
@@ -279,11 +301,15 @@ export type venda_itemWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.venda_itemWhereInput | Prisma.venda_itemWhereInput[]
   cliente_id?: Prisma.IntFilter<"venda_item"> | number
   venda_id?: Prisma.IntFilter<"venda_item"> | number
-  produto_servico_id?: Prisma.IntFilter<"venda_item"> | number
+  produto_servico_id?: Prisma.IntNullableFilter<"venda_item"> | number | null
+  bloco_id?: Prisma.StringNullableFilter<"venda_item"> | string | null
+  chapa_id?: Prisma.StringNullableFilter<"venda_item"> | string | null
   quantidade?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalNullableFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  produto_servico?: Prisma.XOR<Prisma.Produto_servicoScalarRelationFilter, Prisma.produto_servicoWhereInput>
+  produto_servico?: Prisma.XOR<Prisma.Produto_servicoNullableScalarRelationFilter, Prisma.produto_servicoWhereInput> | null
+  bloco?: Prisma.XOR<Prisma.BlocoNullableScalarRelationFilter, Prisma.blocoWhereInput> | null
+  chapa?: Prisma.XOR<Prisma.ChapaNullableScalarRelationFilter, Prisma.chapaWhereInput> | null
   venda?: Prisma.XOR<Prisma.VendaScalarRelationFilter, Prisma.vendaWhereInput>
 }, "id">
 
@@ -291,7 +317,9 @@ export type venda_itemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   cliente_id?: Prisma.SortOrder
   venda_id?: Prisma.SortOrder
-  produto_servico_id?: Prisma.SortOrder
+  produto_servico_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  bloco_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  chapa_id?: Prisma.SortOrderInput | Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   preco_unitario?: Prisma.SortOrder
   subtotal?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -309,7 +337,9 @@ export type venda_itemScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"venda_item"> | number
   cliente_id?: Prisma.IntWithAggregatesFilter<"venda_item"> | number
   venda_id?: Prisma.IntWithAggregatesFilter<"venda_item"> | number
-  produto_servico_id?: Prisma.IntWithAggregatesFilter<"venda_item"> | number
+  produto_servico_id?: Prisma.IntNullableWithAggregatesFilter<"venda_item"> | number | null
+  bloco_id?: Prisma.StringNullableWithAggregatesFilter<"venda_item"> | string | null
+  chapa_id?: Prisma.StringNullableWithAggregatesFilter<"venda_item"> | string | null
   quantidade?: Prisma.DecimalWithAggregatesFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalWithAggregatesFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.DecimalNullableWithAggregatesFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -319,7 +349,9 @@ export type venda_itemCreateInput = {
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  produto_servico: Prisma.produto_servicoCreateNestedOneWithoutVenda_itemInput
+  produto_servico?: Prisma.produto_servicoCreateNestedOneWithoutVenda_itemInput
+  bloco?: Prisma.blocoCreateNestedOneWithoutVenda_itemInput
+  chapa?: Prisma.chapaCreateNestedOneWithoutVenda_itemInput
   venda: Prisma.vendaCreateNestedOneWithoutVenda_itemInput
 }
 
@@ -327,7 +359,9 @@ export type venda_itemUncheckedCreateInput = {
   id?: number
   cliente_id: number
   venda_id: number
-  produto_servico_id: number
+  produto_servico_id?: number | null
+  bloco_id?: string | null
+  chapa_id?: string | null
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -337,7 +371,9 @@ export type venda_itemUpdateInput = {
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  produto_servico?: Prisma.produto_servicoUpdateOneRequiredWithoutVenda_itemNestedInput
+  produto_servico?: Prisma.produto_servicoUpdateOneWithoutVenda_itemNestedInput
+  bloco?: Prisma.blocoUpdateOneWithoutVenda_itemNestedInput
+  chapa?: Prisma.chapaUpdateOneWithoutVenda_itemNestedInput
   venda?: Prisma.vendaUpdateOneRequiredWithoutVenda_itemNestedInput
 }
 
@@ -345,7 +381,9 @@ export type venda_itemUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   venda_id?: Prisma.IntFieldUpdateOperationsInput | number
-  produto_servico_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -355,7 +393,9 @@ export type venda_itemCreateManyInput = {
   id?: number
   cliente_id: number
   venda_id: number
-  produto_servico_id: number
+  produto_servico_id?: number | null
+  bloco_id?: string | null
+  chapa_id?: string | null
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -371,7 +411,9 @@ export type venda_itemUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
   venda_id?: Prisma.IntFieldUpdateOperationsInput | number
-  produto_servico_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -392,6 +434,8 @@ export type venda_itemCountOrderByAggregateInput = {
   cliente_id?: Prisma.SortOrder
   venda_id?: Prisma.SortOrder
   produto_servico_id?: Prisma.SortOrder
+  bloco_id?: Prisma.SortOrder
+  chapa_id?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   preco_unitario?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -412,6 +456,8 @@ export type venda_itemMaxOrderByAggregateInput = {
   cliente_id?: Prisma.SortOrder
   venda_id?: Prisma.SortOrder
   produto_servico_id?: Prisma.SortOrder
+  bloco_id?: Prisma.SortOrder
+  chapa_id?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   preco_unitario?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -422,6 +468,8 @@ export type venda_itemMinOrderByAggregateInput = {
   cliente_id?: Prisma.SortOrder
   venda_id?: Prisma.SortOrder
   produto_servico_id?: Prisma.SortOrder
+  bloco_id?: Prisma.SortOrder
+  chapa_id?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   preco_unitario?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
@@ -435,6 +483,90 @@ export type venda_itemSumOrderByAggregateInput = {
   quantidade?: Prisma.SortOrder
   preco_unitario?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
+}
+
+export type venda_itemCreateNestedManyWithoutBlocoInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutBlocoInput, Prisma.venda_itemUncheckedCreateWithoutBlocoInput> | Prisma.venda_itemCreateWithoutBlocoInput[] | Prisma.venda_itemUncheckedCreateWithoutBlocoInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutBlocoInput | Prisma.venda_itemCreateOrConnectWithoutBlocoInput[]
+  createMany?: Prisma.venda_itemCreateManyBlocoInputEnvelope
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+}
+
+export type venda_itemUncheckedCreateNestedManyWithoutBlocoInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutBlocoInput, Prisma.venda_itemUncheckedCreateWithoutBlocoInput> | Prisma.venda_itemCreateWithoutBlocoInput[] | Prisma.venda_itemUncheckedCreateWithoutBlocoInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutBlocoInput | Prisma.venda_itemCreateOrConnectWithoutBlocoInput[]
+  createMany?: Prisma.venda_itemCreateManyBlocoInputEnvelope
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+}
+
+export type venda_itemUpdateManyWithoutBlocoNestedInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutBlocoInput, Prisma.venda_itemUncheckedCreateWithoutBlocoInput> | Prisma.venda_itemCreateWithoutBlocoInput[] | Prisma.venda_itemUncheckedCreateWithoutBlocoInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutBlocoInput | Prisma.venda_itemCreateOrConnectWithoutBlocoInput[]
+  upsert?: Prisma.venda_itemUpsertWithWhereUniqueWithoutBlocoInput | Prisma.venda_itemUpsertWithWhereUniqueWithoutBlocoInput[]
+  createMany?: Prisma.venda_itemCreateManyBlocoInputEnvelope
+  set?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  disconnect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  delete?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  update?: Prisma.venda_itemUpdateWithWhereUniqueWithoutBlocoInput | Prisma.venda_itemUpdateWithWhereUniqueWithoutBlocoInput[]
+  updateMany?: Prisma.venda_itemUpdateManyWithWhereWithoutBlocoInput | Prisma.venda_itemUpdateManyWithWhereWithoutBlocoInput[]
+  deleteMany?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
+}
+
+export type venda_itemUncheckedUpdateManyWithoutBlocoNestedInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutBlocoInput, Prisma.venda_itemUncheckedCreateWithoutBlocoInput> | Prisma.venda_itemCreateWithoutBlocoInput[] | Prisma.venda_itemUncheckedCreateWithoutBlocoInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutBlocoInput | Prisma.venda_itemCreateOrConnectWithoutBlocoInput[]
+  upsert?: Prisma.venda_itemUpsertWithWhereUniqueWithoutBlocoInput | Prisma.venda_itemUpsertWithWhereUniqueWithoutBlocoInput[]
+  createMany?: Prisma.venda_itemCreateManyBlocoInputEnvelope
+  set?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  disconnect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  delete?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  update?: Prisma.venda_itemUpdateWithWhereUniqueWithoutBlocoInput | Prisma.venda_itemUpdateWithWhereUniqueWithoutBlocoInput[]
+  updateMany?: Prisma.venda_itemUpdateManyWithWhereWithoutBlocoInput | Prisma.venda_itemUpdateManyWithWhereWithoutBlocoInput[]
+  deleteMany?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
+}
+
+export type venda_itemCreateNestedManyWithoutChapaInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutChapaInput, Prisma.venda_itemUncheckedCreateWithoutChapaInput> | Prisma.venda_itemCreateWithoutChapaInput[] | Prisma.venda_itemUncheckedCreateWithoutChapaInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutChapaInput | Prisma.venda_itemCreateOrConnectWithoutChapaInput[]
+  createMany?: Prisma.venda_itemCreateManyChapaInputEnvelope
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+}
+
+export type venda_itemUncheckedCreateNestedManyWithoutChapaInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutChapaInput, Prisma.venda_itemUncheckedCreateWithoutChapaInput> | Prisma.venda_itemCreateWithoutChapaInput[] | Prisma.venda_itemUncheckedCreateWithoutChapaInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutChapaInput | Prisma.venda_itemCreateOrConnectWithoutChapaInput[]
+  createMany?: Prisma.venda_itemCreateManyChapaInputEnvelope
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+}
+
+export type venda_itemUpdateManyWithoutChapaNestedInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutChapaInput, Prisma.venda_itemUncheckedCreateWithoutChapaInput> | Prisma.venda_itemCreateWithoutChapaInput[] | Prisma.venda_itemUncheckedCreateWithoutChapaInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutChapaInput | Prisma.venda_itemCreateOrConnectWithoutChapaInput[]
+  upsert?: Prisma.venda_itemUpsertWithWhereUniqueWithoutChapaInput | Prisma.venda_itemUpsertWithWhereUniqueWithoutChapaInput[]
+  createMany?: Prisma.venda_itemCreateManyChapaInputEnvelope
+  set?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  disconnect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  delete?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  update?: Prisma.venda_itemUpdateWithWhereUniqueWithoutChapaInput | Prisma.venda_itemUpdateWithWhereUniqueWithoutChapaInput[]
+  updateMany?: Prisma.venda_itemUpdateManyWithWhereWithoutChapaInput | Prisma.venda_itemUpdateManyWithWhereWithoutChapaInput[]
+  deleteMany?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
+}
+
+export type venda_itemUncheckedUpdateManyWithoutChapaNestedInput = {
+  create?: Prisma.XOR<Prisma.venda_itemCreateWithoutChapaInput, Prisma.venda_itemUncheckedCreateWithoutChapaInput> | Prisma.venda_itemCreateWithoutChapaInput[] | Prisma.venda_itemUncheckedCreateWithoutChapaInput[]
+  connectOrCreate?: Prisma.venda_itemCreateOrConnectWithoutChapaInput | Prisma.venda_itemCreateOrConnectWithoutChapaInput[]
+  upsert?: Prisma.venda_itemUpsertWithWhereUniqueWithoutChapaInput | Prisma.venda_itemUpsertWithWhereUniqueWithoutChapaInput[]
+  createMany?: Prisma.venda_itemCreateManyChapaInputEnvelope
+  set?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  disconnect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  delete?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  connect?: Prisma.venda_itemWhereUniqueInput | Prisma.venda_itemWhereUniqueInput[]
+  update?: Prisma.venda_itemUpdateWithWhereUniqueWithoutChapaInput | Prisma.venda_itemUpdateWithWhereUniqueWithoutChapaInput[]
+  updateMany?: Prisma.venda_itemUpdateManyWithWhereWithoutChapaInput | Prisma.venda_itemUpdateManyWithWhereWithoutChapaInput[]
+  deleteMany?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
 }
 
 export type venda_itemCreateNestedManyWithoutProduto_servicoInput = {
@@ -521,16 +653,127 @@ export type venda_itemUncheckedUpdateManyWithoutVendaNestedInput = {
   deleteMany?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
 }
 
+export type venda_itemCreateWithoutBlocoInput = {
+  quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  produto_servico?: Prisma.produto_servicoCreateNestedOneWithoutVenda_itemInput
+  chapa?: Prisma.chapaCreateNestedOneWithoutVenda_itemInput
+  venda: Prisma.vendaCreateNestedOneWithoutVenda_itemInput
+}
+
+export type venda_itemUncheckedCreateWithoutBlocoInput = {
+  id?: number
+  cliente_id: number
+  venda_id: number
+  produto_servico_id?: number | null
+  chapa_id?: string | null
+  quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemCreateOrConnectWithoutBlocoInput = {
+  where: Prisma.venda_itemWhereUniqueInput
+  create: Prisma.XOR<Prisma.venda_itemCreateWithoutBlocoInput, Prisma.venda_itemUncheckedCreateWithoutBlocoInput>
+}
+
+export type venda_itemCreateManyBlocoInputEnvelope = {
+  data: Prisma.venda_itemCreateManyBlocoInput | Prisma.venda_itemCreateManyBlocoInput[]
+  skipDuplicates?: boolean
+}
+
+export type venda_itemUpsertWithWhereUniqueWithoutBlocoInput = {
+  where: Prisma.venda_itemWhereUniqueInput
+  update: Prisma.XOR<Prisma.venda_itemUpdateWithoutBlocoInput, Prisma.venda_itemUncheckedUpdateWithoutBlocoInput>
+  create: Prisma.XOR<Prisma.venda_itemCreateWithoutBlocoInput, Prisma.venda_itemUncheckedCreateWithoutBlocoInput>
+}
+
+export type venda_itemUpdateWithWhereUniqueWithoutBlocoInput = {
+  where: Prisma.venda_itemWhereUniqueInput
+  data: Prisma.XOR<Prisma.venda_itemUpdateWithoutBlocoInput, Prisma.venda_itemUncheckedUpdateWithoutBlocoInput>
+}
+
+export type venda_itemUpdateManyWithWhereWithoutBlocoInput = {
+  where: Prisma.venda_itemScalarWhereInput
+  data: Prisma.XOR<Prisma.venda_itemUpdateManyMutationInput, Prisma.venda_itemUncheckedUpdateManyWithoutBlocoInput>
+}
+
+export type venda_itemScalarWhereInput = {
+  AND?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
+  OR?: Prisma.venda_itemScalarWhereInput[]
+  NOT?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
+  id?: Prisma.IntFilter<"venda_item"> | number
+  cliente_id?: Prisma.IntFilter<"venda_item"> | number
+  venda_id?: Prisma.IntFilter<"venda_item"> | number
+  produto_servico_id?: Prisma.IntNullableFilter<"venda_item"> | number | null
+  bloco_id?: Prisma.StringNullableFilter<"venda_item"> | string | null
+  chapa_id?: Prisma.StringNullableFilter<"venda_item"> | string | null
+  quantidade?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.DecimalNullableFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemCreateWithoutChapaInput = {
+  quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  produto_servico?: Prisma.produto_servicoCreateNestedOneWithoutVenda_itemInput
+  bloco?: Prisma.blocoCreateNestedOneWithoutVenda_itemInput
+  venda: Prisma.vendaCreateNestedOneWithoutVenda_itemInput
+}
+
+export type venda_itemUncheckedCreateWithoutChapaInput = {
+  id?: number
+  cliente_id: number
+  venda_id: number
+  produto_servico_id?: number | null
+  bloco_id?: string | null
+  quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemCreateOrConnectWithoutChapaInput = {
+  where: Prisma.venda_itemWhereUniqueInput
+  create: Prisma.XOR<Prisma.venda_itemCreateWithoutChapaInput, Prisma.venda_itemUncheckedCreateWithoutChapaInput>
+}
+
+export type venda_itemCreateManyChapaInputEnvelope = {
+  data: Prisma.venda_itemCreateManyChapaInput | Prisma.venda_itemCreateManyChapaInput[]
+  skipDuplicates?: boolean
+}
+
+export type venda_itemUpsertWithWhereUniqueWithoutChapaInput = {
+  where: Prisma.venda_itemWhereUniqueInput
+  update: Prisma.XOR<Prisma.venda_itemUpdateWithoutChapaInput, Prisma.venda_itemUncheckedUpdateWithoutChapaInput>
+  create: Prisma.XOR<Prisma.venda_itemCreateWithoutChapaInput, Prisma.venda_itemUncheckedCreateWithoutChapaInput>
+}
+
+export type venda_itemUpdateWithWhereUniqueWithoutChapaInput = {
+  where: Prisma.venda_itemWhereUniqueInput
+  data: Prisma.XOR<Prisma.venda_itemUpdateWithoutChapaInput, Prisma.venda_itemUncheckedUpdateWithoutChapaInput>
+}
+
+export type venda_itemUpdateManyWithWhereWithoutChapaInput = {
+  where: Prisma.venda_itemScalarWhereInput
+  data: Prisma.XOR<Prisma.venda_itemUpdateManyMutationInput, Prisma.venda_itemUncheckedUpdateManyWithoutChapaInput>
+}
+
 export type venda_itemCreateWithoutProduto_servicoInput = {
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bloco?: Prisma.blocoCreateNestedOneWithoutVenda_itemInput
+  chapa?: Prisma.chapaCreateNestedOneWithoutVenda_itemInput
   venda: Prisma.vendaCreateNestedOneWithoutVenda_itemInput
 }
 
 export type venda_itemUncheckedCreateWithoutProduto_servicoInput = {
   id?: number
   venda_id: number
+  bloco_id?: string | null
+  chapa_id?: string | null
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -562,29 +805,20 @@ export type venda_itemUpdateManyWithWhereWithoutProduto_servicoInput = {
   data: Prisma.XOR<Prisma.venda_itemUpdateManyMutationInput, Prisma.venda_itemUncheckedUpdateManyWithoutProduto_servicoInput>
 }
 
-export type venda_itemScalarWhereInput = {
-  AND?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
-  OR?: Prisma.venda_itemScalarWhereInput[]
-  NOT?: Prisma.venda_itemScalarWhereInput | Prisma.venda_itemScalarWhereInput[]
-  id?: Prisma.IntFilter<"venda_item"> | number
-  cliente_id?: Prisma.IntFilter<"venda_item"> | number
-  venda_id?: Prisma.IntFilter<"venda_item"> | number
-  produto_servico_id?: Prisma.IntFilter<"venda_item"> | number
-  quantidade?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  preco_unitario?: Prisma.DecimalFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  subtotal?: Prisma.DecimalNullableFilter<"venda_item"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-}
-
 export type venda_itemCreateWithoutVendaInput = {
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  produto_servico: Prisma.produto_servicoCreateNestedOneWithoutVenda_itemInput
+  produto_servico?: Prisma.produto_servicoCreateNestedOneWithoutVenda_itemInput
+  bloco?: Prisma.blocoCreateNestedOneWithoutVenda_itemInput
+  chapa?: Prisma.chapaCreateNestedOneWithoutVenda_itemInput
 }
 
 export type venda_itemUncheckedCreateWithoutVendaInput = {
   id?: number
-  produto_servico_id: number
+  produto_servico_id?: number | null
+  bloco_id?: string | null
+  chapa_id?: string | null
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -616,9 +850,95 @@ export type venda_itemUpdateManyWithWhereWithoutVendaInput = {
   data: Prisma.XOR<Prisma.venda_itemUpdateManyMutationInput, Prisma.venda_itemUncheckedUpdateManyWithoutVendaInput>
 }
 
+export type venda_itemCreateManyBlocoInput = {
+  id?: number
+  cliente_id: number
+  venda_id: number
+  produto_servico_id?: number | null
+  chapa_id?: string | null
+  quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemUpdateWithoutBlocoInput = {
+  quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  produto_servico?: Prisma.produto_servicoUpdateOneWithoutVenda_itemNestedInput
+  chapa?: Prisma.chapaUpdateOneWithoutVenda_itemNestedInput
+  venda?: Prisma.vendaUpdateOneRequiredWithoutVenda_itemNestedInput
+}
+
+export type venda_itemUncheckedUpdateWithoutBlocoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
+  venda_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemUncheckedUpdateManyWithoutBlocoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
+  venda_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemCreateManyChapaInput = {
+  id?: number
+  cliente_id: number
+  venda_id: number
+  produto_servico_id?: number | null
+  bloco_id?: string | null
+  quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemUpdateWithoutChapaInput = {
+  quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  produto_servico?: Prisma.produto_servicoUpdateOneWithoutVenda_itemNestedInput
+  bloco?: Prisma.blocoUpdateOneWithoutVenda_itemNestedInput
+  venda?: Prisma.vendaUpdateOneRequiredWithoutVenda_itemNestedInput
+}
+
+export type venda_itemUncheckedUpdateWithoutChapaInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
+  venda_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
+export type venda_itemUncheckedUpdateManyWithoutChapaInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
+  venda_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+}
+
 export type venda_itemCreateManyProduto_servicoInput = {
   id?: number
   venda_id: number
+  bloco_id?: string | null
+  chapa_id?: string | null
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -628,12 +948,16 @@ export type venda_itemUpdateWithoutProduto_servicoInput = {
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bloco?: Prisma.blocoUpdateOneWithoutVenda_itemNestedInput
+  chapa?: Prisma.chapaUpdateOneWithoutVenda_itemNestedInput
   venda?: Prisma.vendaUpdateOneRequiredWithoutVenda_itemNestedInput
 }
 
 export type venda_itemUncheckedUpdateWithoutProduto_servicoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   venda_id?: Prisma.IntFieldUpdateOperationsInput | number
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -642,6 +966,8 @@ export type venda_itemUncheckedUpdateWithoutProduto_servicoInput = {
 export type venda_itemUncheckedUpdateManyWithoutProduto_servicoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   venda_id?: Prisma.IntFieldUpdateOperationsInput | number
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -649,7 +975,9 @@ export type venda_itemUncheckedUpdateManyWithoutProduto_servicoInput = {
 
 export type venda_itemCreateManyVendaInput = {
   id?: number
-  produto_servico_id: number
+  produto_servico_id?: number | null
+  bloco_id?: string | null
+  chapa_id?: string | null
   quantidade: runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario: runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -659,12 +987,16 @@ export type venda_itemUpdateWithoutVendaInput = {
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  produto_servico?: Prisma.produto_servicoUpdateOneRequiredWithoutVenda_itemNestedInput
+  produto_servico?: Prisma.produto_servicoUpdateOneWithoutVenda_itemNestedInput
+  bloco?: Prisma.blocoUpdateOneWithoutVenda_itemNestedInput
+  chapa?: Prisma.chapaUpdateOneWithoutVenda_itemNestedInput
 }
 
 export type venda_itemUncheckedUpdateWithoutVendaInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  produto_servico_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -672,7 +1004,9 @@ export type venda_itemUncheckedUpdateWithoutVendaInput = {
 
 export type venda_itemUncheckedUpdateManyWithoutVendaInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  produto_servico_id?: Prisma.IntFieldUpdateOperationsInput | number
+  produto_servico_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bloco_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapa_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   quantidade?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   preco_unitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   subtotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -685,10 +1019,14 @@ export type venda_itemSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   cliente_id?: boolean
   venda_id?: boolean
   produto_servico_id?: boolean
+  bloco_id?: boolean
+  chapa_id?: boolean
   quantidade?: boolean
   preco_unitario?: boolean
   subtotal?: boolean
-  produto_servico?: boolean | Prisma.produto_servicoDefaultArgs<ExtArgs>
+  produto_servico?: boolean | Prisma.venda_item$produto_servicoArgs<ExtArgs>
+  bloco?: boolean | Prisma.venda_item$blocoArgs<ExtArgs>
+  chapa?: boolean | Prisma.venda_item$chapaArgs<ExtArgs>
   venda?: boolean | Prisma.vendaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["venda_item"]>
 
@@ -697,10 +1035,14 @@ export type venda_itemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   cliente_id?: boolean
   venda_id?: boolean
   produto_servico_id?: boolean
+  bloco_id?: boolean
+  chapa_id?: boolean
   quantidade?: boolean
   preco_unitario?: boolean
   subtotal?: boolean
-  produto_servico?: boolean | Prisma.produto_servicoDefaultArgs<ExtArgs>
+  produto_servico?: boolean | Prisma.venda_item$produto_servicoArgs<ExtArgs>
+  bloco?: boolean | Prisma.venda_item$blocoArgs<ExtArgs>
+  chapa?: boolean | Prisma.venda_item$chapaArgs<ExtArgs>
   venda?: boolean | Prisma.vendaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["venda_item"]>
 
@@ -709,10 +1051,14 @@ export type venda_itemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   cliente_id?: boolean
   venda_id?: boolean
   produto_servico_id?: boolean
+  bloco_id?: boolean
+  chapa_id?: boolean
   quantidade?: boolean
   preco_unitario?: boolean
   subtotal?: boolean
-  produto_servico?: boolean | Prisma.produto_servicoDefaultArgs<ExtArgs>
+  produto_servico?: boolean | Prisma.venda_item$produto_servicoArgs<ExtArgs>
+  bloco?: boolean | Prisma.venda_item$blocoArgs<ExtArgs>
+  chapa?: boolean | Prisma.venda_item$chapaArgs<ExtArgs>
   venda?: boolean | Prisma.vendaDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["venda_item"]>
 
@@ -721,36 +1067,48 @@ export type venda_itemSelectScalar = {
   cliente_id?: boolean
   venda_id?: boolean
   produto_servico_id?: boolean
+  bloco_id?: boolean
+  chapa_id?: boolean
   quantidade?: boolean
   preco_unitario?: boolean
   subtotal?: boolean
 }
 
-export type venda_itemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "venda_id" | "produto_servico_id" | "quantidade" | "preco_unitario" | "subtotal", ExtArgs["result"]["venda_item"]>
+export type venda_itemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "venda_id" | "produto_servico_id" | "bloco_id" | "chapa_id" | "quantidade" | "preco_unitario" | "subtotal", ExtArgs["result"]["venda_item"]>
 export type venda_itemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  produto_servico?: boolean | Prisma.produto_servicoDefaultArgs<ExtArgs>
+  produto_servico?: boolean | Prisma.venda_item$produto_servicoArgs<ExtArgs>
+  bloco?: boolean | Prisma.venda_item$blocoArgs<ExtArgs>
+  chapa?: boolean | Prisma.venda_item$chapaArgs<ExtArgs>
   venda?: boolean | Prisma.vendaDefaultArgs<ExtArgs>
 }
 export type venda_itemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  produto_servico?: boolean | Prisma.produto_servicoDefaultArgs<ExtArgs>
+  produto_servico?: boolean | Prisma.venda_item$produto_servicoArgs<ExtArgs>
+  bloco?: boolean | Prisma.venda_item$blocoArgs<ExtArgs>
+  chapa?: boolean | Prisma.venda_item$chapaArgs<ExtArgs>
   venda?: boolean | Prisma.vendaDefaultArgs<ExtArgs>
 }
 export type venda_itemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  produto_servico?: boolean | Prisma.produto_servicoDefaultArgs<ExtArgs>
+  produto_servico?: boolean | Prisma.venda_item$produto_servicoArgs<ExtArgs>
+  bloco?: boolean | Prisma.venda_item$blocoArgs<ExtArgs>
+  chapa?: boolean | Prisma.venda_item$chapaArgs<ExtArgs>
   venda?: boolean | Prisma.vendaDefaultArgs<ExtArgs>
 }
 
 export type $venda_itemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "venda_item"
   objects: {
-    produto_servico: Prisma.$produto_servicoPayload<ExtArgs>
+    produto_servico: Prisma.$produto_servicoPayload<ExtArgs> | null
+    bloco: Prisma.$blocoPayload<ExtArgs> | null
+    chapa: Prisma.$chapaPayload<ExtArgs> | null
     venda: Prisma.$vendaPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     cliente_id: number
     venda_id: number
-    produto_servico_id: number
+    produto_servico_id: number | null
+    bloco_id: string | null
+    chapa_id: string | null
     quantidade: runtime.Decimal
     preco_unitario: runtime.Decimal
     subtotal: runtime.Decimal | null
@@ -1148,7 +1506,9 @@ readonly fields: venda_itemFieldRefs;
  */
 export interface Prisma__venda_itemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  produto_servico<T extends Prisma.produto_servicoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.produto_servicoDefaultArgs<ExtArgs>>): Prisma.Prisma__produto_servicoClient<runtime.Types.Result.GetResult<Prisma.$produto_servicoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  produto_servico<T extends Prisma.venda_item$produto_servicoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.venda_item$produto_servicoArgs<ExtArgs>>): Prisma.Prisma__produto_servicoClient<runtime.Types.Result.GetResult<Prisma.$produto_servicoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  bloco<T extends Prisma.venda_item$blocoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.venda_item$blocoArgs<ExtArgs>>): Prisma.Prisma__blocoClient<runtime.Types.Result.GetResult<Prisma.$blocoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  chapa<T extends Prisma.venda_item$chapaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.venda_item$chapaArgs<ExtArgs>>): Prisma.Prisma__chapaClient<runtime.Types.Result.GetResult<Prisma.$chapaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   venda<T extends Prisma.vendaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.vendaDefaultArgs<ExtArgs>>): Prisma.Prisma__vendaClient<runtime.Types.Result.GetResult<Prisma.$vendaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1183,6 +1543,8 @@ export interface venda_itemFieldRefs {
   readonly cliente_id: Prisma.FieldRef<"venda_item", 'Int'>
   readonly venda_id: Prisma.FieldRef<"venda_item", 'Int'>
   readonly produto_servico_id: Prisma.FieldRef<"venda_item", 'Int'>
+  readonly bloco_id: Prisma.FieldRef<"venda_item", 'String'>
+  readonly chapa_id: Prisma.FieldRef<"venda_item", 'String'>
   readonly quantidade: Prisma.FieldRef<"venda_item", 'Decimal'>
   readonly preco_unitario: Prisma.FieldRef<"venda_item", 'Decimal'>
   readonly subtotal: Prisma.FieldRef<"venda_item", 'Decimal'>
@@ -1579,6 +1941,63 @@ export type venda_itemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many venda_items to delete.
    */
   limit?: number
+}
+
+/**
+ * venda_item.produto_servico
+ */
+export type venda_item$produto_servicoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the produto_servico
+   */
+  select?: Prisma.produto_servicoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the produto_servico
+   */
+  omit?: Prisma.produto_servicoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.produto_servicoInclude<ExtArgs> | null
+  where?: Prisma.produto_servicoWhereInput
+}
+
+/**
+ * venda_item.bloco
+ */
+export type venda_item$blocoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the bloco
+   */
+  select?: Prisma.blocoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the bloco
+   */
+  omit?: Prisma.blocoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.blocoInclude<ExtArgs> | null
+  where?: Prisma.blocoWhereInput
+}
+
+/**
+ * venda_item.chapa
+ */
+export type venda_item$chapaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the chapa
+   */
+  select?: Prisma.chapaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the chapa
+   */
+  omit?: Prisma.chapaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.chapaInclude<ExtArgs> | null
+  where?: Prisma.chapaWhereInput
 }
 
 /**

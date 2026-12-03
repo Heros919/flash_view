@@ -79,7 +79,7 @@ export class VendasService {
       include: {
         cliente: true,
         venda_item: {
-          include: { produto_servico: true },
+          include: { produto_servico: true, bloco: true, chapa: true },
         },
       },
       orderBy: { datavenda: "desc" },
@@ -94,47 +94,58 @@ export class VendasService {
       throw new NotFoundException("Cliente não encontrado.");
     }
 
-    const idsProduto = dados.itens.map((item) => item.produtoServicoId);
-    const produtos = await this.prisma.produto_servico.findMany({
-      where: {
-        id: { in: idsProduto },
-        cliente_id: dados.clienteId,
-        ativo: true,
-      },
-    });
-    if (produtos.length !== idsProduto.length) {
+    const idsBlocos = dados.itens
+      .filter((item) => item.tipo === "BLOCO")
+      .map((item) => item.itemId);
+    const idsChapas = dados.itens
+      .filter((item) => item.tipo === "CHAPA")
+      .map((item) => item.itemId);
+
+    const [blocos, chapas] = await Promise.all([
+      idsBlocos.length
+        ? this.prisma.bloco.findMany({
+            where: {
+              id: { in: idsBlocos },
+              cliente_id: dados.clienteId,
+              status: "DISPONIVEL",
+            },
+          })
+        : Promise.resolve([]),
+      idsChapas.length
+        ? this.prisma.chapa.findMany({
+            where: {
+              id: { in: idsChapas },
+              cliente_id: dados.clienteId,
+              status: "DISPONIVEL",
+            },
+          })
+        : Promise.resolve([]),
+    ]);
+
+    if (blocos.length !== idsBlocos.length || chapas.length !== idsChapas.length) {
       throw new NotFoundException(
-        "Um ou mais produtos não pertencem ao cliente ou estão inativos.",
+        "Um ou mais blocos/chapas não pertencem ao cliente ou não estão disponíveis.",
       );
     }
 
-    const produtosPorId = new Map(
-      produtos.map((produto) => [produto.id, produto]),
-    );
-    const itens = dados.itens.map((item) => {
-      const produto = produtosPorId.get(item.produtoServicoId);
-      if (!produto) {
-        throw new NotFoundException("Produto não encontrado.");
-      }
-
-      return {
-        produto_servico: {
-          connect: {
-            cliente_id_id: {
-              cliente_id: dados.clienteId,
-              id: produto.id,
-            },
+    const itens = dados.itens.map((item) =>
+      item.tipo === "BLOCO"
+        ? {
+            bloco: { connect: { id: item.itemId } },
+            quantidade: new Prisma.Decimal(1),
+            preco_unitario: new Prisma.Decimal(item.precoUnitario),
+          }
+        : {
+            chapa: { connect: { id: item.itemId } },
+            quantidade: new Prisma.Decimal(1),
+            preco_unitario: new Prisma.Decimal(item.precoUnitario),
           },
-        },
-        quantidade: item.quantidade,
-        preco_unitario: produto.preco,
-      };
-    });
+    );
 
     const total = itens.reduce(
       (soma, item) =>
         soma.add(
-          new Prisma.Decimal(item.preco_unitario.toString())
+          item.preco_unitario
             .mul(item.quantidade)
             .toDecimalPlaces(2),
         ),
@@ -153,7 +164,7 @@ export class VendasService {
       include: {
         cliente: true,
         venda_item: {
-          include: { produto_servico: true },
+          include: { produto_servico: true, bloco: true, chapa: true },
         },
       },
     });
@@ -162,15 +173,46 @@ export class VendasService {
   async atualizarStatus(id: number, status: string) {
     const venda = await this.prisma.venda.findUnique({
       where: { id },
+      include: {
+        venda_item: {
+          include: { bloco: true, chapa: true },
+        },
+      },
     });
     if (!venda) {
       throw new NotFoundException("Pedido não encontrado.");
     }
 
-    return this.prisma.venda.update({
+    const vendaAtualizada = await this.prisma.venda.update({
       where: { id },
       data: { status },
     });
+
+    if (status === "PAGA") {
+      const idsBlocos = venda.venda_item
+        .map((item) => item.bloco_id)
+        .filter((itemId): itemId is string => Boolean(itemId));
+      const idsChapas = venda.venda_item
+        .map((item) => item.chapa_id)
+        .filter((itemId): itemId is string => Boolean(itemId));
+
+      await Promise.all([
+        idsBlocos.length
+          ? this.prisma.bloco.updateMany({
+              where: { id: { in: idsBlocos }, status: "DISPONIVEL" },
+              data: { status: "VENDIDO" },
+            })
+          : Promise.resolve(),
+        idsChapas.length
+          ? this.prisma.chapa.updateMany({
+              where: { id: { in: idsChapas }, status: "DISPONIVEL" },
+              data: { status: "VENDIDO" },
+            })
+          : Promise.resolve(),
+      ]);
+    }
+
+    return vendaAtualizada;
   }
 
   async marcarBlocoVendido(id: string) {

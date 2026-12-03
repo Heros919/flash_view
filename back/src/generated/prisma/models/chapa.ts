@@ -293,6 +293,7 @@ export type chapaWhereInput = {
   funcionario?: Prisma.XOR<Prisma.FuncionarioNullableScalarRelationFilter, Prisma.funcionarioWhereInput> | null
   usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.usuarioWhereInput> | null
   midia?: Prisma.MidiaListRelationFilter
+  venda_item?: Prisma.Venda_itemListRelationFilter
 }
 
 export type chapaOrderByWithRelationInput = {
@@ -313,6 +314,7 @@ export type chapaOrderByWithRelationInput = {
   funcionario?: Prisma.funcionarioOrderByWithRelationInput
   usuario?: Prisma.usuarioOrderByWithRelationInput
   midia?: Prisma.midiaOrderByRelationAggregateInput
+  venda_item?: Prisma.venda_itemOrderByRelationAggregateInput
 }
 
 export type chapaWhereUniqueInput = Prisma.AtLeast<{
@@ -336,6 +338,7 @@ export type chapaWhereUniqueInput = Prisma.AtLeast<{
   funcionario?: Prisma.XOR<Prisma.FuncionarioNullableScalarRelationFilter, Prisma.funcionarioWhereInput> | null
   usuario?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.usuarioWhereInput> | null
   midia?: Prisma.MidiaListRelationFilter
+  venda_item?: Prisma.Venda_itemListRelationFilter
 }, "id" | "codigo">
 
 export type chapaOrderByWithAggregationInput = {
@@ -390,6 +393,7 @@ export type chapaCreateInput = {
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutChapaInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutChapaInput
   midia?: Prisma.midiaCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUncheckedCreateInput = {
@@ -406,6 +410,7 @@ export type chapaUncheckedCreateInput = {
   status?: string
   datacadastro?: Date | string
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUpdateInput = {
@@ -422,6 +427,7 @@ export type chapaUpdateInput = {
   funcionario?: Prisma.funcionarioUpdateOneWithoutChapaNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutChapaNestedInput
   midia?: Prisma.midiaUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateInput = {
@@ -438,6 +444,7 @@ export type chapaUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   midia?: Prisma.midiaUncheckedUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaCreateManyInput = {
@@ -741,6 +748,22 @@ export type chapaUpdateOneWithoutMidiaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.chapaUpdateToOneWithWhereWithoutMidiaInput, Prisma.chapaUpdateWithoutMidiaInput>, Prisma.chapaUncheckedUpdateWithoutMidiaInput>
 }
 
+export type chapaCreateNestedOneWithoutVenda_itemInput = {
+  create?: Prisma.XOR<Prisma.chapaCreateWithoutVenda_itemInput, Prisma.chapaUncheckedCreateWithoutVenda_itemInput>
+  connectOrCreate?: Prisma.chapaCreateOrConnectWithoutVenda_itemInput
+  connect?: Prisma.chapaWhereUniqueInput
+}
+
+export type chapaUpdateOneWithoutVenda_itemNestedInput = {
+  create?: Prisma.XOR<Prisma.chapaCreateWithoutVenda_itemInput, Prisma.chapaUncheckedCreateWithoutVenda_itemInput>
+  connectOrCreate?: Prisma.chapaCreateOrConnectWithoutVenda_itemInput
+  upsert?: Prisma.chapaUpsertWithoutVenda_itemInput
+  disconnect?: Prisma.chapaWhereInput | boolean
+  delete?: Prisma.chapaWhereInput | boolean
+  connect?: Prisma.chapaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.chapaUpdateToOneWithWhereWithoutVenda_itemInput, Prisma.chapaUpdateWithoutVenda_itemInput>, Prisma.chapaUncheckedUpdateWithoutVenda_itemInput>
+}
+
 export type chapaCreateWithoutUsuarioInput = {
   id: string
   codigo: string
@@ -754,6 +777,7 @@ export type chapaCreateWithoutUsuarioInput = {
   cliente: Prisma.clienteCreateNestedOneWithoutChapaInput
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutChapaInput
   midia?: Prisma.midiaCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUncheckedCreateWithoutUsuarioInput = {
@@ -769,6 +793,7 @@ export type chapaUncheckedCreateWithoutUsuarioInput = {
   status?: string
   datacadastro?: Date | string
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutChapaInput
 }
 
 export type chapaCreateOrConnectWithoutUsuarioInput = {
@@ -828,6 +853,7 @@ export type chapaCreateWithoutBlocoInput = {
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutChapaInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutChapaInput
   midia?: Prisma.midiaCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUncheckedCreateWithoutBlocoInput = {
@@ -843,6 +869,7 @@ export type chapaUncheckedCreateWithoutBlocoInput = {
   status?: string
   datacadastro?: Date | string
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutChapaInput
 }
 
 export type chapaCreateOrConnectWithoutBlocoInput = {
@@ -884,6 +911,7 @@ export type chapaCreateWithoutClienteInput = {
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutChapaInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutChapaInput
   midia?: Prisma.midiaCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUncheckedCreateWithoutClienteInput = {
@@ -899,6 +927,7 @@ export type chapaUncheckedCreateWithoutClienteInput = {
   status?: string
   datacadastro?: Date | string
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutChapaInput
 }
 
 export type chapaCreateOrConnectWithoutClienteInput = {
@@ -940,6 +969,7 @@ export type chapaCreateWithoutFuncionarioInput = {
   cliente: Prisma.clienteCreateNestedOneWithoutChapaInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutChapaInput
   midia?: Prisma.midiaCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUncheckedCreateWithoutFuncionarioInput = {
@@ -955,6 +985,7 @@ export type chapaUncheckedCreateWithoutFuncionarioInput = {
   status?: string
   datacadastro?: Date | string
   midia?: Prisma.midiaUncheckedCreateNestedManyWithoutChapaInput
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutChapaInput
 }
 
 export type chapaCreateOrConnectWithoutFuncionarioInput = {
@@ -996,6 +1027,7 @@ export type chapaCreateWithoutMidiaInput = {
   cliente: Prisma.clienteCreateNestedOneWithoutChapaInput
   funcionario?: Prisma.funcionarioCreateNestedOneWithoutChapaInput
   usuario?: Prisma.usuarioCreateNestedOneWithoutChapaInput
+  venda_item?: Prisma.venda_itemCreateNestedManyWithoutChapaInput
 }
 
 export type chapaUncheckedCreateWithoutMidiaInput = {
@@ -1011,6 +1043,7 @@ export type chapaUncheckedCreateWithoutMidiaInput = {
   acabamento?: string | null
   status?: string
   datacadastro?: Date | string
+  venda_item?: Prisma.venda_itemUncheckedCreateNestedManyWithoutChapaInput
 }
 
 export type chapaCreateOrConnectWithoutMidiaInput = {
@@ -1042,6 +1075,7 @@ export type chapaUpdateWithoutMidiaInput = {
   cliente?: Prisma.clienteUpdateOneRequiredWithoutChapaNestedInput
   funcionario?: Prisma.funcionarioUpdateOneWithoutChapaNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateWithoutMidiaInput = {
@@ -1057,6 +1091,87 @@ export type chapaUncheckedUpdateWithoutMidiaInput = {
   acabamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutChapaNestedInput
+}
+
+export type chapaCreateWithoutVenda_itemInput = {
+  id: string
+  codigo: string
+  espessura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  altura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  acabamento?: string | null
+  status?: string
+  datacadastro?: Date | string
+  bloco: Prisma.blocoCreateNestedOneWithoutChapaInput
+  cliente: Prisma.clienteCreateNestedOneWithoutChapaInput
+  funcionario?: Prisma.funcionarioCreateNestedOneWithoutChapaInput
+  usuario?: Prisma.usuarioCreateNestedOneWithoutChapaInput
+  midia?: Prisma.midiaCreateNestedManyWithoutChapaInput
+}
+
+export type chapaUncheckedCreateWithoutVenda_itemInput = {
+  id: string
+  cliente_id: number
+  funcionario_id?: string | null
+  usuario_id?: number | null
+  codigo: string
+  blocoid: string
+  espessura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  altura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  acabamento?: string | null
+  status?: string
+  datacadastro?: Date | string
+  midia?: Prisma.midiaUncheckedCreateNestedManyWithoutChapaInput
+}
+
+export type chapaCreateOrConnectWithoutVenda_itemInput = {
+  where: Prisma.chapaWhereUniqueInput
+  create: Prisma.XOR<Prisma.chapaCreateWithoutVenda_itemInput, Prisma.chapaUncheckedCreateWithoutVenda_itemInput>
+}
+
+export type chapaUpsertWithoutVenda_itemInput = {
+  update: Prisma.XOR<Prisma.chapaUpdateWithoutVenda_itemInput, Prisma.chapaUncheckedUpdateWithoutVenda_itemInput>
+  create: Prisma.XOR<Prisma.chapaCreateWithoutVenda_itemInput, Prisma.chapaUncheckedCreateWithoutVenda_itemInput>
+  where?: Prisma.chapaWhereInput
+}
+
+export type chapaUpdateToOneWithWhereWithoutVenda_itemInput = {
+  where?: Prisma.chapaWhereInput
+  data: Prisma.XOR<Prisma.chapaUpdateWithoutVenda_itemInput, Prisma.chapaUncheckedUpdateWithoutVenda_itemInput>
+}
+
+export type chapaUpdateWithoutVenda_itemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  espessura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  altura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  acabamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bloco?: Prisma.blocoUpdateOneRequiredWithoutChapaNestedInput
+  cliente?: Prisma.clienteUpdateOneRequiredWithoutChapaNestedInput
+  funcionario?: Prisma.funcionarioUpdateOneWithoutChapaNestedInput
+  usuario?: Prisma.usuarioUpdateOneWithoutChapaNestedInput
+  midia?: Prisma.midiaUpdateManyWithoutChapaNestedInput
+}
+
+export type chapaUncheckedUpdateWithoutVenda_itemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cliente_id?: Prisma.IntFieldUpdateOperationsInput | number
+  funcionario_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  usuario_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  blocoid?: Prisma.StringFieldUpdateOperationsInput | string
+  espessura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  altura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  largura?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  acabamento?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  midia?: Prisma.midiaUncheckedUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaCreateManyUsuarioInput = {
@@ -1086,6 +1201,7 @@ export type chapaUpdateWithoutUsuarioInput = {
   cliente?: Prisma.clienteUpdateOneRequiredWithoutChapaNestedInput
   funcionario?: Prisma.funcionarioUpdateOneWithoutChapaNestedInput
   midia?: Prisma.midiaUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateWithoutUsuarioInput = {
@@ -1101,6 +1217,7 @@ export type chapaUncheckedUpdateWithoutUsuarioInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   midia?: Prisma.midiaUncheckedUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateManyWithoutUsuarioInput = {
@@ -1144,6 +1261,7 @@ export type chapaUpdateWithoutBlocoInput = {
   funcionario?: Prisma.funcionarioUpdateOneWithoutChapaNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutChapaNestedInput
   midia?: Prisma.midiaUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateWithoutBlocoInput = {
@@ -1159,6 +1277,7 @@ export type chapaUncheckedUpdateWithoutBlocoInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   midia?: Prisma.midiaUncheckedUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateManyWithoutBlocoInput = {
@@ -1202,6 +1321,7 @@ export type chapaUpdateWithoutClienteInput = {
   funcionario?: Prisma.funcionarioUpdateOneWithoutChapaNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutChapaNestedInput
   midia?: Prisma.midiaUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateWithoutClienteInput = {
@@ -1217,6 +1337,7 @@ export type chapaUncheckedUpdateWithoutClienteInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   midia?: Prisma.midiaUncheckedUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateManyWithoutClienteInput = {
@@ -1260,6 +1381,7 @@ export type chapaUpdateWithoutFuncionarioInput = {
   cliente?: Prisma.clienteUpdateOneRequiredWithoutChapaNestedInput
   usuario?: Prisma.usuarioUpdateOneWithoutChapaNestedInput
   midia?: Prisma.midiaUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateWithoutFuncionarioInput = {
@@ -1275,6 +1397,7 @@ export type chapaUncheckedUpdateWithoutFuncionarioInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   datacadastro?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   midia?: Prisma.midiaUncheckedUpdateManyWithoutChapaNestedInput
+  venda_item?: Prisma.venda_itemUncheckedUpdateManyWithoutChapaNestedInput
 }
 
 export type chapaUncheckedUpdateManyWithoutFuncionarioInput = {
@@ -1298,10 +1421,12 @@ export type chapaUncheckedUpdateManyWithoutFuncionarioInput = {
 
 export type ChapaCountOutputType = {
   midia: number
+  venda_item: number
 }
 
 export type ChapaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   midia?: boolean | ChapaCountOutputTypeCountMidiaArgs
+  venda_item?: boolean | ChapaCountOutputTypeCountVenda_itemArgs
 }
 
 /**
@@ -1319,6 +1444,13 @@ export type ChapaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type ChapaCountOutputTypeCountMidiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.midiaWhereInput
+}
+
+/**
+ * ChapaCountOutputType without action
+ */
+export type ChapaCountOutputTypeCountVenda_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.venda_itemWhereInput
 }
 
 
@@ -1340,6 +1472,7 @@ export type chapaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   funcionario?: boolean | Prisma.chapa$funcionarioArgs<ExtArgs>
   usuario?: boolean | Prisma.chapa$usuarioArgs<ExtArgs>
   midia?: boolean | Prisma.chapa$midiaArgs<ExtArgs>
+  venda_item?: boolean | Prisma.chapa$venda_itemArgs<ExtArgs>
   _count?: boolean | Prisma.ChapaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["chapa"]>
 
@@ -1403,6 +1536,7 @@ export type chapaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   funcionario?: boolean | Prisma.chapa$funcionarioArgs<ExtArgs>
   usuario?: boolean | Prisma.chapa$usuarioArgs<ExtArgs>
   midia?: boolean | Prisma.chapa$midiaArgs<ExtArgs>
+  venda_item?: boolean | Prisma.chapa$venda_itemArgs<ExtArgs>
   _count?: boolean | Prisma.ChapaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type chapaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1426,6 +1560,7 @@ export type $chapaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     funcionario: Prisma.$funcionarioPayload<ExtArgs> | null
     usuario: Prisma.$usuarioPayload<ExtArgs> | null
     midia: Prisma.$midiaPayload<ExtArgs>[]
+    venda_item: Prisma.$venda_itemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1839,6 +1974,7 @@ export interface Prisma__chapaClient<T, Null = never, ExtArgs extends runtime.Ty
   funcionario<T extends Prisma.chapa$funcionarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.chapa$funcionarioArgs<ExtArgs>>): Prisma.Prisma__funcionarioClient<runtime.Types.Result.GetResult<Prisma.$funcionarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   usuario<T extends Prisma.chapa$usuarioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.chapa$usuarioArgs<ExtArgs>>): Prisma.Prisma__usuarioClient<runtime.Types.Result.GetResult<Prisma.$usuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   midia<T extends Prisma.chapa$midiaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.chapa$midiaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$midiaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  venda_item<T extends Prisma.chapa$venda_itemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.chapa$venda_itemArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$venda_itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2335,6 +2471,30 @@ export type chapa$midiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.MidiaScalarFieldEnum | Prisma.MidiaScalarFieldEnum[]
+}
+
+/**
+ * chapa.venda_item
+ */
+export type chapa$venda_itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the venda_item
+   */
+  select?: Prisma.venda_itemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the venda_item
+   */
+  omit?: Prisma.venda_itemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.venda_itemInclude<ExtArgs> | null
+  where?: Prisma.venda_itemWhereInput
+  orderBy?: Prisma.venda_itemOrderByWithRelationInput | Prisma.venda_itemOrderByWithRelationInput[]
+  cursor?: Prisma.venda_itemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Venda_itemScalarFieldEnum | Prisma.Venda_itemScalarFieldEnum[]
 }
 
 /**

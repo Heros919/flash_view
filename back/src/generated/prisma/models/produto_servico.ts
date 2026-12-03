@@ -457,9 +457,9 @@ export type produto_servicoSumOrderByAggregateInput = {
   preco?: Prisma.SortOrder
 }
 
-export type Produto_servicoScalarRelationFilter = {
-  is?: Prisma.produto_servicoWhereInput
-  isNot?: Prisma.produto_servicoWhereInput
+export type Produto_servicoNullableScalarRelationFilter = {
+  is?: Prisma.produto_servicoWhereInput | null
+  isNot?: Prisma.produto_servicoWhereInput | null
 }
 
 export type produto_servicoCreateNestedManyWithoutClienteInput = {
@@ -560,10 +560,12 @@ export type produto_servicoCreateNestedOneWithoutVenda_itemInput = {
   connect?: Prisma.produto_servicoWhereUniqueInput
 }
 
-export type produto_servicoUpdateOneRequiredWithoutVenda_itemNestedInput = {
+export type produto_servicoUpdateOneWithoutVenda_itemNestedInput = {
   create?: Prisma.XOR<Prisma.produto_servicoCreateWithoutVenda_itemInput, Prisma.produto_servicoUncheckedCreateWithoutVenda_itemInput>
   connectOrCreate?: Prisma.produto_servicoCreateOrConnectWithoutVenda_itemInput
   upsert?: Prisma.produto_servicoUpsertWithoutVenda_itemInput
+  disconnect?: Prisma.produto_servicoWhereInput | boolean
+  delete?: Prisma.produto_servicoWhereInput | boolean
   connect?: Prisma.produto_servicoWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.produto_servicoUpdateToOneWithWhereWithoutVenda_itemInput, Prisma.produto_servicoUpdateWithoutVenda_itemInput>, Prisma.produto_servicoUncheckedUpdateWithoutVenda_itemInput>
 }
