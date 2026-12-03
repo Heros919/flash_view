@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061426">
+    <title>Flash View - Cadastro de Faturamento</title>
+    <link rel="icon" href="assets/logoFlashViewRecortada.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/auth-pages.css">
+</head>
+<body>
+    <div class="container-fluid h-100">
+        <div class="row h-100">
+            <div class="col-md-7 d-none d-md-flex flex-column justify-content-between bg-image-side p-5">
+                <div>
+                    <p class="text-warning fw-bold text-uppercase mb-0" style="letter-spacing: 2px; font-size: 0.8rem;">
+                        — Controle Operacional Inteligente
+                    </p>
+                </div>
+                <div>
+                    <h1 class="display-3 fw-bold" style="line-height: 1.1;">
+                        Gestão de blocos<br>
+                        <span class="text-info" style="color: var(--brand-blue) !important;">e chapas</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="col-md-5 d-flex align-items-center justify-content-center">
+                <main class="cadastro">
+                    <header class="cabecalho">
+                        <img src="assets/logoFlashViewRecortada.png" alt="Logo Flash View">
+                        <h1><span>FLASH</span><span>VIEW</span></h1>
+                        <h2>Cadastro de Faturamento</h2>
+                        <p>Crie sua conta para acessar o painel de faturamento.</p>
+                    </header>
+
+                    <div class="mb-4">
+                        <label class="form-label d-block mb-2">Perfil de Acesso</label>
+                        <div class="perfil-selector" aria-label="Perfis de acesso">
+                            <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='bootstrap-admin.html'">Administrador</button>
+                            <button type="button" class="btn btn-outline-secondary active" aria-current="page">Faturamento</button>
+                            <button type="button" class="btn btn-outline-secondary" onclick="window.location.href='login.html'">Funcionário</button>
+                        </div>
+                    </div>
+
+                    <form id="form-cadastro-faturamento" class="formulario">
+                        <div class="campo">
+                            <label for="faturamento-cpf">CPF (11 números)</label>
+                            <input id="faturamento-cpf" type="text" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" autocomplete="off" placeholder="Somente números" required>
+                        </div>
+                        <div class="campo">
+                            <label for="faturamento-nome">Nome completo</label>
+                            <input id="faturamento-nome" type="text" maxlength="150" autocomplete="name" placeholder="Digite seu nome" required>
+                        </div>
+                        <div class="campo">
+                            <label for="faturamento-email">E-mail</label>
+                            <input id="faturamento-email" type="email" maxlength="255" autocomplete="email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="campo">
+                            <label for="faturamento-senha">Senha</label>
+                            <input id="faturamento-senha" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+                        </div>
+                        <div class="campo">
+                            <label for="faturamento-confirmar-senha">Confirmar senha</label>
+                            <input id="faturamento-confirmar-senha" type="password" minlength="8" autocomplete="new-password" placeholder="Digite a senha novamente" required>
+                        </div>
+                        <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+                        <button id="botao-cadastrar-faturamento" type="submit" class="botao-login">Criar conta de Faturamento</button>
+                        <p class="rodape">
+                            Já tem uma conta? <a href="bootstrap-faturamento.html">Faça seu login</a>
+                        </p>
+                    </form>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        const formCadastro = document.getElementById('form-cadastro-faturamento');
+        const cpfInput = document.getElementById('faturamento-cpf');
+        const senhaInput = document.getElementById('faturamento-senha');
+        const confirmarSenhaInput = document.getElementById('faturamento-confirmar-senha');
+        const mensagem = document.getElementById('mensagem');
+        const botaoCadastrar = document.getElementById('botao-cadastrar-faturamento');
+
+        cpfInput.addEventListener('input', () => {
+            cpfInput.value = cpfInput.value.replace(/\D/g, '').slice(0, 11);
+        });
+
+        formCadastro.addEventListener('submit', async event => {
+            event.preventDefault();
+            mensagem.textContent = '';
+            mensagem.className = 'mensagem';
+
+            if (senhaInput.value !== confirmarSenhaInput.value) {
+                mensagem.textContent = 'A confirmação da senha não corresponde.';
+                mensagem.className = 'mensagem erro';
+                confirmarSenhaInput.focus();
+                return;
+            }
+
+            botaoCadastrar.disabled = true;
+            botaoCadastrar.textContent = 'Criando conta...';
+            try {
+                await api('/faturamentos/registrar', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        cpf: cpfInput.value,
+                        nome: document.getElementById('faturamento-nome').value.trim(),
+                        email: document.getElementById('faturamento-email').value.trim().toLowerCase(),
+                        senha: senhaInput.value
+                    })
+                });
+                mensagem.textContent = 'Conta criada com sucesso. Redirecionando para o login...';
+                mensagem.className = 'mensagem sucesso';
+                formCadastro.reset();
+                window.setTimeout(() => {
+                    window.location.href = 'bootstrap-faturamento.html';
+                }, 1200);
+            } catch (erro) {
+                mensagem.textContent = erro.message || 'Não foi possível criar a conta.';
+                mensagem.className = 'mensagem erro';
+                botaoCadastrar.disabled = false;
+                botaoCadastrar.textContent = 'Criar conta de Faturamento';
+            }
+        });
+    </script>
+</body>
+</html>

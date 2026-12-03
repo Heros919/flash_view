@@ -272,6 +272,7 @@
             text-decoration: underline;
         }
     </style>
+    <link rel="stylesheet" href="assets/auth-pages.css">
 </head>
 <body>
     <div class="container-fluid h-100">
@@ -296,9 +297,8 @@
                 <main class="cadastro">
                     <header class="cabecalho">
                         <img src="assets/logoFlashViewRecortada.png" alt="Flash View Logo" style="width: 120px; margin-bottom: 1rem;">
-                        <h1>Flash View</h1>
+                        <h1><span>FLASH</span><span>VIEW</span></h1>
                         <h2>Acesso do Administrador</h2>
-                        <p>Entre ou configure o primeiro Administrador. Depois, novas contas são criadas na área de gestão.</p>
                     </header>
 
                     <div class="mb-4">
@@ -306,14 +306,13 @@
                         <div class="d-flex gap-2 perfil-selector" id="perfilSelector">
                             <button type="button" class="btn btn-outline-secondary flex-fill active" onclick="window.location.href='bootstrap-admin.html'">Administrador</button>
                             <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='bootstrap-faturamento.html'">Faturamento</button>
-                            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='cadastro-usuario.html'">Funcionário</button>
+                            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='login.html'">Funcionário</button>
                         </div>
                     </div>
 
-                    <div id="modo-selector" class="d-flex gap-2 modo-selector mb-4" role="tablist" aria-label="Ação da conta">
-                        <button type="button" class="btn flex-fill active" data-modo="login" role="tab" aria-selected="true">Entrar</button>
-                        <button type="button" class="btn flex-fill" data-modo="configurar" role="tab" aria-selected="false">Configurar acesso</button>
-                    </div>
+                    <p id="link-primeiro-acesso" class="rodape mt-0 mb-3">
+                        Primeiro acesso? <a href="#painel-configurar">Configure o Administrador</a>
+                    </p>
 
                     <section id="painel-login">
                         <form id="form-login-admin" class="formulario">
@@ -330,30 +329,33 @@
                     </section>
 
                     <section id="painel-configurar" hidden>
-                    <form id="form-admin" class="formulario">
-                        <h3>Administrador</h3>
-                        <div class="campo">
-                            <label for="admin-cpf">CPF (11 números)</label>
-                            <input placeholder="Digite seu CPF" id="admin-cpf" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" required>
-                        </div>
-                        <div class="campo">
-                            <label for="admin-nome">Nome</label>
-                            <input placeholder="Digite seu nome" id="admin-nome" maxlength="150" required>
-                        </div>
-                        <div class="campo">
-                            <label for="admin-email">E-mail para entrar</label>
-                            <input placeholder="Digite seu e-mail" id="admin-email" type="email" maxlength="255" autocomplete="email" required>
-                        </div>
-                        <div class="campo">
-                            <label for="admin-senha">Senha (mínimo 8 caracteres)</label>
-                            <input placeholder="Digite sua senha" id="admin-senha" type="password" minlength="8" autocomplete="new-password" required>
-                        </div>
-                        <div class="campo">
-                            <label for="admin-senha-confirmacao">Confirmar senha</label>
-                            <input placeholder="Digite a senha novamente" id="admin-senha-confirmacao" type="password" minlength="8" autocomplete="new-password" required>
-                        </div>
-                        <button type="submit" id="admin-botao">Salvar acesso do Administrador</button>
-                    </form>
+                        <form id="form-admin" class="formulario">
+                            <h3>Configurar primeiro acesso</h3>
+                            <div class="campo">
+                                <label for="admin-cpf">CPF (11 números)</label>
+                                <input placeholder="Digite seu CPF" id="admin-cpf" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" required>
+                            </div>
+                            <div class="campo">
+                                <label for="admin-nome">Nome</label>
+                                <input placeholder="Digite seu nome" id="admin-nome" maxlength="150" required>
+                            </div>
+                            <div class="campo">
+                                <label for="admin-email">E-mail para entrar</label>
+                                <input placeholder="Digite seu e-mail" id="admin-email" type="email" maxlength="255" autocomplete="email" required>
+                            </div>
+                            <div class="campo">
+                                <label for="admin-senha">Senha (mínimo 8 caracteres)</label>
+                                <input placeholder="Digite sua senha" id="admin-senha" type="password" minlength="8" autocomplete="new-password" required>
+                            </div>
+                            <div class="campo">
+                                <label for="admin-senha-confirmacao">Confirmar senha</label>
+                                <input placeholder="Digite a senha novamente" id="admin-senha-confirmacao" type="password" minlength="8" autocomplete="new-password" required>
+                            </div>
+                            <button type="submit" id="admin-botao">Salvar acesso do Administrador</button>
+                        </form>
+                        <p class="rodape">
+                            Já tem uma conta? <a href="#painel-login">Faça seu login</a>
+                        </p>
                     </section>
 
                     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
@@ -371,7 +373,17 @@
         const mensagem = document.getElementById('mensagem');
         const painelLogin = document.getElementById('painel-login');
         const painelConfigurar = document.getElementById('painel-configurar');
-        const seletorModo = document.getElementById('modo-selector');
+        const linkPrimeiroAcesso = document.getElementById('link-primeiro-acesso');
+        let configuracaoDisponivel = true;
+
+        function mostrarPainel(modo) {
+            const configurando = modo === 'configurar';
+            painelLogin.hidden = configurando;
+            painelConfigurar.hidden = !configurando;
+            linkPrimeiroAcesso.hidden = configurando || !configuracaoDisponivel;
+            mensagem.textContent = '';
+            mensagem.className = 'mensagem';
+        }
 
         async function atualizarDisponibilidadeCadastro() {
             try {
@@ -379,8 +391,11 @@
                 if (!resposta.ok) return;
                 const dados = await resposta.json();
                 if (!dados.configuracaoDisponivel) {
-                    seletorModo.querySelector('[data-modo="configurar"]')?.remove();
-                    painelConfigurar.hidden = true;
+                    configuracaoDisponivel = false;
+                    linkPrimeiroAcesso.hidden = true;
+                    if (!painelConfigurar.hidden) {
+                        mostrarPainel('login');
+                    }
                 }
             } catch (erro) {
                 console.warn('Não foi possível verificar o cadastro inicial.', erro);
@@ -392,19 +407,13 @@
         });
 
         atualizarDisponibilidadeCadastro();
-        document.querySelectorAll('.modo-selector [data-modo]').forEach(botao => {
-            botao.addEventListener('click', () => {
-                const modo = botao.dataset.modo;
-                painelLogin.hidden = modo !== 'login';
-                painelConfigurar.hidden = modo !== 'configurar';
-                document.querySelectorAll('.modo-selector [data-modo]').forEach(opcao => {
-                    const ativo = opcao === botao;
-                    opcao.classList.toggle('active', ativo);
-                    opcao.setAttribute('aria-selected', String(ativo));
-                });
-                mensagem.textContent = '';
-                mensagem.className = 'mensagem';
-            });
+        linkPrimeiroAcesso.addEventListener('click', event => {
+            event.preventDefault();
+            mostrarPainel('configurar');
+        });
+        painelConfigurar.querySelector('a[href="#painel-login"]').addEventListener('click', event => {
+            event.preventDefault();
+            mostrarPainel('login');
         });
 
         document.getElementById('form-login-admin').addEventListener('submit', async event => {
@@ -480,14 +489,10 @@
                             : dados.message;
                         throw new Error(detalhe || dados.mensagem || `Erro HTTP ${resposta.status}`);
                     }
-                    const idAdministrador = dados.usuario?.id;
-                    if (idAdministrador === undefined || idAdministrador === null) {
-                        throw new Error('O servidor não retornou o ID do Administrador.');
-                    }
                     form.reset();
                     await atualizarDisponibilidadeCadastro();
-                    document.querySelector('.modo-selector [data-modo="login"]').click();
-                    mensagem.textContent = `${dados.mensagem} ID do Administrador: ${idAdministrador}. Agora você pode entrar com o e-mail e senha informados.`;
+                    mostrarPainel('login');
+                    mensagem.textContent = `${dados.mensagem} Agora você pode entrar com o e-mail e senha informados.`;
                     mensagem.className = 'mensagem sucesso';
                 } catch (erro) {
                     mensagem.textContent = erro.message || 'Não foi possível salvar o acesso.';

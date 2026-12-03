@@ -263,6 +263,7 @@
             text-decoration: underline;
         }
     </style>
+    <link rel="stylesheet" href="assets/auth-pages.css">
 </head>
 <body>
     <div class="container-fluid h-100">
@@ -288,8 +289,7 @@
                     <header class="cabecalho">
                         <img src="assets/logoFlashViewRecortada.png" alt="Logo Flash View" style="width: 120px; margin-bottom: 1rem;">
                         <h1>Flash View</h1>
-                        <h2>Acesso Financeiro</h2>
-                        <p>Entre com sua conta. Novas contas Faturamento são criadas por um Administrador na área de gestão.</p>
+                        <h2>Acesso de Faturamento</h2>
                     </header>
 
                     <div class="mb-4">
@@ -297,7 +297,7 @@
                         <div class="d-flex gap-2 perfil-selector" id="perfilSelector">
                             <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='bootstrap-admin.html'">Administrador</button>
                             <button type="button" class="btn btn-outline-secondary flex-fill active" onclick="window.location.href='bootstrap-faturamento.html'">Faturamento</button>
-                            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='cadastro-usuario.html'">Funcionário</button>
+                            <button type="button" class="btn btn-outline-secondary flex-fill" onclick="window.location.href='login.html'">Funcionário</button>
                         </div>
                     </div>
 
@@ -317,6 +317,9 @@
 
                     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
                     <p class="rodape">
+                        Ainda não tem uma conta? <a href="cadastro-faturamento.html">Cadastre-se</a>
+                    </p>
+                    <p class="rodape mt-2">
                         <a href="login.html">Acessar como Funcionário</a>
                     </p>
                 </main>

@@ -16,7 +16,7 @@ Seu trabalho acontece em setores privados de pedreiras que contém pedras retira
 
 O projeto começa a partir do cadastro desses blocos e chapas, onde eles recebem um código próprio para identificação e, em seguida, salvam-se todos os dados em um programa.
 
-Entretanto, a empresa já relatarou que esse sistema se encontra desatualizado e **carece de funcionalidades para** adicionar blocos e chapas de forma mais direta e organizada.
+Entretanto, a empresa informou que esse sistema se encontra desatualizado e **carece de funcionalidades para** adicionar blocos e chapas de forma mais direta e organizada.
 
 ## Por que Flash View?
 
@@ -35,19 +35,19 @@ Com uma interface simples e informações centralizadas, o sistema permite que o
 
 Cada pessoa do grupo tem uma área própria para desenvolver, aplicar e apresentar no dia de demonstração do projeto.
 
-Iremos criar um repositório no Github para o projeto, onde cada um terá sua própria pasta para concluir sua parte e depois juntar tudo em uma pasta Principal (Main).
+Iremos criar um repositório no GitHub para o projeto, onde cada um terá sua própria pasta para concluir sua parte e depois juntar tudo em uma pasta principal.
 
 
 | Área | Aplicação | Responsável |
 | --- | --- | --- |
-| **Frontend** | Telas, formulários, tabelas, filtros, dashboard |  |
-| **Backend** | API, autenticação, regras de negócio, códigos, validações |  |
-| **Banco** | PostgreSQL, entidades, relacionamentos, migrations |  |
+| **Interface** | Telas, formulários, tabelas, filtros, painel |  |
+| **Servidor** | API, autenticação, regras de negócio, códigos, validações |  |
+| **Banco** | PostgreSQL, entidades, relacionamentos, migrações |  |
 | **Integração** | Conectar frontend com API e testar o sistema completo |  |
 
 ## Funcionalidades principais
 
-1. **Autenticação e Dashboard** 
+1. **Autenticação e painel**
     - Cadastro de Usuário.
     - Login.
     - Recuperação de senha (opcional).
@@ -149,10 +149,10 @@ Pesquisar   Pesquisar
 
 ## Tecnologias de uso
 
-- **Frontend:** HTML, CSS e JavaScript (ou Vue.js).
-- **Backend:** NestJS + TypeScript.
+- **Interface:** HTML, CSS e JavaScript.
+- **Servidor:** NestJS + TypeScript.
 - **Banco de dados:** PostgreSQL.
-- **ORM (conecta códigos orientados a objetos a bancos de dados):** TypeORM.
+- **ORM (conecta códigos orientados a objetos a bancos de dados):** Prisma.
 - **Ferramentas:** Git, Github e npm
 - **Containerização:** Docker e Docker Compose
 
@@ -295,14 +295,14 @@ GET /dashboard/estatisticas
 
 Se trata do principal usuário do sistema, onde ele cria a conta e pode cadastrar, editar e excluir blocos e chapas
 
-Ao criar uma conta, cada funcionário ganha um ID próprio. Esse ID é retornado no login e mostrado no dashboard; os formulários de bloco e chapa o preenchem automaticamente. O backend usa o funcionário autenticado como responsável pelo cadastro.
+Ao criar uma conta, cada funcionário recebe uma identificação interna exclusiva. Essa identificação não é exibida nas telas operacionais e o backend usa o funcionário autenticado como responsável pelo cadastro.
 
 
 ## Faturamento e Administrador
 
 Com a ajuda de nosso orientador, adicionamos a opção do usuário ter essas duas novas opções.
 
-O Faturamento herda os mesmos direitos de cadastro de blocos e chapas. Para esses cadastros, informa o ID do funcionário responsável. Também pode cadastrar clientes, tipos e produtos/serviços e registrar pedidos, que ficam vinculados à sua conta.
+O Faturamento herda os mesmos direitos de cadastro de blocos e chapas. Os funcionários responsáveis são selecionados pelo nome, sem exibir suas identificações internas. Também pode cadastrar clientes e registrar pedidos vinculados a blocos e chapas disponíveis, que ficam associados à sua conta.
 
 O Administrador pode criar, listar, atualizar, ativar/desativar contas Faturamento e Administrador. A exclusão desativa a conta para preservar o histórico dos pedidos; não é permitido desativar a própria conta nem o último Administrador ativo.
 
@@ -327,7 +327,7 @@ DELETE /usuarios/:id
 POST   /auth/bootstrap-admin
 ```
 
-O cadastro público cria apenas Funcionários. O primeiro Administrador configura o acesso uma única vez em `/bootstrap-admin.html`; a API bloqueia novas tentativas depois que uma conta Administrador ativa existe. Depois desse primeiro acesso, novos Administradores e contas Faturamento são criados exclusivamente na área de gestão, que exige autenticação de Administrador. A tela `/bootstrap-faturamento.html` é somente para login.
+O cadastro público cria Funcionários em `/cadastro-usuario.html` e contas Faturamento em `/cadastro-faturamento.html`, usando a rota `POST /faturamentos/registrar`; contas Faturamento são ativadas após o cadastro. O primeiro Administrador configura o acesso uma única vez em `/bootstrap-admin.html`; a API bloqueia novas tentativas depois que uma conta Administrador ativa existe. Depois desse primeiro acesso, novos Administradores são criados exclusivamente na área de gestão, que exige autenticação de Administrador. A tela `/bootstrap-faturamento.html` é usada para login.
  
 
 ## Estrutura do Projeto NestJS

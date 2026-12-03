@@ -263,7 +263,6 @@
                 <div id="nome-usuario" class="fw-bold text-white mb-1">
                     Usuário
                 </div>
-                <div id="id-usuario" class="text-muted small mb-2"></div>
                 <div id="papel-usuario" class="profile-badge mb-3">USUÁRIO</div>
                 
                 <button id="btn-sair" type="button" class="btn btn-logout btn-sm w-100 d-flex justify-content-between align-items-center">
@@ -533,9 +532,6 @@
                 const usuario = JSON.parse(usuarioSalvo);
                 nomeUsuario.textContent = usuario.nome || usuario.name || usuario.email || nomeSalvo || 'Usuário';
                 document.getElementById('papel-usuario').textContent = usuario.papel || 'USUÁRIO';
-                if (usuario.id !== undefined) {
-                    document.getElementById('id-usuario').textContent = `ID: ${usuario.id}`;
-                }
                 if (usuario.papel === 'ADMINISTRADOR' || usuario.papel === 'FINANCEIRO') {
                     document.getElementById('link-gestao').classList.remove('d-none');
                     if (usuario.papel === 'FINANCEIRO') {

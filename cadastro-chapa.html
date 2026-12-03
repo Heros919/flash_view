@@ -174,8 +174,6 @@
                 </div>
             </div>
             <div class="col-md-6" id="administrador-container" hidden>
-                <label for="administradorId" class="form-label">ID do Administrador responsável</label>
-                <input class="form-control" id="administradorId" readonly>
                 <div class="form-text">A chapa será associada à sua conta e ao cliente do bloco.</div>
             </div>
 
@@ -260,7 +258,6 @@
             if (contaLogada?.papel === 'ADMINISTRADOR') {
                 document.getElementById('funcionario-container').hidden = true;
                 document.getElementById('administrador-container').hidden = false;
-                document.getElementById('administradorId').value = contaLogada.id;
                 selectFuncionario.required = false;
                 return;
             }
@@ -268,7 +265,7 @@
             if (contaLogada?.papel === 'FUNCIONARIO') {
                 const opcao = document.createElement('option');
                 opcao.value = String(contaLogada.id);
-                opcao.textContent = `${contaLogada.nome} — ${contaLogada.id}`;
+                opcao.textContent = contaLogada.nome;
                 opcao.dataset.clienteId = String(contaLogada.cliente_id);
                 selectFuncionario.replaceChildren(opcao);
                 selectFuncionario.disabled = true;
@@ -289,7 +286,7 @@
                 funcionarios.forEach((funcionario) => {
                     const opcao = document.createElement('option');
                     opcao.value = funcionario.id;
-                    opcao.textContent = `${funcionario.nome} — ${funcionario.id}`;
+                    opcao.textContent = funcionario.nome;
                     opcao.dataset.clienteId = String(funcionario.cliente_id);
                     selectFuncionario.appendChild(opcao);
                 });

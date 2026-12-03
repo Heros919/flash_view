@@ -205,8 +205,6 @@
             </div>
 
             <div id="administrador-container" hidden>
-                <label for="administradorId" class="form-label stat-label">ID do Administrador responsável</label>
-                <input class="form-control" id="administradorId" readonly>
                 <div class="form-text">O cadastro será associado à sua conta.</div>
             </div>
 
@@ -214,14 +212,14 @@
                 <label for="clienteBusca" class="form-label stat-label">Buscar cliente</label>
                 <div class="position-relative">
                     <input class="form-control" id="clienteBusca" type="search" autocomplete="off"
-                        placeholder="Digite o nome, CPF ou ID do cliente" role="combobox" aria-autocomplete="list"
+                        placeholder="Digite o nome ou CPF do cliente" role="combobox" aria-autocomplete="list"
                         aria-expanded="false" aria-controls="clientes-resultados">
                     <input type="hidden" id="clienteId">
                     <div id="clientes-resultados" class="list-group position-absolute w-100 shadow" role="listbox"
                         hidden style="z-index: 1050;"></div>
                 </div>
                 <div id="ajuda-cliente" class="form-text">
-                    Digite pelo menos 2 caracteres para buscar. IDs também podem ser pesquisados diretamente.
+                    Digite pelo menos 2 caracteres para buscar pelo nome ou CPF.
                 </div>
                 <div id="cliente-selecionado" class="form-text" aria-live="polite"></div>
             </div>
@@ -427,12 +425,12 @@
                         opcao.className = 'list-group-item list-group-item-action';
                         opcao.setAttribute('role', 'option');
                         opcao.setAttribute('aria-selected', 'false');
-                        opcao.textContent = `${cliente.nome} — ID ${cliente.id}`;
+                        opcao.textContent = cliente.nome;
                         opcao.addEventListener('click', () => {
                             campoClienteId.value = String(cliente.id);
-                            buscaCliente.value = `${cliente.nome} — ID ${cliente.id}`;
+                            buscaCliente.value = cliente.nome;
                             document.getElementById('cliente-selecionado').textContent =
-                                `Cliente selecionado: ${cliente.nome} (ID ${cliente.id}).`;
+                                `Cliente selecionado: ${cliente.nome}.`;
                             versaoBuscaCliente += 1;
                             resultadosClientes.replaceChildren();
                             fecharResultadosClientes();
@@ -466,7 +464,7 @@
             if (contaLogada?.papel === 'FUNCIONARIO') {
                 const opcao = document.createElement('option');
                 opcao.value = String(contaLogada.id);
-                opcao.textContent = `${contaLogada.nome} — ${contaLogada.id}`;
+                opcao.textContent = contaLogada.nome;
                 selectFuncionario.replaceChildren(opcao);
                 selectFuncionario.disabled = true;
                 ajudaFuncionario.textContent =
@@ -479,7 +477,6 @@
                 document.getElementById('funcionario-container').hidden = true;
                 document.getElementById('administrador-container').hidden = false;
                 document.getElementById('cliente-container').hidden = false;
-                document.getElementById('administradorId').value = contaLogada.id;
                 selectFuncionario.required = false;
                 return;
             }
@@ -495,7 +492,7 @@
                 funcionarios.forEach((funcionario) => {
                     const opcao = document.createElement('option');
                     opcao.value = funcionario.id;
-                    opcao.textContent = `${funcionario.nome} — ${funcionario.id}`;
+                    opcao.textContent = funcionario.nome;
                     selectFuncionario.appendChild(opcao);
                 });
 
