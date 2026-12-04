@@ -2,7 +2,9 @@ import {
   ConflictException,
   Injectable,
   NotFoundException,
+  Inject,
 } from "@nestjs/common";
+import { CACHE_MANAGER, Cache } from "@nestjs/cache-manager";
 import { Prisma } from "../generated/prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import type { UsuarioAutenticado } from "../usuario/usuario.service";
@@ -10,21 +12,42 @@ import { CriarProdutoDto } from "./dto/criar-produto.dto";
 import { CriarTipoProdutoDto } from "./dto/criar-tipo-produto.dto";
 import { CriarVendaDto } from "./dto/criar-venda.dto";
 
+const TIPOS_PRODUTO_CACHE_KEY = "vendas:tipos-produto";
+const TIPOS_PRODUTO_CACHE_TTL_MS = 60_000;
+
 @Injectable()
 export class VendasService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    @Inject(CACHE_MANAGER) private readonly cache: Cache,
+  ) {}
 
-  listarTipos() {
-    return this.prisma.tipo_produto.findMany({
+  async listarTipos() {
+    const cache = await this.cache.get<
+      Awaited<ReturnType<PrismaService["tipo_produto"]["findMany"]>>
+    >(TIPOS_PRODUTO_CACHE_KEY);
+    if (cache !== undefined) {
+      return cache;
+    }
+
+    const tipos = await this.prisma.tipo_produto.findMany({
       orderBy: { nome: "asc" },
     });
+    await this.cache.set(
+      TIPOS_PRODUTO_CACHE_KEY,
+      tipos,
+      TIPOS_PRODUTO_CACHE_TTL_MS,
+    );
+    return tipos;
   }
 
   async criarTipo(dados: CriarTipoProdutoDto) {
     try {
-      return await this.prisma.tipo_produto.create({
+      const tipo = await this.prisma.tipo_produto.create({
         data: { nome: dados.nome.trim() },
       });
+      await this.cache.del(TIPOS_PRODUTO_CACHE_KEY);
+      return tipo;
     } catch (erro) {
       if (
         erro instanceof Prisma.PrismaClientKnownRequestError &&
@@ -122,7 +145,10 @@ export class VendasService {
         : Promise.resolve([]),
     ]);
 
-    if (blocos.length !== idsBlocos.length || chapas.length !== idsChapas.length) {
+    if (
+      blocos.length !== idsBlocos.length ||
+      chapas.length !== idsChapas.length
+    ) {
       throw new NotFoundException(
         "Um ou mais blocos/chapas não pertencem ao cliente ou não estão disponíveis.",
       );
@@ -144,11 +170,7 @@ export class VendasService {
 
     const total = itens.reduce(
       (soma, item) =>
-        soma.add(
-          item.preco_unitario
-            .mul(item.quantidade)
-            .toDecimalPlaces(2),
-        ),
+        soma.add(item.preco_unitario.mul(item.quantidade).toDecimalPlaces(2)),
       new Prisma.Decimal(0),
     );
 

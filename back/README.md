@@ -1,123 +1,141 @@
-# Flash View - API
+# Flash View API
 
-API desenvolvida com NestJS e Prisma para autenticação, cadastro de blocos,
-chapas, clientes, produtos e pedidos do sistema Flash View.
+Backend REST do Flash View, desenvolvido com NestJS e TypeScript. A API atende
+ao cadastro e à consulta de blocos, chapas, clientes, catálogo e pedidos.
 
 ## Tecnologias
 
-- NestJS
-- TypeScript
-- Prisma
-- PostgreSQL
-- Docker e Docker Compose
-- JWT
+- NestJS 11 e TypeScript
+- PostgreSQL com Prisma ORM (o projeto não usa TypeORM)
+- JWT e Passport para autenticação
+- `class-validator` e `class-transformer` para validação de entrada
+- Docker Compose para executar a API e o PostgreSQL
+- Cache em memória do NestJS para a lista de tipos de produto
 
-## Configuração
+## Requisitos
 
-Instale as dependências:
+- Node.js 20 ou superior e npm
+- PostgreSQL 17, local ou via Docker
+- Docker Desktop com Docker Compose, se for usar containers
+
+## Configuração local
+
+1. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+2. Crie `.env.local` com a conexão do seu PostgreSQL. Esse arquivo tem
+   prioridade sobre `.env`:
+
+   ```env
+   DATABASE_URL="postgresql://postgres:senha@localhost:5432/flash_view?schema=public"
+   JWT_SECRET="substitua-por-uma-chave-aleatoria-longa"
+   ```
+
+3. Gere o cliente Prisma, aplique as migrations e inicie a API:
+
+   ```bash
+   npx prisma generate
+   npm run db:migrate
+   npm run start:dev
+   ```
+
+A API fica disponível em `http://localhost:3000`.
+
+## Executar com Docker Compose
+
+Prepare `.env` usando `.env.example` como referência. Se `.env` já existir,
+preserve as configurações locais e confirme que ele define `DB_NAME`, `DB_USER`,
+`DB_PASSWORD`, `DATABASE_URL` (com host `db` e porta `5432`) e `JWT_SECRET`.
+Mantenha usuário, senha e nome do banco de `DATABASE_URL` alinhados com as
+variáveis `DB_USER`, `DB_PASSWORD` e `DB_NAME`. Use valores próprios para a
+senha do banco e o segredo JWT. Depois, execute na pasta `back`:
 
 ```bash
-npm install
+docker compose up --build
 ```
 
-Para executar localmente, configure o banco de dados e defina `DATABASE_URL`
-no arquivo `.env.local`. Este arquivo tem prioridade sobre uma configuração
-remota do banco.
+O Compose aguarda o PostgreSQL ficar saudável, aplica as migrations e inicia a
+API. O banco fica disponível na porta `5433` do host; de dentro da rede Docker,
+a API usa o serviço `db` na porta `5432`.
 
-```env
-DATABASE_URL="postgresql://usuario:senha@localhost:5432/flash_view"
-```
-
-Execute as migrações:
+Para parar os serviços sem apagar os dados persistidos:
 
 ```bash
+docker compose down
+```
+
+## Autenticação e permissões
+
+Envie o JWT no cabeçalho das rotas protegidas:
+
+```text
+Authorization: Bearer <token>
+```
+
+- **Funcionário:** cadastra e consulta blocos e chapas de acordo com as regras
+  do sistema.
+- **Financeiro:** gerencia clientes, catálogo e pedidos.
+- **Administrador:** gerencia contas e tem acesso administrativo.
+
+O cadastro público cria contas de Funcionário. O primeiro Administrador deve
+ser configurado uma única vez pela interface de bootstrap. Senhas são
+armazenadas com hash bcrypt.
+
+## Endpoints principais
+
+| Método                           | Rota                          | Acesso / finalidade                     |
+| -------------------------------- | ----------------------------- | --------------------------------------- |
+| `POST`                           | `/auth/registrar`             | Cadastro de Funcionário                 |
+| `POST`                           | `/auth/login`                 | Autenticação                            |
+| `POST`                           | `/auth/bootstrap-admin`       | Configuração inicial do Administrador   |
+| `GET`, `POST`, `PATCH`, `DELETE` | `/blocos` e `/blocos/:id`     | Gestão de blocos                        |
+| `GET`, `POST`, `PATCH`, `DELETE` | `/chapas` e `/chapas/:id`     | Gestão de chapas                        |
+| `GET`, `POST`                    | `/cliente`                    | Consulta e cadastro de clientes         |
+| `GET`, `POST`                    | `/tipos-produto`              | Consulta e cadastro de tipos de produto |
+| `GET`, `POST`                    | `/produtos`                   | Consulta e cadastro de produtos         |
+| `GET`, `POST`                    | `/vendas`                     | Consulta e criação de pedidos           |
+| `PATCH`                          | `/vendas/:id/status`          | Atualização do status do pedido         |
+| `GET`, `POST`, `PATCH`, `DELETE` | `/usuarios` e `/usuarios/:id` | Gestão de contas                        |
+
+As permissões são verificadas pelos guards JWT e de papéis. Os DTOs são
+validados globalmente: campos desconhecidos são rejeitados e os valores podem
+ser convertidos para os tipos declarados. Erros de validação e regras de
+negócio são retornados como respostas HTTP apropriadas.
+
+## Cache
+
+`GET /tipos-produto` usa cache em memória com TTL de 60 segundos. A lista é
+compartilhada entre os usuários autorizados, pois contém apenas o catálogo de
+tipos; a criação por `POST /tipos-produto` invalida a entrada imediatamente.
+O cache não armazena respostas de autenticação ou dados pessoais.
+
+Esse armazenamento é local ao processo da API. Em uma implantação com várias
+réplicas, cada réplica terá seu próprio cache; nesse cenário, use um backend
+compartilhado, como Redis.
+
+## Banco de dados e migrations
+
+O esquema Prisma está em `src/prisma/schema.prisma`; as migrations estão em
+`src/prisma/migrations/`.
+
+```bash
+# Aplicar migrations existentes
 npm run db:migrate
+
+# Criar uma migration durante o desenvolvimento
+npx prisma migrate dev --name nome_da_mudanca
 ```
 
-## Executar
+O acesso ao banco é feito por `PrismaService`. Transações são usadas nos fluxos
+que precisam de consistência entre várias operações.
+
+## Testes e build
 
 ```bash
-npm run start
-```
-
-Modo de desenvolvimento com atualização automática:
-
-```bash
-npm run start:dev
-```
-
-Modo de produção:
-
-```bash
-npm run start:prod
-```
-
-## Testes
-
-```bash
-npm run test
+npm test -- --runInBand
 npm run test:e2e
-npm run test:cov
+npm run build
 ```
-
-## Contas e permissões
-
-O cadastro público cria apenas contas de Funcionário. O primeiro acesso
-Administrativo deve ser configurado por `/bootstrap-admin.html`.
-
-- Funcionário: cadastra blocos e chapas vinculados à sua conta.
-- Faturamento: gerencia clientes, produtos e pedidos.
-- Administrador: gerencia contas e possui acesso à área administrativa.
-
-As informações internas de identificação de funcionários e clientes são usadas
-pela API, mas não precisam ser exibidas nas telas operacionais. Os IDs desses
-cadastros ficam disponíveis somente na área de gestão administrativa do
-Administrador.
-
-## Autenticação
-
-Todos os endpoints protegidos recebem o token JWT no cabeçalho:
-
-```text
-Authorization: Bearer SEU_TOKEN
-```
-
-Os endpoints principais são:
-
-```text
-POST /auth/registrar
-POST /auth/login
-POST /auth/bootstrap-admin
-
-GET  /blocos
-POST /blocos
-PATCH /blocos/:id
-DELETE /blocos/:id
-
-GET  /chapas
-POST /chapas
-PATCH /chapas/:id
-DELETE /chapas/:id
-
-GET  /cliente
-POST /cliente
-
-GET  /tipos-produto
-POST /tipos-produto
-
-GET  /produtos
-POST /produtos
-
-GET  /vendas
-POST /vendas
-PATCH /vendas/:id/status
-
-GET  /usuarios
-POST /usuarios
-PATCH /usuarios/:id
-DELETE /usuarios/:id
-```
-
-Ao cadastrar blocos ou chapas, a API obtém o funcionário responsável pelo
-token autenticado. Essa associação não depende de o usuário informar o ID em
-um formulário.
