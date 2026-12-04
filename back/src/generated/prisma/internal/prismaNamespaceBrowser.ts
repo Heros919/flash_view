@@ -187,6 +187,7 @@ export const FuncionarioScalarFieldEnum = {
   nome: 'nome',
   email: 'email',
   senha: 'senha',
+  ativo: 'ativo',
   cpf: 'cpf'
 } as const
 

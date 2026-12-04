@@ -145,6 +145,7 @@ model funcionario {
   nome       String  @db.VarChar(150)
   email      String  @unique @db.VarChar(255)
   senha      String
+  ativo      Boolean @default(true)
   bloco      bloco[]
   chapa      chapa[]
   admin      admin   @relation(fields: [admin_id], references: [id], map: "fk_funcionario_admin")

@@ -43,6 +43,7 @@ export type FuncionarioMinAggregateOutputType = {
   nome: string | null
   email: string | null
   senha: string | null
+  ativo: boolean | null
   cpf: string | null
 }
 
@@ -53,6 +54,7 @@ export type FuncionarioMaxAggregateOutputType = {
   nome: string | null
   email: string | null
   senha: string | null
+  ativo: boolean | null
   cpf: string | null
 }
 
@@ -63,6 +65,7 @@ export type FuncionarioCountAggregateOutputType = {
   nome: number
   email: number
   senha: number
+  ativo: number
   cpf: number
   _all: number
 }
@@ -85,6 +88,7 @@ export type FuncionarioMinAggregateInputType = {
   nome?: true
   email?: true
   senha?: true
+  ativo?: true
   cpf?: true
 }
 
@@ -95,6 +99,7 @@ export type FuncionarioMaxAggregateInputType = {
   nome?: true
   email?: true
   senha?: true
+  ativo?: true
   cpf?: true
 }
 
@@ -105,6 +110,7 @@ export type FuncionarioCountAggregateInputType = {
   nome?: true
   email?: true
   senha?: true
+  ativo?: true
   cpf?: true
   _all?: true
 }
@@ -202,6 +208,7 @@ export type FuncionarioGroupByOutputType = {
   nome: string
   email: string
   senha: string
+  ativo: boolean
   cpf: string | null
   _count: FuncionarioCountAggregateOutputType | null
   _avg: FuncionarioAvgAggregateOutputType | null
@@ -235,6 +242,7 @@ export type funcionarioWhereInput = {
   nome?: Prisma.StringFilter<"funcionario"> | string
   email?: Prisma.StringFilter<"funcionario"> | string
   senha?: Prisma.StringFilter<"funcionario"> | string
+  ativo?: Prisma.BoolFilter<"funcionario"> | boolean
   cpf?: Prisma.StringNullableFilter<"funcionario"> | string | null
   bloco?: Prisma.BlocoListRelationFilter
   chapa?: Prisma.ChapaListRelationFilter
@@ -250,6 +258,7 @@ export type funcionarioOrderByWithRelationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   cpf?: Prisma.SortOrderInput | Prisma.SortOrder
   bloco?: Prisma.blocoOrderByRelationAggregateInput
   chapa?: Prisma.chapaOrderByRelationAggregateInput
@@ -270,6 +279,7 @@ export type funcionarioWhereUniqueInput = Prisma.AtLeast<{
   admin_id?: Prisma.IntFilter<"funcionario"> | number
   nome?: Prisma.StringFilter<"funcionario"> | string
   senha?: Prisma.StringFilter<"funcionario"> | string
+  ativo?: Prisma.BoolFilter<"funcionario"> | boolean
   bloco?: Prisma.BlocoListRelationFilter
   chapa?: Prisma.ChapaListRelationFilter
   admin?: Prisma.XOR<Prisma.AdminScalarRelationFilter, Prisma.adminWhereInput>
@@ -284,6 +294,7 @@ export type funcionarioOrderByWithAggregationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   cpf?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.funcionarioCountOrderByAggregateInput
   _avg?: Prisma.funcionarioAvgOrderByAggregateInput
@@ -302,6 +313,7 @@ export type funcionarioScalarWhereWithAggregatesInput = {
   nome?: Prisma.StringWithAggregatesFilter<"funcionario"> | string
   email?: Prisma.StringWithAggregatesFilter<"funcionario"> | string
   senha?: Prisma.StringWithAggregatesFilter<"funcionario"> | string
+  ativo?: Prisma.BoolWithAggregatesFilter<"funcionario"> | boolean
   cpf?: Prisma.StringNullableWithAggregatesFilter<"funcionario"> | string | null
 }
 
@@ -310,6 +322,7 @@ export type funcionarioCreateInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaCreateNestedManyWithoutFuncionarioInput
@@ -325,6 +338,7 @@ export type funcionarioUncheckedCreateInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoUncheckedCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutFuncionarioInput
@@ -336,6 +350,7 @@ export type funcionarioUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutFuncionarioNestedInput
@@ -351,6 +366,7 @@ export type funcionarioUncheckedUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUncheckedUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutFuncionarioNestedInput
@@ -364,6 +380,7 @@ export type funcionarioCreateManyInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
 }
 
@@ -372,6 +389,7 @@ export type funcionarioUpdateManyMutationInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -382,6 +400,7 @@ export type funcionarioUncheckedUpdateManyInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -412,6 +431,7 @@ export type funcionarioCountOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   cpf?: Prisma.SortOrder
 }
 
@@ -427,6 +447,7 @@ export type funcionarioMaxOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   cpf?: Prisma.SortOrder
 }
 
@@ -437,6 +458,7 @@ export type funcionarioMinOrderByAggregateInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   cpf?: Prisma.SortOrder
 }
 
@@ -582,6 +604,7 @@ export type funcionarioCreateWithoutAdminInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaCreateNestedManyWithoutFuncionarioInput
@@ -595,6 +618,7 @@ export type funcionarioUncheckedCreateWithoutAdminInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoUncheckedCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutFuncionarioInput
@@ -637,6 +661,7 @@ export type funcionarioScalarWhereInput = {
   nome?: Prisma.StringFilter<"funcionario"> | string
   email?: Prisma.StringFilter<"funcionario"> | string
   senha?: Prisma.StringFilter<"funcionario"> | string
+  ativo?: Prisma.BoolFilter<"funcionario"> | boolean
   cpf?: Prisma.StringNullableFilter<"funcionario"> | string | null
 }
 
@@ -645,6 +670,7 @@ export type funcionarioCreateWithoutBlocoInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   chapa?: Prisma.chapaCreateNestedManyWithoutFuncionarioInput
   admin: Prisma.adminCreateNestedOneWithoutFuncionarioInput
@@ -659,6 +685,7 @@ export type funcionarioUncheckedCreateWithoutBlocoInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutFuncionarioInput
   venda?: Prisma.vendaUncheckedCreateNestedManyWithoutFuncionarioInput
@@ -685,6 +712,7 @@ export type funcionarioUpdateWithoutBlocoInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chapa?: Prisma.chapaUpdateManyWithoutFuncionarioNestedInput
   admin?: Prisma.adminUpdateOneRequiredWithoutFuncionarioNestedInput
@@ -699,6 +727,7 @@ export type funcionarioUncheckedUpdateWithoutBlocoInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutFuncionarioNestedInput
   venda?: Prisma.vendaUncheckedUpdateManyWithoutFuncionarioNestedInput
@@ -709,6 +738,7 @@ export type funcionarioCreateWithoutChapaInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoCreateNestedManyWithoutFuncionarioInput
   admin: Prisma.adminCreateNestedOneWithoutFuncionarioInput
@@ -723,6 +753,7 @@ export type funcionarioUncheckedCreateWithoutChapaInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoUncheckedCreateNestedManyWithoutFuncionarioInput
   venda?: Prisma.vendaUncheckedCreateNestedManyWithoutFuncionarioInput
@@ -749,6 +780,7 @@ export type funcionarioUpdateWithoutChapaInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUpdateManyWithoutFuncionarioNestedInput
   admin?: Prisma.adminUpdateOneRequiredWithoutFuncionarioNestedInput
@@ -763,6 +795,7 @@ export type funcionarioUncheckedUpdateWithoutChapaInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUncheckedUpdateManyWithoutFuncionarioNestedInput
   venda?: Prisma.vendaUncheckedUpdateManyWithoutFuncionarioNestedInput
@@ -773,6 +806,7 @@ export type funcionarioCreateWithoutClienteInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaCreateNestedManyWithoutFuncionarioInput
@@ -786,6 +820,7 @@ export type funcionarioUncheckedCreateWithoutClienteInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoUncheckedCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutFuncionarioInput
@@ -823,6 +858,7 @@ export type funcionarioCreateWithoutVendaInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaCreateNestedManyWithoutFuncionarioInput
@@ -837,6 +873,7 @@ export type funcionarioUncheckedCreateWithoutVendaInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
   bloco?: Prisma.blocoUncheckedCreateNestedManyWithoutFuncionarioInput
   chapa?: Prisma.chapaUncheckedCreateNestedManyWithoutFuncionarioInput
@@ -863,6 +900,7 @@ export type funcionarioUpdateWithoutVendaInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutFuncionarioNestedInput
@@ -877,6 +915,7 @@ export type funcionarioUncheckedUpdateWithoutVendaInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUncheckedUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutFuncionarioNestedInput
@@ -888,6 +927,7 @@ export type funcionarioCreateManyAdminInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
 }
 
@@ -896,6 +936,7 @@ export type funcionarioUpdateWithoutAdminInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutFuncionarioNestedInput
@@ -909,6 +950,7 @@ export type funcionarioUncheckedUpdateWithoutAdminInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUncheckedUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutFuncionarioNestedInput
@@ -921,6 +963,7 @@ export type funcionarioUncheckedUpdateManyWithoutAdminInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -930,6 +973,7 @@ export type funcionarioCreateManyClienteInput = {
   nome: string
   email: string
   senha: string
+  ativo?: boolean
   cpf?: string | null
 }
 
@@ -938,6 +982,7 @@ export type funcionarioUpdateWithoutClienteInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUpdateManyWithoutFuncionarioNestedInput
@@ -951,6 +996,7 @@ export type funcionarioUncheckedUpdateWithoutClienteInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bloco?: Prisma.blocoUncheckedUpdateManyWithoutFuncionarioNestedInput
   chapa?: Prisma.chapaUncheckedUpdateManyWithoutFuncionarioNestedInput
@@ -963,6 +1009,7 @@ export type funcionarioUncheckedUpdateManyWithoutClienteInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   cpf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -1022,6 +1069,7 @@ export type funcionarioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   nome?: boolean
   email?: boolean
   senha?: boolean
+  ativo?: boolean
   cpf?: boolean
   bloco?: boolean | Prisma.funcionario$blocoArgs<ExtArgs>
   chapa?: boolean | Prisma.funcionario$chapaArgs<ExtArgs>
@@ -1038,6 +1086,7 @@ export type funcionarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   nome?: boolean
   email?: boolean
   senha?: boolean
+  ativo?: boolean
   cpf?: boolean
   admin?: boolean | Prisma.adminDefaultArgs<ExtArgs>
   cliente?: boolean | Prisma.clienteDefaultArgs<ExtArgs>
@@ -1050,6 +1099,7 @@ export type funcionarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   nome?: boolean
   email?: boolean
   senha?: boolean
+  ativo?: boolean
   cpf?: boolean
   admin?: boolean | Prisma.adminDefaultArgs<ExtArgs>
   cliente?: boolean | Prisma.clienteDefaultArgs<ExtArgs>
@@ -1062,10 +1112,11 @@ export type funcionarioSelectScalar = {
   nome?: boolean
   email?: boolean
   senha?: boolean
+  ativo?: boolean
   cpf?: boolean
 }
 
-export type funcionarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "admin_id" | "nome" | "email" | "senha" | "cpf", ExtArgs["result"]["funcionario"]>
+export type funcionarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "admin_id" | "nome" | "email" | "senha" | "ativo" | "cpf", ExtArgs["result"]["funcionario"]>
 export type funcionarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bloco?: boolean | Prisma.funcionario$blocoArgs<ExtArgs>
   chapa?: boolean | Prisma.funcionario$chapaArgs<ExtArgs>
@@ -1099,6 +1150,7 @@ export type $funcionarioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     nome: string
     email: string
     senha: string
+    ativo: boolean
     cpf: string | null
   }, ExtArgs["result"]["funcionario"]>
   composites: {}
@@ -1534,6 +1586,7 @@ export interface funcionarioFieldRefs {
   readonly nome: Prisma.FieldRef<"funcionario", 'String'>
   readonly email: Prisma.FieldRef<"funcionario", 'String'>
   readonly senha: Prisma.FieldRef<"funcionario", 'String'>
+  readonly ativo: Prisma.FieldRef<"funcionario", 'Boolean'>
   readonly cpf: Prisma.FieldRef<"funcionario", 'String'>
 }
     

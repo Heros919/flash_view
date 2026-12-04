@@ -101,6 +101,7 @@ export class AuthService {
 
   listarFuncionariosResponsaveis() {
     return this.prisma.funcionario.findMany({
+      where: { ativo: true },
       select: {
         id: true,
         nome: true,
@@ -110,6 +111,45 @@ export class AuthService {
         nome: "asc",
       },
     });
+  }
+
+  listarFuncionarios() {
+    return this.prisma.funcionario.findMany({
+      select: {
+        id: true,
+        nome: true,
+        email: true,
+        cliente_id: true,
+        ativo: true,
+      },
+      orderBy: { nome: "asc" },
+    });
+  }
+
+  async atualizarStatusFuncionario(id: string, ativo: boolean) {
+    try {
+      return await this.prisma.funcionario.update({
+        where: { id },
+        data: { ativo },
+        select: {
+          id: true,
+          nome: true,
+          email: true,
+          cliente_id: true,
+          ativo: true,
+        },
+      });
+    } catch (erro) {
+      if (
+        erro instanceof Error &&
+        "code" in erro &&
+        erro.code === "P2025"
+      ) {
+        throw new NotFoundException("Funcionário não encontrado.");
+      }
+
+      throw erro;
+    }
   }
 
   async bootstrapAdministrador(dto: RegistroDto) {
@@ -279,6 +319,10 @@ export class AuthService {
     });
 
     if (funcionario) {
+      if (!funcionario.ativo) {
+        throw new UnauthorizedException("E-mail ou senha inválidos.");
+      }
+
       const senhaValida = await bcrypt.compare(dto.senha, funcionario.senha);
 
       if (!senhaValida) {
@@ -363,6 +407,10 @@ export class AuthService {
     });
 
     if (!funcionario) {
+      return null;
+    }
+
+    if (!funcionario.ativo) {
       return null;
     }
 

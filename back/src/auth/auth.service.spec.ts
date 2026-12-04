@@ -6,7 +6,11 @@ jest.mock("../prisma/prisma.service", () => ({
 }));
 
 import { Test, TestingModule } from "@nestjs/testing";
-import { ConflictException, ForbiddenException } from "@nestjs/common";
+import {
+  ConflictException,
+  ForbiddenException,
+  UnauthorizedException,
+} from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import * as bcrypt from "bcrypt";
 import { PapelConta } from "../generated/prisma/enums";
@@ -21,6 +25,7 @@ describe("AuthService privileged accounts", () => {
       findMany: jest.Mock;
       findUnique: jest.Mock;
       create: jest.Mock;
+      update: jest.Mock;
     };
     usuario: {
       findFirst: jest.Mock;
@@ -47,6 +52,7 @@ describe("AuthService privileged accounts", () => {
         findMany: jest.fn().mockResolvedValue([]),
         findUnique: jest.fn().mockResolvedValue(null),
         create: jest.fn(),
+        update: jest.fn(),
       },
       usuario: {
         findFirst: jest.fn().mockResolvedValue(null),
@@ -139,8 +145,59 @@ describe("AuthService privileged accounts", () => {
       funcionarios,
     );
     expect(prisma.funcionario.findMany).toHaveBeenCalledWith({
+      where: { ativo: true },
       select: { id: true, nome: true, cliente_id: true },
       orderBy: { nome: "asc" },
+    });
+  });
+
+  it("lists employee accounts with their active status for administrators", async () => {
+    const funcionarios = [
+      {
+        id: "funcionario-1",
+        nome: "Pessoa Teste",
+        email: "pessoa@exemplo.com",
+        cliente_id: 7,
+        ativo: false,
+      },
+    ];
+    prisma.funcionario.findMany.mockResolvedValue(funcionarios);
+
+    await expect(service.listarFuncionarios()).resolves.toEqual(funcionarios);
+    expect(prisma.funcionario.findMany).toHaveBeenCalledWith({
+      select: {
+        id: true,
+        nome: true,
+        email: true,
+        cliente_id: true,
+        ativo: true,
+      },
+      orderBy: { nome: "asc" },
+    });
+  });
+
+  it("updates an employee active status", async () => {
+    prisma.funcionario.update.mockResolvedValue({
+      id: "funcionario-1",
+      nome: "Pessoa Teste",
+      email: "pessoa@exemplo.com",
+      cliente_id: 7,
+      ativo: false,
+    });
+
+    await expect(
+      service.atualizarStatusFuncionario("funcionario-1", false),
+    ).resolves.toMatchObject({ ativo: false });
+    expect(prisma.funcionario.update).toHaveBeenCalledWith({
+      where: { id: "funcionario-1" },
+      data: { ativo: false },
+      select: {
+        id: true,
+        nome: true,
+        email: true,
+        cliente_id: true,
+        ativo: true,
+      },
     });
   });
 
@@ -255,6 +312,7 @@ describe("AuthService privileged accounts", () => {
       senha: senhaHash,
       cliente_id: 7,
       admin_id: 1,
+      ativo: true,
     });
 
     const resultado = await service.login({
@@ -274,6 +332,27 @@ describe("AuthService privileged accounts", () => {
         papel: PapelConta.FUNCIONARIO,
       },
     });
+  });
+
+  it("rejects login for a deactivated employee", async () => {
+    prisma.funcionario.findUnique.mockResolvedValue({
+      id: "funcionario-id",
+      cpf: "12345678901",
+      nome: "Funcionário",
+      email: "funcionario@exemplo.com",
+      senha: "hash",
+      cliente_id: 7,
+      admin_id: 1,
+      ativo: false,
+    });
+
+    await expect(
+      service.login({
+        email: "funcionario@exemplo.com",
+        senha: "senha-segura",
+      }),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+    expect(signAsync).not.toHaveBeenCalled();
   });
 
   it("authenticates a finance account from its dedicated table", async () => {

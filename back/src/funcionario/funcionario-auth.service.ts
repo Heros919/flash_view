@@ -18,7 +18,7 @@ export class FuncionarioAuthService {
   async validarCredenciais(email: string, senha: string) {
     const funcionario = await this.buscarPorEmail(email);
 
-    if (!funcionario) {
+    if (!funcionario || !funcionario.ativo) {
       return null;
     }
 

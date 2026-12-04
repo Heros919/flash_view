@@ -83,7 +83,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       },
     });
 
-    if (!funcionario) {
+    if (!funcionario || !funcionario.ativo) {
       throw new UnauthorizedException("Funcionário não encontrado.");
     }
 

@@ -4,6 +4,8 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Param,
+  Patch,
   Post,
   UseGuards,
 } from "@nestjs/common";
@@ -14,6 +16,7 @@ import { RolesGuard } from "./guard/roles.guard";
 import { Papeis } from "./decorators/roles.decorator";
 import { RegistroDto } from "./dto/registro.dto";
 import { LoginDto } from "./dto/login.dto";
+import { AtualizarStatusFuncionarioDto } from "./dto/atualizar-status-funcionario.dto";
 import { Papel } from "../usuario/usuario.service";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
@@ -33,6 +36,25 @@ export class AuthController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   listarFuncionariosResponsaveis() {
     return this.authService.listarFuncionariosResponsaveis();
+  }
+
+  @Get("funcionarios")
+  @ApiBearerAuth("access-token")
+  @Papeis(Papel.Administrador)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  listarFuncionarios() {
+    return this.authService.listarFuncionarios();
+  }
+
+  @Patch("funcionarios/:id")
+  @ApiBearerAuth("access-token")
+  @Papeis(Papel.Administrador)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  atualizarStatusFuncionario(
+    @Param("id") id: string,
+    @Body() dto: AtualizarStatusFuncionarioDto,
+  ) {
+    return this.authService.atualizarStatusFuncionario(id, dto.ativo);
   }
 
   @Post("bootstrap-admin")
