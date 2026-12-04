@@ -18,8 +18,10 @@ import { Papel } from "../usuario/usuario.service";
 import { AtualizarFaturamentoDto } from "./dto/atualizar-faturamento.dto";
 import { CriarFaturamentoDto } from "./dto/criar-faturamento.dto";
 import { FaturamentoService } from "./faturamento.service";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
 @Controller(["faturamentos", "financeiros"])
+@ApiTags("Faturamento")
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Papeis(Papel.Administrador)
 export class FaturamentoController {
@@ -33,16 +35,19 @@ export class FaturamentoController {
   }
 
   @Get()
+  @ApiBearerAuth("access-token")
   listar() {
     return this.financeiros.listar();
   }
 
   @Post()
+  @ApiBearerAuth("access-token")
   criar(@Body() body: CriarFaturamentoDto) {
     return this.financeiros.criar(body);
   }
 
   @Patch(":id")
+  @ApiBearerAuth("access-token")
   atualizar(
     @Param("id", ParseIntPipe) id: number,
     @Body() body: AtualizarFaturamentoDto,
@@ -51,6 +56,7 @@ export class FaturamentoController {
   }
 
   @Delete(":id")
+  @ApiBearerAuth("access-token")
   remover(@Param("id", ParseIntPipe) id: number) {
     return this.financeiros.remover(id);
   }

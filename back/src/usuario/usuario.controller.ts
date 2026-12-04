@@ -9,20 +9,19 @@ import {
   Post,
   Req,
   UseGuards,
-} from '@nestjs/common';
-import type { Request } from 'express';
-import { JwtAuthGuard } from '../auth/guard/jwt-auth.guard';
-import { RolesGuard } from '../auth/guard/roles.guard';
-import { Papeis } from '../auth/decorators/roles.decorator';
-import {
-  Papel,
-  UsuarioAutenticado,
-  UsuarioService,
-} from './usuario.service';
-import { CriarUsuarioDto } from './dto/criar-usuario.dto';
-import { AtualizarUsuarioDto } from './dto/atualizar-usuario.dto';
+} from "@nestjs/common";
+import type { Request } from "express";
+import { JwtAuthGuard } from "../auth/guard/jwt-auth.guard";
+import { RolesGuard } from "../auth/guard/roles.guard";
+import { Papeis } from "../auth/decorators/roles.decorator";
+import { Papel, UsuarioAutenticado, UsuarioService } from "./usuario.service";
+import { CriarUsuarioDto } from "./dto/criar-usuario.dto";
+import { AtualizarUsuarioDto } from "./dto/atualizar-usuario.dto";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
-@Controller('usuarios')
+@Controller("usuarios")
+@ApiTags("Usuários")
+@ApiBearerAuth("access-token")
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Papeis(Papel.Administrador)
 export class UsuarioController {
@@ -38,9 +37,9 @@ export class UsuarioController {
     return this.usuarios.criar(body);
   }
 
-  @Patch(':id')
+  @Patch(":id")
   atualizar(
-    @Param('id', ParseIntPipe) id: number,
+    @Param("id", ParseIntPipe) id: number,
     @Body() body: AtualizarUsuarioDto,
     @Req()
     request: Request & {
@@ -50,9 +49,9 @@ export class UsuarioController {
     return this.usuarios.atualizar(id, body, request.user.id);
   }
 
-  @Delete(':id')
+  @Delete(":id")
   remover(
-    @Param('id', ParseIntPipe) id: number,
+    @Param("id", ParseIntPipe) id: number,
     @Req()
     request: Request & {
       user: UsuarioAutenticado;

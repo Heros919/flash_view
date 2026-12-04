@@ -8,6 +8,7 @@ ao cadastro e à consulta de blocos, chapas, clientes, catálogo e pedidos.
 - NestJS 11 e TypeScript
 - PostgreSQL com Prisma ORM (o projeto não usa TypeORM)
 - JWT e Passport para autenticação
+- Swagger UI e OpenAPI para explorar e integrar a API
 - `class-validator` e `class-transformer` para validação de entrada
 - Docker Compose para executar a API e o PostgreSQL
 - Cache em memória do NestJS para a lista de tipos de produto
@@ -104,6 +105,21 @@ As permissões são verificadas pelos guards JWT e de papéis. Os DTOs são
 validados globalmente: campos desconhecidos são rejeitados e os valores podem
 ser convertidos para os tipos declarados. Erros de validação e regras de
 negócio são retornados como respostas HTTP apropriadas.
+
+## Swagger e OpenAPI
+
+Em desenvolvimento, a documentação interativa fica em
+`http://localhost:3000/api/docs`; o documento OpenAPI em JSON fica em
+`http://localhost:3000/api/docs-json`. Use o botão **Authorize** na interface
+para informar um JWT nas rotas protegidas. Rotas públicas não exigem token.
+
+O plugin do NestJS gera esquemas dos DTOs a partir dos validadores existentes,
+e os controllers agrupam os endpoints por área. Os uploads de imagem estão
+descritos como `multipart/form-data`.
+
+Por segurança, a documentação fica desativada quando `NODE_ENV=production`.
+Para habilitá-la explicitamente nesse ambiente, defina `SWAGGER_ENABLED=true`;
+evite fazer isso em uma implantação pública sem controlar o acesso.
 
 ## Cache
 

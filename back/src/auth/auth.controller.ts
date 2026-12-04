@@ -15,8 +15,10 @@ import { Papeis } from "./decorators/roles.decorator";
 import { RegistroDto } from "./dto/registro.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Papel } from "../usuario/usuario.service";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 
 @Controller("auth")
+@ApiTags("Autenticação")
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
@@ -26,6 +28,7 @@ export class AuthController {
   }
 
   @Get("funcionarios-responsaveis")
+  @ApiBearerAuth("access-token")
   @Papeis(Papel.Administrador, Papel.Financeiro)
   @UseGuards(JwtAuthGuard, RolesGuard)
   listarFuncionariosResponsaveis() {
