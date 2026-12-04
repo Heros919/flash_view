@@ -1,179 +1,785 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flash View - Gestão</title>
+
     <link rel="icon" href="assets/logoFlashViewRecortada.png" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-body: #0a111a;
+            --bg-sidebar: #0f1722;
+            --bg-card: #141d2b;
+            --bg-input: #1c2736;
+            --border-color: #233142;
+            --text-main: #e2e8f0;
+            --text-muted: #8b9eb0;
+            --brand-yellow: #ffc107;
+            --brand-cyan: #00d2ff;
+
+            --status-disponivel: #10b981;
+            --status-reservado: #eab308;
+            --status-vendido: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-body) !important;
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            width: 260px;
+            min-height: 100vh;
+            flex-shrink: 0;
+        }
+
+        .sidebar .brand-text {
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar .nav-btn {
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 12px 20px;
+            text-align: left;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar .nav-btn:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .sidebar .nav-btn.active {
+            color: var(--brand-cyan);
+            background-color: rgba(0, 210, 255, 0.05);
+            border-left-color: var(--brand-cyan);
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        /* ÁREA PRINCIPAL */
+
+        main {
+            min-width: 0;
+        }
+
+        .page-title {
+            font-family: Georgia, serif;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: underline;
+            text-decoration-color: var(--brand-yellow);
+            text-underline-offset: 7px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* CABEÇALHO */
+
+        .page-header {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+        }
+
+        /* MENSAGENS */
+
+        .alert {
+            border-radius: 8px;
+            padding: 14px 18px;
+            border: 1px solid transparent;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        /* SEÇÕES */
+
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 28px;
+            margin-top: 25px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        section h2 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding-bottom: 13px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        section h2::after {
+            content: "";
+            position: absolute;
+            width: 55px;
+            height: 3px;
+            background: var(--brand-cyan);
+            bottom: -1px;
+            left: 0;
+            border-radius: 5px;
+        }
+
+        /* FORMULÁRIOS E CARDS */
+
+        .card {
+            background: #192638;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            padding: 22px !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .form-label {
+            color: #cbd5e1;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            background-color: var(--bg-input) !important;
+            color: var(--text-main) !important;
+            border: 1px solid #34465f !important;
+            border-radius: 8px;
+            min-height: 43px;
+            padding: 10px 12px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--brand-cyan) !important;
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.12) !important;
+            outline: none;
+        }
+
+        .form-select option {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        /* BOTÕES */
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 9px 17px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--brand-cyan);
+            border-color: var(--brand-cyan);
+            color: #071521;
+        }
+
+        .btn-primary:hover {
+            background: #00b0d8;
+            border-color: #00b0d8;
+            color: #000;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--status-disponivel);
+            border-color: var(--status-disponivel);
+            color: #071521;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            border-color: #059669;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-danger {
+            color: #f87171;
+            border-color: #ef4444;
+            background: transparent;
+        }
+
+        .btn-outline-danger:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #fff;
+        }
+
+        .btn-outline-success {
+            color: #4ade80;
+            border-color: #22c55e;
+            background: transparent;
+        }
+
+        .btn-outline-success:hover {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #fff;
+        }
+
+        .btn-outline-secondary {
+            color: #cbd5e1;
+            border-color: #64748b;
+            background: transparent;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #475569;
+            border-color: #64748b;
+            color: #fff;
+        }
+
+        /* TABELAS */
+
+        .table-responsive {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow-x: auto;
+            background: #101b2c;
+            margin-top: 15px;
+        }
+
+        .table {
+            color: var(--text-main);
+            margin-bottom: 0;
+            vertical-align: middle;
+            min-width: 650px;
+
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-main);
+            --bs-table-border-color: var(--border-color);
+            --bs-table-striped-bg: #152238;
+            --bs-table-striped-color: var(--text-main);
+            --bs-table-hover-bg: #1a2940;
+            --bs-table-hover-color: #fff;
+        }
+
+        .table > :not(caption) > * > * {
+            background-color: transparent;
+            color: var(--text-main);
+            border-bottom-color: var(--border-color);
+            padding: 14px 16px;
+        }
+
+        .table thead th {
+            background: #192638 !important;
+            color: var(--brand-cyan) !important;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .table tbody tr {
+            background: #111c2e;
+            transition: background 0.2s ease;
+        }
+
+        .table-striped > tbody > tr:nth-of-type(odd) > * {
+            background-color: #152238;
+            color: var(--text-main);
+        }
+
+        .table tbody tr:hover > * {
+            background-color: #1a2940 !important;
+            color: #fff;
+        }
+
+        .table tbody td {
+            font-size: 0.88rem;
+            vertical-align: middle;
+        }
+
+        .table tbody td:last-child {
+            white-space: nowrap;
+        }
+
+        /* ESPAÇAMENTOS */
+
+        .mt-5 {
+            margin-top: 3rem !important;
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        /* SCROLLBAR E SELEÇÃO */
+
+        ::selection {
+            background: var(--brand-cyan);
+            color: #071521;
+        }
+
+        ::-webkit-scrollbar {
+            width: 9px;
+            height: 9px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #34465f;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-cyan);
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 220px;
+            }
+
+            main {
+                padding: 1.5rem !important;
+            }
+
+            .page-header {
+                padding: 18px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 18px;
+            }
+
+            section h2 {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 16px !important;
+            }
+
+            .btn {
+                font-size: 0.88rem;
+            }
+
+            .table > :not(caption) > * > * {
+                padding: 11px 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .layout-principal {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .sidebar .brand-area {
+                margin-bottom: 20px !important;
+            }
+
+            .sidebar nav {
+                gap: 2px;
+            }
+
+            .sidebar .nav-btn {
+                padding: 10px 15px;
+            }
+
+            .sidebar .logout-area {
+                margin-top: 20px;
+            }
+
+            main {
+                padding: 1.25rem !important;
+            }
+
+            .page-header {
+                align-items: flex-start !important;
+            }
+
+            .page-header #sair {
+                width: 100%;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 14px;
+            }
+
+            .card {
+                padding: 14px !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-light">
-    <main class="container py-4">
-        <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+<body>
+
+    <div class="d-flex min-vh-100 layout-principal">
+
+        <aside class="sidebar d-flex flex-column justify-content-between p-3">
+
             <div>
-                <a href="dashboard.html" class="text-decoration-none">&larr; Dashboard</a>
-                <h1 class="h2 mt-2 mb-1">Área de gestão</h1>
-                <p id="papel-atual" class="text-secondary mb-0"></p>
-            </div>
-            <button id="sair" class="btn btn-outline-danger" type="button">Sair</button>
-        </header>
-
-        <div id="mensagem" class="alert d-none" role="status" aria-live="polite"></div>
-
-        <section id="area-faturamento" class="d-none">
-            <h2 class="h4">Clientes</h2>
-            <form id="form-cliente" class="card card-body mb-4">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label" for="cliente-nome">Nome</label>
-                        <input class="form-control" id="cliente-nome" maxlength="100" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" for="cliente-cpf">CPF (11 dígitos)</label>
-                        <input class="form-control" id="cliente-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" for="cliente-telefone">Telefone</label>
-                        <input class="form-control" id="cliente-telefone" maxlength="20" required>
-                    </div>
+                <div class="brand-area d-flex align-items-center gap-3 mb-5 mt-2 px-2">
+                    <a href="dashboard.html" aria-label="Voltar para dashboard" class="d-inline-flex align-items-center">
+                        <img src="assets/logoFlashViewRecortada.png"
+                            alt="Flash View"
+                            style="max-height: 60px; object-fit: contain;">
+                    </a>
+                    <span class="brand-text fs-5">FLASH VIEW</span>
                 </div>
-                <button class="btn btn-primary align-self-start mt-3" type="submit">Cadastrar cliente</button>
-            </form>
 
-            <div class="table-responsive mb-5">
-                <table class="table table-striped">
-                    <thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th id="clientes-id-cabecalho">ID</th></tr></thead>
-                    <tbody id="clientes-lista"></tbody>
-                </table>
+                <nav class="d-flex flex-column">
+                    <a href="dashboard.html" class="nav-btn text-decoration-none">
+                        <i class="bi bi-grid-1x2 me-2"></i> Catálogo
+                    </a>
+
+                    <a href="cadastro-bloco.html" class="nav-btn text-decoration-none">
+                        <i class="bi bi-plus-lg me-2"></i> Novo Bloco
+                    </a>
+
+                    <a href="lista-registros.html" class="nav-btn text-decoration-none">
+                        <i class="bi bi-list-ul me-2"></i> Lista de Registros
+                    </a>
+
+                    <a href="gestao.html" class="nav-btn active text-decoration-none">
+                        <i class="bi bi-shield-lock me-2"></i> Gestão Administrativa
+                    </a>
+                </nav>
             </div>
 
-            <h2 class="h4">Pedidos</h2>
-            <form id="form-pedido" class="card card-body mb-4">
-                <div class="row g-3">
-                    <div class="col-md-3">
-                        <label class="form-label" for="pedido-cliente">Cliente</label>
-                        <select class="form-select" id="pedido-cliente" required></select>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="pedido-tipo">Tipo</label>
-                        <select class="form-select" id="pedido-tipo" required>
-                            <option value="">Selecione o tipo</option>
-                            <option value="BLOCO">Bloco</option>
-                            <option value="CHAPA">Chapa</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" for="pedido-item">Bloco ou chapa</label>
-                        <select class="form-select" id="pedido-item" required></select>
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label" for="pedido-preco">Preço unitário</label>
-                        <input class="form-control" id="pedido-preco" type="number" min="0.01" step="0.01" required>
-                    </div>
+            <div class="logout-area px-2">
+                <div class="text-muted small mb-2">
+                    Área administrativa
                 </div>
-                <button class="btn btn-success align-self-start mt-3" type="submit">Registrar pedido</button>
-            </form>
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Status</th><th></th></tr></thead>
-                    <tbody id="pedidos-lista"></tbody>
-                </table>
-            </div>
-        </section>
 
-        <section id="area-administrador" class="d-none">
-            <h2 class="h4">Contas de Administrador</h2>
-            <form id="form-usuario" class="card card-body mb-4">
-                <div class="row g-3">
-                    <div class="col-md-2">
-                        <label class="form-label" for="usuario-cpf">CPF</label>
-                        <input class="form-control" id="usuario-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="usuario-nome">Nome</label>
-                        <input class="form-control" id="usuario-nome" maxlength="150" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="usuario-email">E-mail</label>
-                        <input class="form-control" id="usuario-email" type="email" maxlength="255" required>
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label" for="usuario-senha">Senha</label>
-                        <input class="form-control" id="usuario-senha" type="password" minlength="8" required>
-                    </div>
-                </div>
-                <button class="btn btn-primary align-self-start mt-3" type="submit">Criar administrador</button>
-            </form>
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead><tr><th>Nome</th><th>E-mail</th><th>Status</th><th>Ações</th></tr></thead>
-                    <tbody id="usuarios-lista"></tbody>
-                </table>
+                <button id="sair" class="btn btn-logout btn-sm w-100 d-flex justify-content-between align-items-center" type="button">
+                    <span>SAIR</span>
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
             </div>
 
-            <h2 class="h4 mt-5">Contas de Faturamento</h2>
-            <form id="form-faturamento" class="card card-body mb-4">
-                <div class="row g-3">
-                    <div class="col-md-3">
-                        <label class="form-label" for="faturamento-cpf">CPF</label>
-                        <input class="form-control" id="faturamento-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="faturamento-nome">Nome</label>
-                        <input class="form-control" id="faturamento-nome" maxlength="150" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="faturamento-email">E-mail</label>
-                        <input class="form-control" id="faturamento-email" type="email" maxlength="255" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="faturamento-senha">Senha</label>
-                        <input class="form-control" id="faturamento-senha" type="password" minlength="8" required>
-                    </div>
-                </div>
-                <button class="btn btn-primary align-self-start mt-3" type="submit">Criar conta Faturamento</button>
-            </form>
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead><tr><th>Nome</th><th>E-mail</th><th>Status</th><th>Ações</th></tr></thead>
-                    <tbody id="faturamentos-lista"></tbody>
-                </table>
-            </div>
+        </aside>
 
-            <h2 class="h4 mt-5">Contas de Funcionário</h2>
-            <form id="form-funcionario" class="card card-body mb-4">
-                <div class="row g-3">
-                    <div class="col-md-3">
-                        <label class="form-label" for="funcionario-cpf">CPF</label>
-                        <input class="form-control" id="funcionario-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="funcionario-nome">Nome</label>
-                        <input class="form-control" id="funcionario-nome" maxlength="150" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="funcionario-email">E-mail</label>
-                        <input class="form-control" id="funcionario-email" type="email" maxlength="255" required>
-                    </div>
-                    <div class="col-md-3">
-                        <label class="form-label" for="funcionario-senha">Senha</label>
-                        <input class="form-control" id="funcionario-senha" type="password" minlength="8" required>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" for="funcionario-cliente">Cliente</label>
-                        <select class="form-select" id="funcionario-cliente" required></select>
-                    </div>
+        <main class="flex-grow-1 p-4 p-md-5">
+
+            <header class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h1 class="page-title display-5 mb-2">Área de gestão</h1>
+                    <p id="papel-atual" class="page-subtitle mb-0"></p>
                 </div>
-                <button class="btn btn-primary align-self-start mt-3" type="submit">Criar funcionário</button>
-            </form>
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead><tr><th>Nome</th><th>Cliente</th><th>ID</th></tr></thead>
-                    <tbody id="funcionarios-lista"></tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+            </header>
+
+            <div id="mensagem" class="alert d-none" role="status" aria-live="polite"></div>
+
+            <section id="area-faturamento" class="d-none">
+                <h2 class="h4">Clientes</h2>
+
+                <form id="form-cliente" class="card card-body mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label" for="cliente-nome">Nome</label>
+                            <input class="form-control" id="cliente-nome" maxlength="100" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="cliente-cpf">CPF (11 dígitos)</label>
+                            <input class="form-control" id="cliente-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="cliente-telefone">Telefone</label>
+                            <input class="form-control" id="cliente-telefone" maxlength="20" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary align-self-start mt-3" type="submit">
+                        <i class="bi bi-person-plus me-1"></i> Cadastrar cliente
+                    </button>
+                </form>
+
+                <div class="table-responsive mb-5">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Telefone</th>
+                                <th id="clientes-id-cabecalho">ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientes-lista"></tbody>
+                    </table>
+                </div>
+
+                <h2 class="h4">Pedidos</h2>
+
+                <form id="form-pedido" class="card card-body mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" for="pedido-cliente">Cliente</label>
+                            <select class="form-select" id="pedido-cliente" required></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="pedido-tipo">Tipo</label>
+                            <select class="form-select" id="pedido-tipo" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="BLOCO">Bloco</option>
+                                <option value="CHAPA">Chapa</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="pedido-item">Bloco ou chapa</label>
+                            <select class="form-select" id="pedido-item" required></select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label" for="pedido-preco">Preço unitário</label>
+                            <input class="form-control" id="pedido-preco" type="number" min="0.01" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success align-self-start mt-3" type="submit">
+                        <i class="bi bi-cart-check me-1"></i> Registrar pedido
+                    </button>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Data</th>
+                                <th>Cliente</th>
+                                <th>Itens</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="pedidos-lista"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="area-administrador" class="d-none">
+                <h2 class="h4">Contas de Administrador</h2>
+
+                <form id="form-usuario" class="card card-body mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-2">
+                            <label class="form-label" for="usuario-cpf">CPF</label>
+                            <input class="form-control" id="usuario-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="usuario-nome">Nome</label>
+                            <input class="form-control" id="usuario-nome" maxlength="150" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="usuario-email">E-mail</label>
+                            <input class="form-control" id="usuario-email" type="email" maxlength="255" required>
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label" for="usuario-senha">Senha</label>
+                            <input class="form-control" id="usuario-senha" type="password" minlength="8" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary align-self-start mt-3" type="submit">
+                        <i class="bi bi-person-plus me-1"></i> Criar administrador
+                    </button>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuarios-lista"></tbody>
+                    </table>
+                </div>
+
+                <h2 class="h4 mt-5">Contas de Faturamento</h2>
+
+                <form id="form-faturamento" class="card card-body mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" for="faturamento-cpf">CPF</label>
+                            <input class="form-control" id="faturamento-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="faturamento-nome">Nome</label>
+                            <input class="form-control" id="faturamento-nome" maxlength="150" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="faturamento-email">E-mail</label>
+                            <input class="form-control" id="faturamento-email" type="email" maxlength="255" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="faturamento-senha">Senha</label>
+                            <input class="form-control" id="faturamento-senha" type="password" minlength="8" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary align-self-start mt-3" type="submit">
+                        <i class="bi bi-person-plus me-1"></i> Criar conta Faturamento
+                    </button>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faturamentos-lista"></tbody>
+                    </table>
+                </div>
+
+                <h2 class="h4 mt-5">Contas de Funcionário</h2>
+
+                <form id="form-funcionario" class="card card-body mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label" for="funcionario-cpf">CPF</label>
+                            <input class="form-control" id="funcionario-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="funcionario-nome">Nome</label>
+                            <input class="form-control" id="funcionario-nome" maxlength="150" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="funcionario-email">E-mail</label>
+                            <input class="form-control" id="funcionario-email" type="email" maxlength="255" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" for="funcionario-senha">Senha</label>
+                            <input class="form-control" id="funcionario-senha" type="password" minlength="8" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="funcionario-cliente">Cliente</label>
+                            <select class="form-select" id="funcionario-cliente" required></select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary align-self-start mt-3" type="submit">
+                        <i class="bi bi-person-plus me-1"></i> Criar funcionário
+                    </button>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Cliente</th>
+                                <th>ID</th>
+                            </tr>
+                        </thead>
+                        <tbody id="funcionarios-lista"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
 
     <script src="js/api.js"></script>
     <script>
@@ -523,5 +1129,6 @@
             }
         });
     </script>
+
 </body>
 </html>
