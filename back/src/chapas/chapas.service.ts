@@ -151,6 +151,15 @@ export class ChapasService {
   }
 
   async excluirChapa(id: string) {
+    const itensVenda = await this.prisma.venda_item.count({
+      where: { chapa_id: id },
+    });
+    if (itensVenda > 0) {
+      throw new ConflictException(
+        'Não é possível excluir: a chapa está vinculada a itens de venda e faz parte do histórico de vendas.',
+      );
+    }
+
     try {
       await this.prisma.chapa.delete({ where: { id } });
     } catch (e) {
