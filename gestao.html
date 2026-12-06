@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -513,6 +513,10 @@
                         <i class="bi bi-plus-lg me-2"></i> Novo Bloco
                     </a>
 
+                    <a href="cadastro-chapa.html" class="nav-btn text-decoration-none">
+                        <i class="bi bi-plus-lg me-2"></i> Nova Chapa
+                    </a>
+
                     <a href="lista-registros.html" class="nav-btn text-decoration-none">
                         <i class="bi bi-list-ul me-2"></i> Lista de Registros
                     </a>
@@ -728,56 +732,40 @@
                     </table>
                 </div>
 
-                <h2 class="h4 mt-5">Contas de Funcionário</h2>
-
-                <form id="form-funcionario" class="card card-body mb-4">
-                    <div class="row g-3">
-                        <div class="col-md-3">
-                            <label class="form-label" for="funcionario-cpf">CPF</label>
-                            <input class="form-control" id="funcionario-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
-                        </div>
-
-                        <div class="col-md-3">
-                            <label class="form-label" for="funcionario-nome">Nome</label>
-                            <input class="form-control" id="funcionario-nome" maxlength="150" required>
-                        </div>
-
-                        <div class="col-md-3">
-                            <label class="form-label" for="funcionario-email">E-mail</label>
-                            <input class="form-control" id="funcionario-email" type="email" maxlength="255" required>
-                        </div>
-
-                        <div class="col-md-3">
-                            <label class="form-label" for="funcionario-senha">Senha</label>
-                            <input class="form-control" id="funcionario-senha" type="password" minlength="8" required>
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="form-label" for="funcionario-cliente">Cliente</label>
-                            <select class="form-select" id="funcionario-cliente" required></select>
-                        </div>
+            <h2 class="h4 mt-5">Contas de Funcionário</h2>
+            <form id="form-funcionario" class="card card-body mb-4">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label" for="funcionario-cpf">CPF</label>
+                        <input class="form-control" id="funcionario-cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
                     </div>
-
-                    <button class="btn btn-primary align-self-start mt-3" type="submit">
-                        <i class="bi bi-person-plus me-1"></i> Criar funcionário
-                    </button>
-                </form>
-
-                <div class="table-responsive">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>Nome</th>
-                                <th>Cliente</th>
-                                <th>ID</th>
-                            </tr>
-                        </thead>
-                        <tbody id="funcionarios-lista"></tbody>
-                    </table>
+                    <div class="col-md-3">
+                        <label class="form-label" for="funcionario-nome">Nome</label>
+                        <input class="form-control" id="funcionario-nome" maxlength="150" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="funcionario-email">E-mail</label>
+                        <input class="form-control" id="funcionario-email" type="email" maxlength="255" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="funcionario-senha">Senha</label>
+                        <input class="form-control" id="funcionario-senha" type="password" minlength="8" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="funcionario-cliente">Cliente</label>
+                        <select class="form-select" id="funcionario-cliente" required></select>
+                    </div>
                 </div>
-            </section>
-
-        </main>
+                <button class="btn btn-primary align-self-start mt-3" type="submit">Criar funcionário</button>
+            </form>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead><tr><th>Nome</th><th>Cliente</th><th>ID</th></tr></thead>
+                    <tbody id="funcionarios-lista"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
     </div>
 
@@ -893,7 +881,9 @@
         }
 
         async function carregarFuncionarios() {
-            const funcionarios = await api('/auth/funcionarios-responsaveis');
+            const funcionarios = await api(
+                administrador ? '/auth/funcionarios' : '/auth/funcionarios-responsaveis'
+            );
             const tbody = document.getElementById('funcionarios-lista');
             tbody.replaceChildren();
             funcionarios.forEach(funcionario => {
@@ -902,6 +892,25 @@
                 const cliente = clientes.find(item => item.id === funcionario.cliente_id);
                 adicionarCelula(linha, cliente ? cliente.nome : 'Cliente não encontrado');
                 adicionarCelula(linha, funcionario.id);
+                adicionarCelula(linha, funcionario.ativo === false ? 'Desativado' : 'Ativo');
+                const acoes = document.createElement('td');
+                if (administrador) {
+                    const alternar = document.createElement('button');
+                    alternar.type = 'button';
+                    alternar.className = 'btn btn-sm btn-outline-secondary';
+                    alternar.textContent = funcionario.ativo ? 'Desativar' : 'Ativar';
+                    alternar.addEventListener('click', async () => {
+                        await executar(async () => {
+                            await api(`/auth/funcionarios/${funcionario.id}`, {
+                                method: 'PATCH',
+                                body: JSON.stringify({ ativo: !funcionario.ativo })
+                            });
+                            await carregarFuncionarios();
+                        });
+                    });
+                    acoes.append(alternar);
+                }
+                linha.append(acoes);
                 tbody.append(linha);
             });
         }
@@ -931,20 +940,6 @@
                         });
                     });
                     acoes.append(alternar);
-                    if (usuario.ativo) {
-                        const excluir = document.createElement('button');
-                        excluir.type = 'button';
-                        excluir.className = 'btn btn-sm btn-outline-danger';
-                        excluir.textContent = 'Excluir';
-                        excluir.addEventListener('click', async () => {
-                            if (!confirm(`Desativar a conta de ${usuario.nome}?`)) return;
-                            await executar(async () => {
-                                await api(`/usuarios/${usuario.id}`, { method: 'DELETE' });
-                                await carregarUsuarios();
-                            });
-                        });
-                        acoes.append(excluir);
-                    }
                 }
                 linha.append(acoes);
                 tbody.append(linha);
@@ -975,20 +970,6 @@
                     });
                 });
                 acoes.append(alternar);
-                if (faturamento.ativo) {
-                    const excluir = document.createElement('button');
-                    excluir.type = 'button';
-                    excluir.className = 'btn btn-sm btn-outline-danger';
-                    excluir.textContent = 'Excluir';
-                    excluir.addEventListener('click', async () => {
-                        if (!confirm(`Desativar a conta de ${faturamento.nome}?`)) return;
-                        await executar(async () => {
-                            await api(`/faturamentos/${faturamento.id}`, { method: 'DELETE' });
-                            await carregarFaturamentos();
-                        });
-                    });
-                    acoes.append(excluir);
-                }
                 linha.append(acoes);
                 tbody.append(linha);
             });
