@@ -402,60 +402,6 @@ flash-view/
 └── README.md
 ```
 
-# Instalação
-
-## **1. Clone o repositório**
-
-```
-git clone https://github.com/Heros919/flash_view.git
-```
-
-Entre na pasta
-
-```
-cd flash_view
-```
-
----
-
-## **2. Configure as variáveis de ambiente**
-
-Crie um arquivo
-
-```
-.env
-```
-
-Utilizando o modelo abaixo.
-
----
-
-## **3. Inicie os containers**
-
-Execute o comando abaixo para construir as imagens e iniciar os serviços:
-
-```
-docker compose up --build
-```
-
----
-
-## **Acesse a aplicação**
-
-Após a inicialização, a API estará disponível em:
-
-```
-http://localhost:3000
-```
-
----
-
-## **5. Encerrar a aplicação**
-
-```
-docker compose down
-```
-
 # **Licença**
 
 Este projeto foi desenvolvido para fins acadêmicos.
