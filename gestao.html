@@ -833,11 +833,28 @@
             const tipo = document.getElementById('pedido-tipo').value;
             const seletor = document.getElementById('pedido-item');
             seletor.replaceChildren();
-            adicionarOpcao(seletor, '', 'Selecione um bloco ou chapa');
             const itens = tipo === 'BLOCO' ? blocos : tipo === 'CHAPA' ? chapas : [];
-            itens
-                .filter(item => item.status === 'DISPONIVEL' && (!clienteId || String(item.cliente_id) === clienteId))
-                .forEach(item => adicionarOpcao(seletor, item.id, `${item.codigo || item.id} — ${tipo === 'BLOCO' ? 'Bloco' : 'Chapa'}`));
+            const itensDisponiveis = itens.filter(item => {
+                const status = String(item.status ?? 'DISPONIVEL').toUpperCase();
+                const itemClienteId = item.cliente_id ?? item.clienteId;
+                return status === 'DISPONIVEL'
+                    && (!clienteId || itemClienteId != null && String(itemClienteId) === clienteId);
+            });
+
+            adicionarOpcao(
+                seletor,
+                '',
+                itensDisponiveis.length
+                    ? 'Selecione um bloco ou chapa'
+                    : clienteId
+                        ? `Nenhum ${tipo === 'CHAPA' ? 'chapa disponível' : 'bloco disponível'}`
+                        : 'Selecione um cliente'
+            );
+            itensDisponiveis.forEach(item => adicionarOpcao(
+                seletor,
+                item.id,
+                `${item.codigo || item.id} — ${tipo === 'BLOCO' ? 'Bloco' : 'Chapa'}`
+            ));
         }
 
         async function carregarPedidos() {
@@ -1023,7 +1040,11 @@
         });
 
         document.getElementById('pedido-cliente').addEventListener('change', atualizarItensDoPedido);
-        document.getElementById('pedido-tipo').addEventListener('change', atualizarItensDoPedido);
+        document.getElementById('pedido-tipo').addEventListener('change', async () => {
+            await executar(async () => {
+                await carregarEstoque();
+            });
+        });
         document.getElementById('form-pedido').addEventListener('submit', event => {
             event.preventDefault();
             executar(async () => {

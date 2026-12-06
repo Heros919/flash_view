@@ -456,9 +456,9 @@
                 linha.innerHTML = `
                     <td class="fw-bold">${item.codigo || item.id || '—'}</td>
                     <td><span class="badge bg-secondary-subtle text-light border border-secondary rounded-pill px-3">${item.tipo || '—'}</span></td>
-                    <td class="text-muted">${formatarData(obterDataCadastro(item))}</td>
+                    <td>${formatarData(obterDataCadastro(item))}</td>
                     <td>${item.cor || item.bloco?.cor || '—'}</td>
-                    <td class="text-muted">${formatarDimensoes(item)}</td>
+                    <td>${formatarDimensoes(item)}</td>
                     <td>
                         <span class="badge ${disponibilidade === 'Disponível' ? 'bg-success-subtle' : disponibilidade === 'Reservado' ? 'bg-warning-subtle' : 'bg-danger-subtle'} rounded-pill">
                             ${disponibilidade}
